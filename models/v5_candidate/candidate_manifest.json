@@ -1,0 +1,18 @@
+{
+  "candidate_detector_code": {
+    "relative_path": "src/qijian/v5_drift_detector.py",
+    "sha256": "b7566cd8c756196cf1b9d49fdafa8a437e008e3f49fd69e42362b7a153e9c4eb"
+  },
+  "selection": {
+    "relative_path": "reports/v5_candidate/selection.json",
+    "sha256": "620ea29d8eff9d70e782a12494cf3a4f9077c78cdf7efefa223b705e3102cfdc"
+  },
+  "v2_model": {
+    "relative_path": "models/v2_innovation/bundle.joblib",
+    "sha256": "1f72bd10c6905760ed630039b7e91db281ecd1b96713ca1d75083ca54e2cddfa"
+  },
+  "activation": "disabled; read-only evidence only",
+  "scope": "2024 development selection; 2025 retrospective only",
+  "independent_new_evaluation": false,
+  "algorithm": "robust residual + EWMA / CUSUM / Theil-Sen candidate evidence"
+}

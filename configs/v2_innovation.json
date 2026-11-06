@@ -1,0 +1,21 @@
+{
+  "version": "qx-v2.0.0",
+  "seed": 20261016,
+  "threads": 2,
+  "train_year": 2023,
+  "validation_year": 2024,
+  "diagnostic_year": 2025,
+  "holdout_year": 2026,
+  "months": [5, 6],
+  "stations": ["54511099999", "54527099999", "54527399999"],
+  "trees": 120,
+  "proxy_flag_budget": 0.05,
+  "review_budgets_per_day": [1, 3, 6],
+  "neighbor_age_minutes": 90,
+  "history_hours": 48,
+  "nominal_resolution_c": 0.1,
+  "stuck_durations": {"train": [6, 10], "validation": [8, 12], "holdout": [7, 15, 21]},
+  "drift_slopes_c_per_hour": {"train": [0.3, -0.3], "validation": [0.2, -0.2], "holdout": [0.12, -0.12, 0.45, -0.45]},
+  "quantization_c": {"train": [0.1], "validation": [0.1, 1.0], "holdout": [0.2, 0.5]},
+  "note": "Temperature-only task. NOAA observed weather + separately injected faults. Arrival time assumed; not operational latency. 2025 is development diagnostic only. No independently verified extreme or device truth."
+}

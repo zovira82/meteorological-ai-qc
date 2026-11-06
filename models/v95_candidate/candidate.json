@@ -1,0 +1,37 @@
+{
+  "version": "v95-integer-drift-candidate",
+  "model_sha256": "a8e92b6ebc664e2df7d1772cf0a654db0493c992f0db7b7d508e24f0871a903a",
+  "sklearn_version": "1.9.1",
+  "source_sha256": "beaebd191e0b809f72b281bf769b253c1719135bc411227a14aa45364f3cdecf",
+  "train_year": 2023,
+  "validation_year": 2024,
+  "diagnostic_year": 2025,
+  "train_seeds": [
+    95,
+    96
+  ],
+  "validation_seed": 97,
+  "diagnostic_seed": 98,
+  "slopes_c_per_hour": [
+    0.04,
+    -0.04,
+    0.12,
+    -0.12
+  ],
+  "resolution_c": 1.0,
+  "window_hours": 48,
+  "features": [
+    "score_ewma_v5",
+    "score_cusum_v5",
+    "score_trend_v5",
+    "offset_z_v5",
+    "theil_sen_slope_cph_v5",
+    "trend_alignment_v5",
+    "recent_support_v5",
+    "baseline_sigma_c_v5",
+    "neighbor_count_v2",
+    "neighbor_freshness",
+    "neighbor_residual"
+  ],
+  "threshold": 0.7500000000000002
+}

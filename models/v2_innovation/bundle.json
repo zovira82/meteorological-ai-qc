@@ -1,0 +1,26 @@
+{
+  "version": "qx-v2.0.0",
+  "frozen_at_utc": "2026-10-15T17:45:33.564122+00:00",
+  "model_sha256": "1f72bd10c6905760ed630039b7e91db281ecd1b96713ca1d75083ca54e2cddfa",
+  "config_sha256": "abc5d25a5991f97b3cf4c754ece7e478ac7a32b19c539b7ddf551ef7f5d1b5cc",
+  "data_sha256": "beaebd191e0b809f72b281bf769b253c1719135bc411227a14aa45364f3cdecf",
+  "rules_sha256": "6d707967ded476849ba42f792aeeb3ade34657e02bf07ee9dbef545db1a85a5a",
+  "thresholds": {
+    "original": 0.5615384615384615,
+    "original_protected": 1.0,
+    "qx01": 0.625,
+    "qx01_protected": 1.0,
+    "stuck": 0.7,
+    "drift": 1.01
+  },
+  "validation_original_selection": {
+    "budget_met": true,
+    "validation_f1": 0.2737430167597765,
+    "validation_normal_fpr": 0.028347996089931573,
+    "normal_fpr_limit": 0.05,
+    "policy": "hard_physics_plus_gated_model"
+  },
+  "validation_typed_budget_met": true,
+  "training_scope": "2023 May-June only; thresholds 2024 May-June only; labels separately injected",
+  "future_extreme_truth": null
+}

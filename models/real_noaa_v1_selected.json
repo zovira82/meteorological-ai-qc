@@ -1,0 +1,71 @@
+{
+  "model_sha256": "95c300487ba521e07b1a3f80e080b2bb0420aa279b159e8e099abae34b994d22",
+  "config": {
+    "history_hours": 12,
+    "max_gap_hours": 3,
+    "neighbor_age_minutes": 90,
+    "neighbor_radius_km": 150,
+    "neighbor_elevation_m": 400,
+    "min_neighbors": 2,
+    "temp_rate_c_per_hour": 6,
+    "temp_neighbor_c": 6,
+    "flat_hours": 5,
+    "flat_tolerance_c": 0.05,
+    "temp_min_c": -90,
+    "temp_max_c": 60,
+    "dewpoint_min_c": -100,
+    "dewpoint_max_c": 60,
+    "wind_max_ms": 100,
+    "pressure_min_hpa": 850,
+    "pressure_max_hpa": 1100,
+    "precip_max_mm": 500,
+    "heat_c": 35,
+    "cold_c": -15,
+    "extreme_wind_ms": 17.2,
+    "extreme_precip_mm": 20,
+    "seed": 20261014,
+    "trees": 120,
+    "contamination": 0.03,
+    "max_rows": 20000
+  },
+  "model_file": "real_noaa_v1_selected.joblib",
+  "feature_columns": [
+    "temp_c",
+    "dewpoint_c",
+    "wind_ms",
+    "pressure_hpa",
+    "precip_mm",
+    "temp_rate",
+    "temp_history_delta",
+    "temp_history_std",
+    "flat_hours",
+    "history_count",
+    "dewpoint_excess",
+    "missing_count",
+    "neighbor_count",
+    "temp_neighbor_delta",
+    "neighbor_temp_spread",
+    "extreme_candidate",
+    "extreme_supported",
+    "extreme_persistence_hours"
+  ],
+  "threshold": 0.6102564102564103,
+  "policy": "gated",
+  "extreme_threshold": 1.0,
+  "training_scope": "artificially injected temperature faults",
+  "metadata": {
+    "mode": "历史观测片段注入故障（原始正常标签为代理、极端未核验）",
+    "split": {
+      "train_end": "2024-01-01T00:00:00Z",
+      "validation_end": "2025-01-01T00:00:00Z",
+      "embargo_hours": 12,
+      "counts": {
+        "test": 3324,
+        "validation": 3291,
+        "train": 3283
+      }
+    },
+    "dataset_sha256": "91b3b4d5d1163df4480ac09b0179ede7f0190b167d564ed0704ad800d08340be",
+    "selection": "validation_only"
+  }
+}

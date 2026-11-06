@@ -1,0 +1,15 @@
+{
+  "history_hours": 12,
+  "max_gap_hours": 3,
+  "neighbor_age_minutes": 90,
+  "neighbor_radius_km": 150,
+  "neighbor_elevation_m": 400,
+  "min_neighbors": 2,
+  "temp_rate_c_per_hour": 6,
+  "temp_neighbor_c": 6,
+  "flat_hours": 5,
+  "seed": 20261014,
+  "trees": 80,
+  "max_rows": 20000
+}
+

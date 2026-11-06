@@ -1,0 +1,298 @@
+{
+  "source": "C:\\Users\\35880\\Documents\\ChatGPT\\其他项目\\气检_V9.4_审查\\05_气检",
+  "destination": "C:\\Users\\35880\\Documents\\ChatGPT\\其他项目\\气检_传智杯_AI_WEB_20261106",
+  "checked_files": 58,
+  "differences": [],
+  "files": [
+    {
+      "path": "src\\qijian\\cli.py",
+      "sha256": "e5aa6d99f6fe93c2e41a199387ebaf6c2938958ae711543c64f5e6f88bc62ef8",
+      "copy_matches": true
+    },
+    {
+      "path": "src\\qijian\\config.py",
+      "sha256": "5259bcd50abe97a0380763060cd313d973f6d325b0ee72a9e6f735be2dcb74b2",
+      "copy_matches": true
+    },
+    {
+      "path": "src\\qijian\\continuous_archive.py",
+      "sha256": "51379e76134b0acda1220737f4e126bf348eb3cd11b820d9c052654312cde4f9",
+      "copy_matches": true
+    },
+    {
+      "path": "src\\qijian\\evaluation.py",
+      "sha256": "21306564f12c68911013559daeda752b1eaeb095978c84a167322c458a86239f",
+      "copy_matches": true
+    },
+    {
+      "path": "src\\qijian\\experiment.py",
+      "sha256": "996c98a19650f5bf0376f37ddd3c9468e92d8a08434c3a6c9b3c84880d734f3b",
+      "copy_matches": true
+    },
+    {
+      "path": "src\\qijian\\features.py",
+      "sha256": "b5e751cc243c81cb586aa06668bab2fface29ad50a0295a651031212cee9f9db",
+      "copy_matches": true
+    },
+    {
+      "path": "src\\qijian\\models.py",
+      "sha256": "ba44f9e5cd91db297b80e0789f684c0f809309a48b019788a32a0f5922d936b2",
+      "copy_matches": true
+    },
+    {
+      "path": "src\\qijian\\noaa.py",
+      "sha256": "db1620998bae4dad22bfe3916de93d6626ceeffd21b0494f00cfc8c87a45f347",
+      "copy_matches": true
+    },
+    {
+      "path": "src\\qijian\\paths.py",
+      "sha256": "8e908fccd1f10ff21184366efc8a84a638b315b3c9b077bab99c79b84c18ed19",
+      "copy_matches": true
+    },
+    {
+      "path": "src\\qijian\\pipeline.py",
+      "sha256": "2610d1102161e3eb1d3e7c45cc5fe3125f421c5efdd0fac3a4fa9de575e2263d",
+      "copy_matches": true
+    },
+    {
+      "path": "src\\qijian\\review.py",
+      "sha256": "232bfddd9dc64530504f98020fe0b8ec82c30a68658d0346bc531a53c2056110",
+      "copy_matches": true
+    },
+    {
+      "path": "src\\qijian\\rules.py",
+      "sha256": "36fba7f19e5d254e0564fa1c15b24379511e9a2677349f270b02f313bb9711d8",
+      "copy_matches": true
+    },
+    {
+      "path": "src\\qijian\\schema.py",
+      "sha256": "9650973ad23d5b91bc9052ce1ed4aeb762b1b70ae47275efe22193a050e26d30",
+      "copy_matches": true
+    },
+    {
+      "path": "src\\qijian\\split.py",
+      "sha256": "b136a639c64b529daec4ab1f74cd9d053dd300ecb29974b89c301c5e20f8f370",
+      "copy_matches": true
+    },
+    {
+      "path": "src\\qijian\\synthetic.py",
+      "sha256": "b4ab5bba28245b926d4470dd65ae5253b5a66419e34fa2b085f057754df348ec",
+      "copy_matches": true
+    },
+    {
+      "path": "src\\qijian\\v2_event_support.py",
+      "sha256": "84029cc72e56e3b26e42306b8fc5bd822fc5e0fb1e0364f352c44e7294f02fd7",
+      "copy_matches": true
+    },
+    {
+      "path": "src\\qijian\\v2_fault_detectors.py",
+      "sha256": "132d13d4bacd8587ad75e6c8b73ed2d176344b143a17cf5341d5523cf0ecb6a5",
+      "copy_matches": true
+    },
+    {
+      "path": "src\\qijian\\v2_pipeline.py",
+      "sha256": "8f98fdd0f5241103a4f5ea4aa844aeaab0f594240b77d27bd2002a0d27a06f21",
+      "copy_matches": true
+    },
+    {
+      "path": "src\\qijian\\v2_review_policy.py",
+      "sha256": "76f2a44448ea65efe2d071835a21e77f618cd29cd7b3718344d4dcc9d117f9c7",
+      "copy_matches": true
+    },
+    {
+      "path": "src\\qijian\\v3_drift_review.py",
+      "sha256": "addcfa3d45f5351994e6ead83b1aa3df2ed1da853acb9f473bff22e06f05bb9f",
+      "copy_matches": true
+    },
+    {
+      "path": "src\\qijian\\v4_summary.py",
+      "sha256": "b9883992f027f2239d3c3d7b0e0b545eeea5e78b4680808080903b6d51aec3a9",
+      "copy_matches": true
+    },
+    {
+      "path": "src\\qijian\\v5_drift_detector.py",
+      "sha256": "b7566cd8c756196cf1b9d49fdafa8a437e008e3f49fd69e42362b7a153e9c4eb",
+      "copy_matches": true
+    },
+    {
+      "path": "src\\qijian\\v6_console_engine.py",
+      "sha256": "f2b6ea5b266b0421e1f7e879afe7b77be0a9dd5612a8791d25ad3aee52d2e8c8",
+      "copy_matches": true
+    },
+    {
+      "path": "src\\qijian\\v7_feature_engine.py",
+      "sha256": "b46b700cdc544e27ef9e53cf24401d9093868db344d86bc5cd6b66b06cd94aac",
+      "copy_matches": true
+    },
+    {
+      "path": "src\\qijian\\v95_integer_drift.py",
+      "sha256": "c0a35f9e6c2b45afc17a250cdbd04eec61d0061ef81091e3a7d4ed9fe15cffb4",
+      "copy_matches": true
+    },
+    {
+      "path": "src\\qijian\\v96_drift_features.py",
+      "sha256": "7110fc0ffe7c440c60cb1f6535eb3d08c270a19a0fe9bd570078aa39f5fc920a",
+      "copy_matches": true
+    },
+    {
+      "path": "src\\qijian\\__init__.py",
+      "sha256": "f0228649e66bf0c6b989ad74f2b8d22b9ed91803bd5e7ffc9104209e6cd51c9b",
+      "copy_matches": true
+    },
+    {
+      "path": "app\\atlas_visual.py",
+      "sha256": "2af0d7b75ed3ca33460105a6eb46fd4814675ed9428becde18e005b7176bf08c",
+      "copy_matches": true
+    },
+    {
+      "path": "app\\continuous_data.py",
+      "sha256": "69bcc6f1d97751d9fe3da5120a540351633321acb21c433278f535b6caceefff",
+      "copy_matches": true
+    },
+    {
+      "path": "app\\continuous_experiments.py",
+      "sha256": "33cbf65c89fb02396c9aceb6f5cdcba80d1acfbe4a2abbd4436b4c92ce4703b2",
+      "copy_matches": true
+    },
+    {
+      "path": "app\\qc_console.py",
+      "sha256": "57012f3efe83bb15dceefc21e3194cb4358d51bb85942b6d3bc580e2628b55c9",
+      "copy_matches": true
+    },
+    {
+      "path": "app\\qc_workspace.py",
+      "sha256": "b822144da0f14d0fa59882193cfcc128d3c28cf8b27a4a0c17846835b5839935",
+      "copy_matches": true
+    },
+    {
+      "path": "app\\spatial_workspace.py",
+      "sha256": "beeac0130da8d9523fd11f4d8235bcc369e3a1aed6e38245c9e51821d8473577",
+      "copy_matches": true
+    },
+    {
+      "path": "app\\streamlit_app.py",
+      "sha256": "338a477a77f2b6f823dd8498194d9dc475e944c11c7f2b1e37b5f0af0c3c6618",
+      "copy_matches": true
+    },
+    {
+      "path": "app\\theme.css",
+      "sha256": "d6cf0f3163d445c0e4441aaecdc7809f106f465deb9f9185fd08bd868df99fa2",
+      "copy_matches": true
+    },
+    {
+      "path": "app\\ui_shell.py",
+      "sha256": "d86fa147a74838aee3cf6d930aea3308a36f1efdf7dd6b7fd213820a02f5d23b",
+      "copy_matches": true
+    },
+    {
+      "path": "app\\v2_workbench.py",
+      "sha256": "0728230af53f4f6e424de3dbad1e7fcf2567558abfa3f56f8dbf1edf5bacac17",
+      "copy_matches": true
+    },
+    {
+      "path": "app\\v3_evidence.py",
+      "sha256": "5de7287855a497e090cbf87be547b8a1cec7aecc7093ad6904c7b3f635f83e83",
+      "copy_matches": true
+    },
+    {
+      "path": "app\\v4_sections.py",
+      "sha256": "bbd57bfe33c1fb00b8eb8407f307197a2a63f81259c8f5512793e3d3173d1864",
+      "copy_matches": true
+    },
+    {
+      "path": "app\\v5_drift_page.py",
+      "sha256": "8d08e282285090e4d816e3a759a3ac29573cf95324774c6e7e4fc538afcb5dd3",
+      "copy_matches": true
+    },
+    {
+      "path": "app\\v7_analytics_page.py",
+      "sha256": "fd9dd2c12dfed9dba260f3f1ea79ed51876483842096c53706d71c357af177b6",
+      "copy_matches": true
+    },
+    {
+      "path": "app\\v8_analytics_page.py",
+      "sha256": "b9c9387e36fee64457d09cba6d737fd90d60f0b7659d1975735549b060710bb8",
+      "copy_matches": true
+    },
+    {
+      "path": "app\\v94_spatial_page.py",
+      "sha256": "ab2de142bce193b17c28eb18e755964a3a61fa6f286b323f428b5295a3b146b4",
+      "copy_matches": true
+    },
+    {
+      "path": "app\\assets\\qijian.ico",
+      "sha256": "8b25fa07e716c3d83fb67bd3a8ee85254cc7ce8962ea7a644d2a71c57f167d59",
+      "copy_matches": true
+    },
+    {
+      "path": "app\\assets\\maps\\globe_fragment.svg",
+      "sha256": "ad18898c8116874d34cb270f53de235bf99e618532adaf3154ab52ec8c9bc836",
+      "copy_matches": true
+    },
+    {
+      "path": "app\\assets\\maps\\ne_110m_land.geojson",
+      "sha256": "9e0729ee253ca7d7a5c4ae9395fb1902264c5377c52e224d13dd85010e2835d9",
+      "copy_matches": true
+    },
+    {
+      "path": "app\\assets\\maps\\source.json",
+      "sha256": "3c73f608ddd454ae8f56d908778d31eede36e36ac506cb0ae4d29e1dc55c4437",
+      "copy_matches": true
+    },
+    {
+      "path": "models\\real_noaa_v1_selected.joblib",
+      "sha256": "95c300487ba521e07b1a3f80e080b2bb0420aa279b159e8e099abae34b994d22",
+      "copy_matches": true
+    },
+    {
+      "path": "models\\real_noaa_v1_selected.json",
+      "sha256": "7df5ad7757e1cec533083234061d37c870ca9b35ab03527fd7a94205c2befb38",
+      "copy_matches": true
+    },
+    {
+      "path": "models\\v2_innovation\\bundle.joblib",
+      "sha256": "1f72bd10c6905760ed630039b7e91db281ecd1b96713ca1d75083ca54e2cddfa",
+      "copy_matches": true
+    },
+    {
+      "path": "models\\v2_innovation\\bundle.json",
+      "sha256": "6f2d0a58e199df79240c44b6cbfb54544276ddba5758936b327a373a58980606",
+      "copy_matches": true
+    },
+    {
+      "path": "models\\v5_candidate\\candidate_manifest.json",
+      "sha256": "2a1da9a484a599e7be0ece8e273d399b3eabb3569980a3485f803c6cba95aac9",
+      "copy_matches": true
+    },
+    {
+      "path": "models\\v95_candidate\\candidate.joblib",
+      "sha256": "a8e92b6ebc664e2df7d1772cf0a654db0493c992f0db7b7d508e24f0871a903a",
+      "copy_matches": true
+    },
+    {
+      "path": "models\\v95_candidate\\candidate.json",
+      "sha256": "12ad2af5a5cf3a2f2b8d25aa927b43b0693505f9659a8c445cc696ce9a54fc76",
+      "copy_matches": true
+    },
+    {
+      "path": "models\\v2_innovation\\continuous_four_station_20261029\\bundle.joblib",
+      "sha256": "18e459ee21df181d006831268bae562f564ce28a9be1173cd2d87b821eb89e28",
+      "copy_matches": true
+    },
+    {
+      "path": "models\\v2_innovation\\continuous_four_station_20261029\\bundle.json",
+      "sha256": "97e4deaa3dd0da09b87e08704d1f980198f06fdc397a3fa2f78eb9be3576787f",
+      "copy_matches": true
+    },
+    {
+      "path": "configs\\default.json",
+      "sha256": "d1593c42a4815e79c3968598dfa957017f8606f9bb84904c65e4a21a2099005f",
+      "copy_matches": true
+    },
+    {
+      "path": "configs\\v2_innovation.json",
+      "sha256": "abc5d25a5991f97b3cf4c754ece7e478ac7a32b19c539b7ddf551ef7f5d1b5cc",
+      "copy_matches": true
+    }
+  ]
+}

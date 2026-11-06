@@ -1,0 +1,17 @@
+{
+  "version": "full-four-station-2023-2026",
+  "frozen_at_utc": "2026-10-29T08:55:15.686043+00:00",
+  "model_sha256": "18e459ee21df181d006831268bae562f564ce28a9be1173cd2d87b821eb89e28",
+  "data_sha256": "a555466fd81c57f31e8ca89dbdf4d255d1548c959f7d36f8ec7484e6748572cd",
+  "rules_sha256": "36fba7f19e5d254e0564fa1c15b24379511e9a2677349f270b02f313bb9711d8",
+  "config_sha256": "39fc71bbeca13ff1dd8577ab76022f5b86685de4dfe04ef322e2b93e1dab010d",
+  "thresholds": {
+    "original": 0.7320512820512821,
+    "original_protected": 1.0,
+    "qx01": 0.65,
+    "qx01_protected": 1.0,
+    "stuck": 0.95,
+    "drift": 1.01
+  },
+  "training_scope": "2023-2024 all months; 2025 validation; 2026 Jan-Sep temporal evaluation"
+}

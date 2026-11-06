@@ -1,0 +1,9 @@
+.venv/
+node_modules/
+cache/
+tmp/
+.env
+__pycache__/
+data/reviews/
+data/ai_investigations/
+dist/

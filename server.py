@@ -1,0 +1,160 @@
+"""Local Web API. Uses the copied frozen QC engine; never edits observations."""
+import sys, json, uuid, threading, traceback, argparse, webbrowser
+from pathlib import Path
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from urllib.parse import urlparse, parse_qs
+from concurrent.futures import ThreadPoolExecutor
+from http.cookies import SimpleCookie
+from functools import lru_cache
+ROOT=Path(__file__).resolve().parent
+sys.path.insert(0,str(ROOT/'src'))
+from qijian.paths import setup_runtime
+setup_runtime()
+import pandas as pd
+from qijian.v6_console_engine import qc_from_source, sample_csv, FROZEN_SNAPSHOTS
+from qijian.v2_pipeline import load_bundle
+load_bundle=lru_cache(maxsize=1)(load_bundle)
+from qijian.v2_review_policy import receipt, append_receipt, read_receipts, DECISIONS
+from agent import config, run_agent
+POOL=ThreadPoolExecutor(max_workers=1)
+AI_POOL=ThreadPoolExecutor(max_workers=1)
+SESSIONS={}
+LOCK=threading.RLock()
+DEMO=None
+NAMES={'CHI0000ZBAD':'北京大兴','CHI0000ZBTJ':'天津滨海','CHI0000ZBSJ':'石家庄正定','METAR_ZBAA':'北京首都'}
+FIELDS=['row_id','station_id','time','temp_c','neighbor_temp_v2','neighbor_residual','run_hours','model_probability','stuck_score','drift_score','support_index','lane','suspected_type','priority']
+def records(df):
+    return json.loads(df.to_json(orient='records',date_format='iso'))
+def analyze(session, raw=None):
+    global DEMO
+    try:
+        if raw is None:
+            if DEMO is None: DEMO=qc_from_source(ROOT,next(iter(FROZEN_SNAPSHOTS)),decode_evidence=False)
+            result=DEMO
+        else: result=qc_from_source(ROOT,'上传CSV · 运行模型',raw,decode_evidence=False)
+        frame,label,digest=result
+        with LOCK: session.update(frame=frame,label=label,digest=digest,state='ready',error=None)
+        existing={j['id'] for j in session.get('ai_jobs',[])}
+        for path in (ROOT/'data'/'ai_investigations').glob('*.json'):
+            if path.stem in existing:continue
+            report=json.loads(path.read_text(encoding='utf-8'))
+            if report.get('data_sha256')==digest:
+                session.setdefault('ai_jobs',[]).append({'id':path.stem,'row_id':report['row_id'],'digest':digest,'state':'done','report':report,'trace':list(report['evidence'].values())})
+    except Exception as e:
+        with LOCK: session.update(state='error',error=str(e) if isinstance(e,ValueError) else '分析未完成，请查看本机日志并检查输入资料。')
+        traceback.print_exc()
+class Handler(SimpleHTTPRequestHandler):
+    def __init__(self,*args,**kwargs): super().__init__(*args,directory=str(ROOT/'dist'),**kwargs)
+    def session(self):
+        cookies=SimpleCookie(self.headers.get('Cookie',''))
+        sid=cookies['qijian'].value if 'qijian' in cookies else ''
+        with LOCK:
+            if sid not in SESSIONS:
+                sid=uuid.uuid4().hex; SESSIONS[sid]={'state':'empty'}
+            self.sid=sid
+            return SESSIONS[sid]
+    def send(self,data,status=200,mime='application/json; charset=utf-8',filename=None):
+        body=data if isinstance(data,bytes) else json.dumps(data,ensure_ascii=False,allow_nan=False).encode()
+        self.send_response(status);self.send_header('Content-Type',mime);self.send_header('Content-Length',str(len(body)))
+        self.send_header('Cache-Control','no-store');self.send_header('X-Content-Type-Options','nosniff')
+        self.send_header('Set-Cookie',f'qijian={self.sid}; HttpOnly; SameSite=Strict; Path=/')
+        if filename:self.send_header('Content-Disposition',f'attachment; filename="{filename}"')
+        self.end_headers();self.wfile.write(body)
+    def do_GET(self):
+        url=urlparse(self.path)
+        if url.path=='/favicon.ico':
+            self.send_response(204);self.end_headers();return
+        if not url.path.startswith('/api/'):
+            if url.path not in ('/','/index.html') and not url.path.startswith('/assets/'):
+                self.send_error(404);return
+            return super().do_GET()
+        s=self.session();q={k:v[0] for k,v in parse_qs(url.query).items()}
+        try:
+            if url.path=='/api/health':return self.send({'application':'qijian-ai-web','instance':str(ROOT)})
+            if url.path=='/api/status':return self.send({**{k:s.get(k) for k in ['state','error']},'ai_configured':bool(s.get('api_key') or config()['DEEPSEEK_API_KEY']),'ai_model':s.get('ai_model') or config()['DEEPSEEK_MODEL'] or 'deepseek-flash'})
+            if url.path=='/api/agent-jobs':return self.send([j for j in s.get('ai_jobs',[]) if j.get('digest')==s.get('digest')])
+            if url.path=='/api/template':return self.send(sample_csv(),mime='text/csv; charset=utf-8',filename='synthetic_format_example.csv')
+            if url.path=='/api/reviews':return self.send([r for r in read_receipts() if r['versions']['data_sha256']==s.get('digest')])
+            if s.get('state')!='ready':return self.send({'error':'请先载入数据。'},409)
+            df=s['frame'];view=df
+            if q.get('pending')=='1':view=view[view.lane!='retain']
+            if q.get('station'):view=view[view.station_id==q['station']]
+            if q.get('lane'):view=view[view.lane==q['lane']]
+            if q.get('start'):view=view[view.time>=pd.Timestamp(q['start'],tz='UTC')]
+            if q.get('end'):view=view[view.time<pd.Timestamp(q['end'],tz='UTC')+pd.Timedelta(days=1)]
+            if url.path=='/api/summary':
+                _,manifest=load_bundle()
+                return self.send({'rows':len(view),'pending':int((view.lane!='retain').sum()),'stations':[{'id':x,'name':NAMES.get(x,x)} for x in df.station_id.unique()], 'counts':{str(k):int(v) for k,v in view.lane.value_counts().items()},'start':df.time.min().isoformat(),'end':df.time.max().isoformat(),'label':s['label'],'digest':s['digest'],'model':manifest,'decisions':DECISIONS})
+            if url.path=='/api/rows':
+                page=max(0,int(q.get('page',0)));rows=view.sort_values('priority',ascending=False,kind='stable')
+                return self.send({'total':len(rows),'rows':records(rows.iloc[page*30:(page+1)*30][[c for c in FIELDS if c in rows]])})
+            if url.path=='/api/series':
+                rows=view.sort_values('time');station=q.get('station') or str(df.station_id.iloc[0]);rows=rows[rows.station_id==station]
+                if len(rows)>720:rows=rows.tail(720)
+                return self.send(records(rows[[c for c in FIELDS if c in rows]]))
+            if url.path=='/api/detail':
+                found=df[df.row_id==q.get('id')]
+                if found.empty:return self.send({'error':'记录不存在'},404)
+                row=found.iloc[0];hist=df[(df.station_id==row.station_id)&df.time.between(row.time-pd.Timedelta(hours=48),row.time)]
+                return self.send({'record':records(found)[0],'history':records(hist[[c for c in FIELDS if c in hist]])})
+            if url.path=='/api/export':
+                out=view.copy()
+                for col in out.select_dtypes(include=['object','string']).columns:
+                    out[col]=out[col].map(lambda v: "'"+v if isinstance(v,str) and v.startswith(('=','+','-','@')) else v)
+                return self.send(out.to_csv(index=False).encode('utf-8-sig'),mime='text/csv; charset=utf-8',filename='qijian_results.csv')
+            self.send({'error':'接口不存在'},404)
+        except Exception:
+            traceback.print_exc();self.send({'error':'请求失败，请检查筛选条件或本机日志。'},400)
+    def do_POST(self):
+        s=self.session()
+        if self.headers.get('Origin') and self.headers['Origin']!=f'http://{self.headers.get("Host")}':return self.send({'error':'请求来源不符'},403)
+        length=int(self.headers.get('Content-Length','0'))
+        if length>20*1024*1024:return self.send({'error':'文件不得超过20MB'},413)
+        body=self.rfile.read(length)
+        try:
+            if self.path=='/api/ai-config':
+                data=json.loads(body);key=str(data.get('api_key','')).strip();model=str(data.get('model','deepseek-flash')).strip()
+                if not key or len(key)>500 or not model or len(model)>100:raise ValueError('请填写有效的密钥与模型名称')
+                s.update(api_key=key,ai_model=model)
+                return self.send({'configured':True})
+            if self.path=='/api/investigate':
+                if s.get('state')!='ready':raise ValueError('请先载入数据')
+                if not(s.get('api_key') or config()['DEEPSEEK_API_KEY']):raise ValueError('请先配置 DeepSeek API 密钥')
+                data=json.loads(body);ids=data.get('row_ids',[])
+                if not isinstance(ids,list) or not 1<=len(ids)<=5 or any(not isinstance(x,str) for x in ids):raise ValueError('每批选择1至5条观测')
+                if not set(ids)<=set(s['frame'].row_id):raise ValueError('选中观测不存在')
+                with LOCK:
+                    jobs=s.setdefault('ai_jobs',[])
+                    if any(j['state'] in ('running','queued') for j in jobs):raise ValueError('请等待本批 AI 调查完成')
+                    snapshot={k:s.get(k) for k in ('frame','digest','api_key','ai_model')}
+                    for rid in dict.fromkeys(ids):
+                        job={'id':uuid.uuid4().hex,'row_id':rid,'digest':s['digest'],'state':'queued','trace':[]};jobs.append(job)
+                        def work(j=job):
+                            j['state']='running';run_agent(snapshot,j['row_id'],j)
+                        AI_POOL.submit(work)
+                return self.send({'scheduled':len(ids)},202)
+            if self.path in ('/api/demo','/api/analyze'):
+                with LOCK:
+                    if s.get('state')=='running':return self.send({'error':'当前分析尚未完成'},409)
+                    s.update(state='running',error=None)
+                    POOL.submit(analyze,s,body if self.path=='/api/analyze' else None)
+                return self.send({'state':'running'},202)
+            if self.path=='/api/review':
+                if s.get('state')!='ready':return self.send({'error':'请先载入数据'},409)
+                data=json.loads(body);found=s['frame'][s['frame'].row_id==data.get('row_id')]
+                if found.empty:return self.send({'error':'记录不存在'},404)
+                row=found.iloc[0].copy()
+                for key in ('neighbor_evidence_v2','rule_evidence'):
+                    if isinstance(row.get(key),str):row[key]=json.loads(row[key])
+                _,manifest=load_bundle();versions={k:manifest[k] for k in ('model_sha256','rules_sha256','config_sha256')};versions['data_sha256']=s['digest']
+                entry=receipt(row,reviewer=data.get('reviewer',''),decision=data.get('decision',''),note=data.get('note',''),versions=versions,test_only=False)
+                with LOCK:saved=append_receipt(entry)
+                return self.send(saved,201)
+            self.send({'error':'接口不存在'},404)
+        except (ValueError,KeyError,TypeError) as e:self.send({'error':str(e)},400)
+if __name__=='__main__':
+    parser=argparse.ArgumentParser();parser.add_argument('--port',type=int,default=18537);parser.add_argument('--open',action='store_true');args=parser.parse_args()
+    server=ThreadingHTTPServer(('127.0.0.1',args.port),Handler)
+    (ROOT/'tmp'/'web.pid').write_text(str(__import__('os').getpid()))
+    if args.open:webbrowser.open(f'http://127.0.0.1:{args.port}')
+    print(f'气检 Web http://127.0.0.1:{args.port}',flush=True);server.serve_forever()
