@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-06",
+  "frontend_build": "passed",
+  "agent_unit_tests": 4,
+  "api_checks": {
+    "invalid_csv_rejected": true,
+    "synthetic_rows_processed_with_actual_model": 60,
+    "synthetic_pending": 2,
+    "detail_and_csv_export": true,
+    "blank_review_rejected": true,
+    "missing_key_does_not_generate_AI_report": true
+  },
+  "browser": {
+    "desktop": [
+      1440,
+      1000
+    ],
+    "mobile": [
+      390,
+      844
+    ],
+    "mobile_document_width": 390,
+    "history_loaded": true,
+    "table_rows_per_page": 30,
+    "evidence_drawer_opened": true
+  },
+  "original_core_copy_files_verified": 58,
+  "original_core_copy_differences": 0,
+  "deepseek_live_test": "not_run_missing_api_key",
+  "AI_accuracy_improvement": "not_measured"
+}
