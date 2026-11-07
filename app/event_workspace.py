@@ -1,0 +1,229 @@
+"""Event investigation inside the existing QC and review pages; no embedded apps."""
+import json
+import threading
+import uuid
+from html import escape
+import altair as alt
+import pandas as pd
+import streamlit as st
+from ai_workbench import current_jobs, workers
+from agent import config, run_agent
+from event_engine import discover, event_list, event_detail, save_review, reviews
+from ui_shell import navigate, plot
+
+REVIEW_LOCK = threading.Lock()
+JOB_LOCK = threading.Lock()
+TOOL_NAMES = {'inspect_event':'事件范围', 'inspect_observation':'观测与规则',
+              'inspect_time_window':'时间变化', 'inspect_neighbors':'邻站对照', 'search_methods':'方法检索'}
+
+
+def session():
+    digest = st.session_state.qc_data_sha
+    if st.session_state.get('events_digest') != digest:
+        st.session_state.events_cache = discover(st.session_state.qc_data, digest)
+        st.session_state.events_digest = digest
+        st.session_state.pop('event_selected', None)
+        st.session_state.event_page = 0
+    return dict(frame=st.session_state.qc_data, digest=digest, events=st.session_state.events_cache,
+                ai_jobs=current_jobs(), api_key=st.session_state.get('ai_api_key',''),
+                ai_model=st.session_state.get('ai_model_name',''))
+
+
+@st.dialog('DeepSeek 连接设置')
+def connection():
+    st.caption('设置只保存在当前会话；也可从本机 .env 读取。保存设置不会发起模型请求。')
+    with st.form('event_connection'):
+        key=st.text_input('API 密钥',type='password')
+        model=st.text_input('模型名称',value=st.session_state.get('ai_model_name') or config()['DEEPSEEK_MODEL'] or 'deepseek-flash')
+        if st.form_submit_button('保存连接设置',type='primary'):
+            if key.strip():st.session_state.ai_api_key=key.strip()
+            st.session_state.ai_model_name=model.strip()
+            st.rerun()
+
+
+def investigate(source, ids):
+    if not (source['api_key'] or config()['DEEPSEEK_API_KEY']):
+        connection()
+        return
+    if any(j['state'] in ('running','queued') for j in current_jobs()):
+        st.warning('请等待当前调查完成，或取消还未开始的任务。')
+        return
+    lookup={e['id']:e for e in source['events']}
+    for eid in ids[:20]:
+        event=lookup[eid]
+        job=dict(id=uuid.uuid4().hex,event_id=eid,row_id=event['representative'],digest=source['digest'],state='queued',trace=[])
+        st.session_state.investigation_jobs.append(job)
+        snapshot={**source,'event':event}
+        def work(j=job,s=snapshot):
+            with JOB_LOCK:
+                if j['state']=='cancelled':return
+                j['state']='running'
+            run_agent(s,j['row_id'],j)
+        workers().submit(work)
+    st.rerun()
+
+
+def select_event(eid):
+    st.session_state.event_selected=eid
+
+
+def export_events(items):
+    rows=[{'站点':e['station'],'开始 UTC':e['start'],'结束 UTC':e['end'],'影响记录':e['count'],
+           '待核查线索':e['title'],'AI 判断':(e['ai'] or {}).get('conclusion','未调查'),
+           'AI 优先级':(e['ai'] or {}).get('priority',''),
+           '人工处理':(e['review'] or {}).get('decision','未处理'),
+           '复核人':(e['review'] or {}).get('reviewer','')} for e in items]
+    out=pd.DataFrame(rows)
+    for col in out.select_dtypes(include=['object','string']).columns:
+        out[col]=out[col].map(lambda x:"'"+x if isinstance(x,str) and x.startswith(('=','+','-','@')) else x)
+    return out.to_csv(index=False).encode('utf-8-sig')
+
+
+def render_events(review_only=False):
+    source=session();items=event_list(source);reports=[e for e in items if e['ai']]
+    processed=[e for e in items if e['review']]
+    running=any(j['state'] in ('running','queued') for j in source['ai_jobs'])
+    metrics=[('观测记录',f'{len(source["frame"]):,}','当前载入资料'),
+             ('待查证记录 → 事件',f'{sum(e["count"] for e in items):,} → {len(items):,}','连续疑点归组'),
+             ('AI 已调查',str(len(reports)),'真实模型有效报告'),
+             ('人工已处理',str(len(processed)),'保存处理范围与依据')]
+    st.markdown('<div class="event-metrics">'+''.join(f'<div><span>{a}</span><strong>{b}</strong><small>{c}</small></div>' for a,b,c in metrics)+'</div>',unsafe_allow_html=True)
+    if not items:
+        st.success('本次资料没有待查证事件，可切换逐条观测查看完整结果。')
+        return
+    a,b,c,d=st.columns([1.1,1.1,1.1,1.2])
+    with a: station=st.selectbox('站点',['全部站点']+sorted({e['station'] for e in items}),key='event_station')
+    with b: state=st.selectbox('处理状态',['全部事件','待调查','待处理','已处理'],key='event_status')
+    with c: budget=st.selectbox('每批调查上限',[3,5,10,20],index=1,key='event_budget')
+    with d:
+        st.write('')
+        if st.button('模型连接设置',icon=':material/settings:',width='stretch'):connection()
+    statuses={'待调查':'pending','待处理':'assessed','已处理':'reviewed'}
+    visible=[e for e in items if (station=='全部站点' or e['station']==station) and (state=='全部事件' or e['status']==statuses[state])]
+    targets=[e['id'] for e in visible if not e['ai'] and not e['review']][:budget]
+    actions=st.columns([1.2,1,1,2])
+    if actions[0].button(f'优先调查 {len(targets)} 个事件',type='primary',disabled=not targets or running,width='stretch'):
+        investigate(source,targets)
+    actions[1].download_button('导出处理清单',export_events(items),'气检_事件处理清单.csv','text/csv',width='stretch')
+    if running and actions[2].button('取消未开始任务',width='stretch'):
+        with JOB_LOCK:
+            for job in current_jobs():
+                if job['state']=='queued':job['state']='cancelled'
+        st.rerun()
+    with actions[3]:st.caption('AI 调查会向 DeepSeek 发送事件相关证据，按接口用量计费。')
+    if not visible:
+        st.info('没有符合筛选条件的事件。')
+        return
+    if st.session_state.get('event_selected') not in {e['id'] for e in visible}:
+        st.session_state.event_selected=visible[0]['id']
+    selected=st.session_state.event_selected
+    detail=event_detail(source,selected);event=detail['event'];report=detail['report']
+    jobs=[j for j in current_jobs() if j.get('event_id')==selected];job=jobs[-1] if jobs else None
+    with st.container(key='event_canvas'):
+        queue,evidence,verdict=st.columns([.86,1.65,1.08],gap='medium')
+        with queue,st.container(key='event_queue'):
+            st.markdown(f'### 事件队列 <small>{len(visible)} 个</small>',unsafe_allow_html=True)
+            page=min(st.session_state.get('event_page',0),(len(visible)-1)//7)
+            for item in visible[page*7:(page+1)*7]:
+                tag='已处理' if item['review'] else 'AI 已调查' if item['ai'] else '硬约束' if item['hard'] else '待查证'
+                label=f'{item["station"]} · {item["count"]} 条\n{item["title"]}\n{item["start"][:16].replace("T"," ")} · {tag}'
+                st.button(label,key='event_pick_'+item['id'],type='primary' if item['id']==selected else 'secondary',
+                          width='stretch',on_click=select_event,args=(item['id'],))
+            p1,p2,p3=st.columns([1,1.5,1])
+            if p1.button('‹',disabled=page==0,key='event_prev'):
+                st.session_state.event_page=page-1;st.rerun()
+            p2.caption(f'{page+1} / {(len(visible)-1)//7+1}')
+            if p3.button('›',disabled=(page+1)*7>=len(visible),key='event_next'):
+                st.session_state.event_page=page+1;st.rerun()
+        with evidence,st.container(key='event_evidence'):
+            st.markdown('<div class="event-eyebrow">事件证据 / '+escape(selected[:8].upper())+'</div>',unsafe_allow_html=True)
+            st.subheader(event['station']+' · '+event['title'])
+            st.caption(event['start'][:16].replace('T',' ')+' — '+event['end'][:16].replace('T',' ')+' UTC')
+            low='—' if event['temp_min'] is None else f'{event["temp_min"]:.1f}'
+            high='—' if event['temp_max'] is None else f'{event["temp_max"]:.1f}'
+            st.markdown(f'<div class="event-facts"><div><small>影响观测</small><b>{event["count"]} <em>条</em></b></div><div><small>事件跨度</small><b>{event["duration_hours"]:g} <em>小时</em></b></div><div><small>温度范围</small><b>{low}—{high} <em>°C</em></b></div></div>',unsafe_allow_html=True)
+            history=pd.DataFrame(detail['history']);history['time']=pd.to_datetime(history.time,utc=True)
+            st.markdown('**本站与邻站变化**')
+            value_cols=[c for c in ['temp_c','neighbor_temp_v2'] if c in history]
+            long=history.melt(id_vars='time',value_vars=value_cols,var_name='来源',value_name='气温')
+            long['来源']=long['来源'].replace({'temp_c':'本站气温','neighbor_temp_v2':'邻站参考'})
+            curve=alt.Chart(long).mark_line(strokeWidth=2).encode(x=alt.X('time:T',title=None,scale=alt.Scale(type='utc'),axis=alt.Axis(format='%m-%d %H:%M',tickCount=4,labelAngle=0)),y=alt.Y('气温:Q',scale=alt.Scale(zero=False),title='°C'),color=alt.Color('来源:N',scale=alt.Scale(domain=['本站气温','邻站参考'],range=['#6bc5bf','#92a9c5']),title=None),tooltip=[alt.Tooltip('time:T',title='时间 UTC',format='%Y-%m-%d %H:%M'),'来源:N',alt.Tooltip('气温:Q',format='.1f')])
+            window=pd.DataFrame({'start':[pd.Timestamp(event['start'])],'end':[pd.Timestamp(event['end'])]})
+            shade=alt.Chart(window).mark_rect(color='#e0b16e',opacity=.12).encode(x='start:T',x2='end:T')
+            plot(shade+curve,270)
+            st.caption('阴影为事件时段 · 取证截止事件结束时刻 · 缺测保留为空')
+            st.markdown('**AI 取证进度**')
+            @st.fragment(run_every='1s' if running else None)
+            def progress():
+                latest=[j for j in current_jobs() if j.get('event_id')==selected]
+                current=latest[-1] if latest else None
+                used={t['tool'] for t in current.get('trace',[])} if current else set()
+                st.markdown('<div class="event-tools">'+''.join(f'<div><i>{"✓" if name in used else f"0{i+1}"}</i><span>{label}</span><small>{"已取证" if name in used else "待调查"}</small></div>' for i,(name,label) in enumerate(TOOL_NAMES.items()))+'</div>',unsafe_allow_html=True)
+                if running and not any(j['state'] in ('running','queued') for j in current_jobs()):st.rerun()
+            progress()
+            with st.expander('查看事件观测明细'):
+                st.dataframe(history[history.time>=pd.Timestamp(event['start'])],hide_index=True,width='stretch',height=240)
+                st.caption('长事件图表可能抽样；完整资料可在逐条观测视图导出。')
+            with st.expander('事件分组依据'):
+                st.write('同一站点的待查证读数，间隔不超过 3 小时，合并为一个事件；天气候选和其他异常分别归组。分组是待调查线索，不代表已确认故障。')
+        with verdict,st.container(key='event_verdict'):
+            st.markdown('### AI 研判与处理')
+            if report:
+                result=report['result']
+                st.caption('DeepSeek · '+result['priority']+'复核优先级')
+                st.subheader(result['conclusion']);st.write(result['summary'])
+                for claim in result['claims']:
+                    st.markdown('<div class="event-claim">'+escape(claim['statement'])+'<small>'+escape(' / '.join(claim['evidence_ids']))+'</small></div>',unsafe_allow_html=True)
+                with st.expander('反证、不确定性与核查动作',expanded=True):
+                    for text in result['counter_evidence']:st.write('• '+text)
+                    st.write(result['uncertainty'])
+                    for text in result['next_checks']:st.write('→ '+text)
+                with st.expander('核对引用证据'):
+                    for eid,item in report['evidence'].items():
+                        st.caption(eid+' · '+TOOL_NAMES.get(item['tool'],item['tool']));st.json(item['result'],expanded=False)
+                st.download_button('下载 AI 调查报告',json.dumps(report,ensure_ascii=False,indent=2),'气检_事件调查.json','application/json')
+            elif job and job['state'] in ('queued','running'):
+                st.info('已加入队列，等待调查。' if job['state']=='queued' else 'AI 正在调用工具核查这段事件。切换页面不会中断任务。')
+            else:
+                st.markdown('<div class="event-empty"><span>事件 → 证据 → 判断</span><h3>查清这段异常的原因</h3><p>核查持续性、邻站变化与反证，比较天气和设备两种解释。</p></div>',unsafe_allow_html=True)
+                if job and job['state']=='error':st.error(job['error'])
+                if st.button('调查当前事件',type='primary',disabled=running,width='stretch'):
+                    investigate(source,[selected])
+                st.caption('未调用模型时，不展示 AI 判断。')
+            if review_only:
+                render_review(source,detail)
+            else:
+                st.divider()
+                st.markdown('**核对完成后，保存你的判断**')
+                st.caption('进入原异常复核页，处理当前事件并保存证据回执。')
+                st.button('处理当前事件',icon=':material/fact_check:',width='stretch',on_click=navigate,args=('案例复核',))
+                if detail['reviews']:st.success('最近处理：'+detail['reviews'][-1]['decision'])
+    if review_only:
+        records=reviews(source['digest'])
+        with st.expander(f'本次事件处理记录 · {len(records)} 条'):
+            if records:
+                st.dataframe(pd.DataFrame([{'结论':r['decision'],'复核人':r['reviewer'],'依据':r['note'],'AI 判断':r['ai_conclusion'],'与 AI 一致':r['agrees_with_ai'],'时间 UTC':r['created_at_utc']} for r in records]),hide_index=True,width='stretch')
+                st.download_button('导出事件回执',json.dumps(records,ensure_ascii=False,indent=2),'气检_事件复核回执.json','application/json')
+            else:st.caption('完成处理后，回执会显示在这里。')
+
+
+def render_review(source,detail):
+    event,report=detail['event'],detail['report']
+    st.divider();st.markdown('**保存事件处理结论**')
+    with st.form('event_review_'+event['id']):
+        decision=st.selectbox('处理结论',['保留观测','标记待维护核查','证据不足，继续观察'])
+        reviewer=st.text_input('复核人',max_chars=100)
+        note=st.text_area('判断依据',max_chars=2000,placeholder='结合观测曲线、设备资料或 AI 证据填写',height=100)
+        opinion=st.selectbox('与 AI 判断是否一致',['暂不评价','一致，采纳判断','存在分歧']) if report else '暂不评价'
+        submit=st.form_submit_button('确认并保存',type='primary',width='stretch')
+    if submit:
+        try:
+            with REVIEW_LOCK:
+                saved=save_review(source,dict(event_id=event['id'],reviewer=reviewer,note=note,decision=decision,agrees_with_ai=None if opinion=='暂不评价' else opinion=='一致，采纳判断'))
+            st.session_state.event_last_saved=saved
+            st.rerun()
+        except ValueError as exc:st.error(str(exc))
+    saved=st.session_state.get('event_last_saved')
+    if saved and saved['event_id']==event['id'] and saved['data_sha256']==source['digest']:
+        st.success('处理结论已保存，原始观测未修改。')
+        st.download_button('下载本次回执',json.dumps(saved,ensure_ascii=False,indent=2),'气检_事件回执.json','application/json')

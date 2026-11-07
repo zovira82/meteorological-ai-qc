@@ -208,10 +208,9 @@ def interactive_observations(data,namespace,station,period):
 
 
 def render_quality_control(root:Path, manifest:dict, review_only=False):
-    page_heading('异常复核' if review_only else '智能质检', '选中一条记录，对照观测与邻站证据，保存你的判断。' if review_only else '选择观测数据，定位异常读数，查看需要复核的记录。')
+    page_heading('异常复核' if review_only else '智能质检', '核对事件证据，保存处理结论；原始观测始终保留。' if review_only else '整理连续异常，调查事件原因，定位需要处理的观测。')
     if not review_only:
         ready='qc_data' in st.session_state and st.session_state.get('qc_mode_loaded')==st.session_state.get('qc_mode')
-        st.markdown('<div class="workflow"><span class="active">1 · 选择数据</span>' + ('<span class="active">' if ready else '<span>') + '2 · 查看结果</span><span>3 · 复核与导出</span></div>',unsafe_allow_html=True)
         with st.expander('数据来源与导入', expanded=not ready):
             available = list(MODES) if (root/'reports/continuous_four_station_20261029/real_background_predictions.csv').exists() else ['NOAA真实观测 · 冻结结果','上传CSV · 运行模型']
             if st.session_state.get('qc_mode') not in available:
@@ -232,6 +231,7 @@ def render_quality_control(root:Path, manifest:dict, review_only=False):
             try:
                 with st.spinner('正在检测观测…' if mode.startswith('上传') else '正在载入观测…'):
                     _load_source(root,mode,file_bytes)
+                st.rerun()
             except (ValueError,OSError,KeyError,TypeError) as exc:
                 st.error(f'无法完成质检：{exc}')
                 return
@@ -249,14 +249,16 @@ def render_quality_control(root:Path, manifest:dict, review_only=False):
             st.button('用示例开始',type='primary',on_click=navigate,args=('智能质检',sample_mode,True))
         return
     data=st.session_state.qc_data
-    if not review_only:
-        st.button('进入 AI 研判', icon=':material/neurology:', type='primary',
-                  on_click=navigate, args=('AI研判',), key='qc_to_ai')
     if data.empty:
         st.info('这份数据没有可检测记录。')
         return
     namespace=sha256((st.session_state.qc_data_sha+st.session_state.qc_mode_loaded).encode()).hexdigest()[:10]
     st.caption(f'{SOURCE_LABELS[st.session_state.qc_mode_loaded]} · {data.time.min():%Y-%m-%d} 至 {data.time.max():%Y-%m-%d} · UTC')
+    mode_view=st.radio('查看方式',['事件研判','逐条观测'],horizontal=True,key='qc_view_mode',label_visibility='collapsed')
+    if mode_view=='事件研判':
+        from event_workspace import render_events
+        render_events(review_only=review_only)
+        return
     if review_only:
         from ai_workbench import order_for_review
         choices=order_for_review(data[data.lane!='retain'])

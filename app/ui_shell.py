@@ -52,6 +52,11 @@ def shell():
     alt.theme.register('qijian_dark', enable=True)(chart_theme)
     st.markdown(f'<style>{Path(__file__).with_name("theme.css").read_text(encoding="utf-8")}</style>', unsafe_allow_html=True)
     st.session_state.setdefault('workspace_view', '首页')
+    requested = st.query_params.get('page')
+    if requested in {'首页','智能质检','案例复核','四站空间实验','使用指南','多维分析','项目总览','历史案例','技术机制','实验评估','数据溯源','AI研判'} and requested != st.session_state.get('_web_entry'):
+        st.session_state.workspace_view = requested
+        st.session_state._web_entry = requested
+    if st.session_state.workspace_view=='AI研判':st.session_state.workspace_view='智能质检'
     if st.session_state.workspace_view in {'实验对比', '漂移实验'}:
         st.session_state.workspace_view = '实验评估'
     elif st.session_state.workspace_view == '扩展证据':
@@ -60,7 +65,6 @@ def shell():
         st.markdown('<div class="qx-brand"><span class="qx-logo">◉</span><div>气检<small>气象观测质检</small></div></div>', unsafe_allow_html=True)
         st.caption('工作空间')
         routes = [('首页', '首页', ':material/home:', 'home'),
-                  ('AI研判', 'AI 研判', ':material/neurology:', 'ai'),
                   ('智能质检', '智能质检', ':material/query_stats:', 'qc'),
                   ('案例复核', '异常复核', ':material/fact_check:', 'review'),
                   ('四站空间实验', '站点对比', ':material/hub:', 'spatial')]
@@ -129,6 +133,7 @@ def render_guide():
                    if (root / 'reports/continuous_four_station_20261029/real_background_predictions.csv').exists()
                    else 'NOAA真实观测 · 冻结结果')
     page_heading('使用指南','按一次完整任务，认识气检的四个工作环节。','气检 / 快速上手')
+    st.info('智能质检默认按事件整理连续疑点。可调查单个事件或批量调查，在异常复核页保存事件结论；切换“逐条观测”仍可使用原有记录与曲线流程。')
     steps=['01 准备数据','02 查看检测','03 对照证据','04 导出结果']
     selected=st.radio('操作流程',steps,horizontal=True,key='guide_step',label_visibility='collapsed')
     i=steps.index(selected)
@@ -147,6 +152,9 @@ def render_guide():
 
 def render_mechanisms(manifest):
     page_heading('技术机制','时空证据、分型检测与复核闭环。','气检 / METHOD ATLAS')
+    with st.expander('事件归组与 AI 调查如何衔接'):
+        st.write('检测器先发现读数疑点；同站相邻疑点间隔不超过 3 小时，按天气候选和其他异常分别归组。DeepSeek 必须检查整个事件、观测与规则、时间变化、邻站和项目方法五类证据，才能提交带引用的结论。')
+        st.write('AI 结论用于调整事件复核优先级。硬约束异常始终优先；最终由人工保存处理决定，并记录是否与 AI 存在分歧。原始读数不自动修复。未连接模型时，不生成模拟的 AI 结论。')
     choices=['QX-01 · 时空多证据门控','QX-02 · 精度感知分型','QX-03 · 三级复核与回执']
     selected=st.radio('技术模块',choices,horizontal=True,key='mechanism_tab',label_visibility='collapsed')
     i=choices.index(selected)

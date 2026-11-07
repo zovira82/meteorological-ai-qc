@@ -32,7 +32,7 @@ def current_jobs():
             try:
                 report = json.loads(path.read_text(encoding='utf-8'))
                 if report.get('data_sha256') == digest and report.get('live_model') is True:
-                    jobs.append(dict(id=path.stem, digest=digest, row_id=report['row_id'],
+                    jobs.append(dict(id=path.stem, digest=digest, row_id=report['row_id'], event_id=report.get('event',{}).get('id'),
                                      state='done', report=report,
                                      trace=list(report['evidence'].values())))
             except (OSError, ValueError, KeyError):

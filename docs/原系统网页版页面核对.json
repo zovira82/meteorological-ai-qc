@@ -3,62 +3,67 @@
   "checks": [
     {
       "page": "首页",
-      "seconds": 4.94,
+      "seconds": 12.52,
       "exceptions": []
     },
     {
       "page": "体验示例 / 智能质检",
-      "seconds": 5.28,
+      "seconds": 22.14,
       "exceptions": []
     },
     {
-      "page": "AI研判",
-      "seconds": 0.17,
+      "page": "原逐条观测视图",
+      "seconds": 0.41,
+      "exceptions": []
+    },
+    {
+      "page": "返回事件视图",
+      "seconds": 0.2,
       "exceptions": []
     },
     {
       "page": "异常复核",
-      "seconds": 0.17,
+      "seconds": 0.19,
       "exceptions": []
     },
     {
       "page": "站点对比",
-      "seconds": 0.38,
+      "seconds": 0.3,
       "exceptions": []
     },
     {
       "page": "使用指南",
-      "seconds": 0.06,
+      "seconds": 0.05,
       "exceptions": []
     },
     {
       "page": "统计分析",
-      "seconds": 2.75,
+      "seconds": 2.56,
       "exceptions": []
     },
     {
       "page": "项目总览",
-      "seconds": 0.08,
+      "seconds": 0.06,
       "exceptions": []
     },
     {
       "page": "历史案例",
-      "seconds": 3.75,
+      "seconds": 3.19,
       "exceptions": []
     },
     {
       "page": "技术机制",
-      "seconds": 0.14,
+      "seconds": 0.05,
       "exceptions": []
     },
     {
       "page": "实验评估",
-      "seconds": 1.31,
+      "seconds": 1.75,
       "exceptions": []
     },
     {
       "page": "数据溯源",
-      "seconds": 0.09,
+      "seconds": 0.2,
       "exceptions": []
     }
   ],

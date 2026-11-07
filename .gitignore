@@ -6,4 +6,5 @@ tmp/
 __pycache__/
 data/reviews/
 data/ai_investigations/
+data/event_reviews/
 dist/
