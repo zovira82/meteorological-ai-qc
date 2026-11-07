@@ -52,6 +52,15 @@ def _export(data):
     return result.to_csv(index=False).encode('utf-8-sig')
 
 
+def source_is_ready(state):
+    if 'qc_data' not in state or state.get('qc_mode_loaded')!=state.get('qc_mode'):
+        return False
+    if str(state.get('qc_mode','')).startswith('上传'):
+        upload=state.get('qc_upload')
+        return upload is not None and sha256(upload.getvalue()).hexdigest()==state.get('qc_data_sha')
+    return True
+
+
 def _open_review(row_id):
     st.session_state.review_row_id = row_id
     navigate('案例复核')
@@ -210,7 +219,7 @@ def interactive_observations(data,namespace,station,period):
 def render_quality_control(root:Path, manifest:dict, review_only=False):
     page_heading('异常复核' if review_only else '智能质检', '核对事件证据，保存处理结论；原始观测始终保留。' if review_only else '整理连续异常，调查事件原因，定位需要处理的观测。')
     if not review_only:
-        ready='qc_data' in st.session_state and st.session_state.get('qc_mode_loaded')==st.session_state.get('qc_mode')
+        ready=source_is_ready(st.session_state)
         with st.expander('数据来源与导入', expanded=not ready):
             available = list(MODES) if (root/'reports/continuous_four_station_20261029/real_background_predictions.csv').exists() else ['NOAA真实观测 · 冻结结果','上传CSV · 运行模型']
             if st.session_state.get('qc_mode') not in available:

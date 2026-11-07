@@ -5,14 +5,17 @@
   "history": {"observations": 130358, "pending_records": 8727, "events": 4573},
   "grouping_timing_seconds": {"before": 9.78, "after": 0.81, "note": "同一份历史资料的本机单次测量；不代表所有机器的延迟保证"},
   "checks": {
-    "unit_and_integration_tests": "11 passed",
+    "unit_and_integration_tests": "13 passed",
     "original_pages": "11 个原页面及事件/逐条观测切换通过，记录见原系统网页版页面核对.json",
     "review_roundtrip": "空白校验、事件范围、保存、回执、数据哈希隔离通过；使用临时目录，未向实际业务数据写入测试结论",
     "tool_investigation": "脚本化传输验证五类工具和引用校验，不是实际 DeepSeek 输出",
     "causality": "事件及邻站工具排除晚于判断时刻的观测",
     "desktop": "1600×1000 已检查；主页面单一 frame；未发现文档水平溢出",
     "mobile": "390×844 已检查；事件证据与处理区域顺序展开，无文档水平溢出",
-    "download": "浏览器下载事件处理清单成功，文件名气检_事件处理清单.csv"
+    "download": "浏览器下载事件处理清单成功，文件名气检_事件处理清单.csv，共 4573 条事件",
+    "upload": "浏览器验证缺少 time 列的 CSV 被拦截；替换有效文件后保持导入区域展开并提示重新质检；重算后显示新站点并清除旧事件",
+    "statistics_sync": "同一浏览器会话上传测试数据后进入统计分析，显示 60 条观测、2 条复核候选、SELFTEST_A/B 两站；无 Streamlit 异常",
+    "no_api_key": "未配置密钥时进入模型连接设置，不生成伪造的 AI 研判结果"
   },
   "live_deepseek_verified": false,
   "remaining": "本机尚未配置 DeepSeek 密钥，实际模型归因质量、速度、费用和人工采纳率待真实调用验证"

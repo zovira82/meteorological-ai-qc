@@ -35,6 +35,12 @@ def test_event_tool_excludes_future_and_requires_event_evidence():
     assert 'future' not in inv.frame.row_id.tolist()
 
 
+def test_missing_temperature_is_not_fabricated_as_zero():
+    source=frame()
+    source['temp_c']=pd.Series([pd.NA]*len(source),dtype='Float64')
+    assert all(e['temp_min'] is None and e['temp_max'] is None for e in engine.discover(source,'x'))
+
+
 def test_event_feedback_keeps_scope_hash_and_does_not_modify_observations(tmp_path,monkeypatch):
     monkeypatch.setattr(engine,'ROOT',tmp_path)
     source=frame();before=source.copy(deep=True)

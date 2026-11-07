@@ -31,8 +31,8 @@ def discover(frame, digest):
         kind=min(counts,key=lambda name:(-counts[name],name))
         hard=any(r['lane']=='hard' for r in part)
         duration=float((last['time']-first['time']).total_seconds()/3600)
-        temps=[float(r['temp_c']) for r in part if r['temp_c'] is not None and math.isfinite(float(r['temp_c']))]
-        priorities=[float(r['priority']) for r in part if r['priority'] is not None and math.isfinite(float(r['priority']))]
+        temps=[float(r['temp_c']) for r in part if pd.notna(r['temp_c']) and math.isfinite(float(r['temp_c']))]
+        priorities=[float(r['priority']) for r in part if pd.notna(r['priority']) and math.isfinite(float(r['priority']))]
         events.append(dict(id=hashlib.sha256(identity.encode()).hexdigest()[:20],
             station_id=str(first['station_id']),station=NAMES.get(str(first['station_id']),str(first['station_id'])),
             start=first['time'].isoformat(),end=last['time'].isoformat(),duration_hours=duration,

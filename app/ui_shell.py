@@ -52,10 +52,6 @@ def shell():
     alt.theme.register('qijian_dark', enable=True)(chart_theme)
     st.markdown(f'<style>{Path(__file__).with_name("theme.css").read_text(encoding="utf-8")}</style>', unsafe_allow_html=True)
     st.session_state.setdefault('workspace_view', '首页')
-    requested = st.query_params.get('page')
-    if requested in {'首页','智能质检','案例复核','四站空间实验','使用指南','多维分析','项目总览','历史案例','技术机制','实验评估','数据溯源','AI研判'} and requested != st.session_state.get('_web_entry'):
-        st.session_state.workspace_view = requested
-        st.session_state._web_entry = requested
     if st.session_state.workspace_view=='AI研判':st.session_state.workspace_view='智能质检'
     if st.session_state.workspace_view in {'实验对比', '漂移实验'}:
         st.session_state.workspace_view = '实验评估'
