@@ -1,0 +1,19 @@
+{
+  "layout": {
+    "queue_height": 843,
+    "evidence_height": 968,
+    "verdict_height": 860,
+    "full_report_width": 1257,
+    "claims_preserved": 7,
+    "desktop_width": 1600,
+    "mobile_width": 390,
+    "horizontal_overflow": false,
+    "streamlit_exceptions": 0
+  },
+  "connection": {
+    "storage": "Windows DPAPI, current user local app data, separated by project path",
+    "default_remember": true,
+    "password_field_empty_on_open": true,
+    "no_live_api_call_in_this_check": true
+  }
+}

@@ -7,7 +7,8 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 from ai_workbench import current_jobs, workers
-from agent import config, run_agent
+from agent import config, run_agent, ROOT
+from connection_store import load_connection, save_connection, forget_connection
 from event_engine import discover, event_list, event_detail, save_review, reviews
 from ui_shell import navigate, plot
 
@@ -31,14 +32,37 @@ def session():
 
 @st.dialog('DeepSeek 连接设置')
 def connection():
-    st.caption('设置只保存在当前会话；也可从本机 .env 读取。保存设置不会发起模型请求。')
+    saved=load_connection(ROOT)
+    configured=config()
+    current_key=st.session_state.get('ai_api_key') or configured['DEEPSEEK_API_KEY']
+    if saved:
+        st.success('已记住本机连接，重开系统会自动读取。')
+    elif current_key:
+        st.info('已有可用密钥。保留输入框为空即可沿用。')
+    st.caption('记住后，密钥由 Windows 当前账户加密保存在本机用户目录，不写入工程或导出报告。保存不会调用模型。')
     with st.form('event_connection'):
-        key=st.text_input('API 密钥',type='password')
-        model=st.text_input('模型名称',value=st.session_state.get('ai_model_name') or config()['DEEPSEEK_MODEL'] or 'deepseek-flash')
+        key=st.text_input('API 密钥',type='password',placeholder='已配置，留空保留原密钥' if current_key else '输入 DeepSeek API 密钥')
+        model=st.text_input('模型名称',value=st.session_state.get('ai_model_name') or configured['DEEPSEEK_MODEL'] or 'deepseek-flash')
+        remember=st.checkbox('记住本机连接',value=True,help='仅此 Windows 账户和此项目可自动读取；取消勾选则仅保留当前会话。')
         if st.form_submit_button('保存连接设置',type='primary'):
-            if key.strip():st.session_state.ai_api_key=key.strip()
-            st.session_state.ai_model_name=model.strip()
-            st.rerun()
+            effective=key.strip() or current_key
+            try:
+                if not effective:raise ValueError('请先输入 API 密钥。')
+                if not model.strip():raise ValueError('请填写模型名称。')
+                if remember:save_connection(ROOT,effective,model)
+                else:forget_connection(ROOT)
+                st.session_state.ai_api_key=effective
+                st.session_state.ai_model_name=model.strip()
+                st.session_state.event_connection_notice='已记住本机连接，下次打开自动读取。' if remember else '连接仅保留在当前会话。'
+                st.rerun()
+            except (OSError,ValueError) as exc:
+                st.error(str(exc) if isinstance(exc,ValueError) else '保存失败，请检查本机用户目录是否可写。')
+    if saved and st.button('清除本机已保存连接',type='tertiary'):
+        forget_connection(ROOT)
+        st.session_state.pop('ai_api_key',None)
+        st.session_state.pop('ai_model_name',None)
+        st.session_state.event_connection_notice='已清除本机保存的连接；如 .env 或环境变量另有配置，仍可从那里读取。'
+        st.rerun()
 
 
 def investigate(source, ids):
@@ -88,8 +112,47 @@ def open_event_review():
     st.rerun(scope='app')
 
 
+def report_preview(text, limit=190):
+    text=str(text).strip()
+    if len(text)<=limit:return text
+    cut=text.rfind('。',0,limit)
+    return text[:cut+1]+'…' if cut>=limit//2 else text[:limit]+'…'
+
+
+def render_full_report(report,event_id):
+    result=report['result']
+    panel=st.expander(f'完整研判报告 · {len(result["claims"])} 条依据',key='event_report_'+event_id,on_change='rerun')
+    if not panel.open:return
+    with panel:
+        summary,limits,refs=st.tabs(['研判依据','反证与核查','引用原始证据'],key='event_report_tabs_'+event_id,on_change='rerun')
+        if summary.open:
+            with summary:
+                st.write(result['summary'])
+                columns=st.columns(2,gap='large')
+                for index,claim in enumerate(result['claims']):
+                    with columns[index%2]:
+                        st.markdown('<div class="event-claim">'+escape(claim['statement'])+'<small>'+escape(' / '.join(claim['evidence_ids']))+'</small></div>',unsafe_allow_html=True)
+        if limits.open:
+            with limits:
+                left,right=st.columns(2,gap='large')
+                with left:
+                    st.markdown('**反证与不确定性**')
+                    for text in result['counter_evidence']:st.write('• '+text)
+                    st.write(result['uncertainty'])
+                with right:
+                    st.markdown('**建议核查动作**')
+                    for index,text in enumerate(result['next_checks'],1):st.write(f'{index}. {text}')
+        if refs.open:
+            with refs:
+                for eid,item in report['evidence'].items():
+                    with st.expander(eid+' · '+TOOL_NAMES.get(item['tool'],item['tool'])):
+                        st.json(item['result'],expanded=False)
+
+
 @st.fragment
 def render_events(review_only=False):
+    notice=st.session_state.pop('event_connection_notice',None)
+    if notice:st.success(notice)
     source=session();items=event_list(source);reports=[e for e in items if e['ai']]
     processed=[e for e in items if e['review']]
     running=any(j['state'] in ('running','queued') for j in source['ai_jobs'])
@@ -179,17 +242,15 @@ def render_events(review_only=False):
             if report:
                 result=report['result']
                 st.caption('DeepSeek · '+result['priority']+'复核优先级')
-                st.subheader(result['conclusion']);st.write(result['summary'])
-                for claim in result['claims']:
-                    st.markdown('<div class="event-claim">'+escape(claim['statement'])+'<small>'+escape(' / '.join(claim['evidence_ids']))+'</small></div>',unsafe_allow_html=True)
-                with st.expander('反证、不确定性与核查动作',expanded=True):
-                    for text in result['counter_evidence']:st.write('• '+text)
-                    st.write(result['uncertainty'])
-                    for text in result['next_checks']:st.write('→ '+text)
-                with st.expander('核对引用证据'):
-                    for eid,item in report['evidence'].items():
-                        st.caption(eid+' · '+TOOL_NAMES.get(item['tool'],item['tool']));st.json(item['result'],expanded=False)
-                st.download_button('下载 AI 调查报告',json.dumps(report,ensure_ascii=False,indent=2),'气检_事件调查.json','application/json')
+                st.subheader(result['conclusion'])
+                st.write(report_preview(result['summary']))
+                st.markdown('**判断边界**')
+                st.write(report_preview(result['uncertainty'],120))
+                if result['next_checks']:
+                    st.markdown('**优先核查**')
+                    st.write(report_preview(result['next_checks'][0],120))
+                st.caption(f'以上为摘要；{len(result["claims"])} 条完整依据、反证与引用见下方「完整研判报告」。')
+                st.download_button('下载完整报告',lambda:json.dumps(report,ensure_ascii=False,indent=2),'气检_事件调查.json','application/json',on_click='ignore')
             elif job and job['state'] in ('queued','running'):
                 st.info('已加入队列，等待调查。' if job['state']=='queued' else 'AI 正在调用工具核查这段事件。切换页面不会中断任务。')
             else:
@@ -207,6 +268,9 @@ def render_events(review_only=False):
                 if st.button('处理当前事件',icon=':material/fact_check:',width='stretch'):
                     open_event_review()
                 if detail['reviews']:st.success('最近处理：'+detail['reviews'][-1]['decision'])
+    if report:
+        with st.container(key='event_report_panel'):
+            render_full_report(report,selected)
     if review_only:
         records=reviews(source['digest'])
         with st.expander(f'本次事件处理记录 · {len(records)} 条'):

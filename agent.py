@@ -19,13 +19,15 @@ MATRIX=VECTOR.transform([x[1]+x[2] for x in METHODS])
 def clean(value):
     return json.loads(pd.DataFrame([value]).to_json(orient='records',date_format='iso'))[0]
 def config():
+    from connection_store import load_connection
     values={}
     path=ROOT/'.env'
     if path.exists():
         for line in path.read_text(encoding='utf-8-sig').splitlines():
             if '=' in line and not line.lstrip().startswith('#'):
                 k,v=line.split('=',1);values[k.strip()]=v.strip().strip('"').strip("'")
-    return {k:os.environ.get(k,values.get(k,'')) for k in ('DEEPSEEK_API_KEY','DEEPSEEK_MODEL')}
+    saved=load_connection(ROOT)
+    return {k:saved.get(k) or os.environ.get(k,values.get(k,'')) for k in ('DEEPSEEK_API_KEY','DEEPSEEK_MODEL')}
 def tool(name,description,properties,required=None):
     return {'type':'function','function':{'name':name,'description':description,'parameters':{'type':'object','properties':properties,'required':required or list(properties),'additionalProperties':False}}}
 TOOLS=[tool('inspect_observation','读取目标观测及冻结模型、规则的检测证据。',{}),
