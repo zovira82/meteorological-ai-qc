@@ -79,6 +79,16 @@ def export_events(items):
     return out.to_csv(index=False).encode('utf-8-sig')
 
 
+def change_event_page(delta):
+    st.session_state.event_page=max(0,st.session_state.get('event_page',0)+delta)
+
+
+def open_event_review():
+    navigate('案例复核')
+    st.rerun(scope='app')
+
+
+@st.fragment
 def render_events(review_only=False):
     source=session();items=event_list(source);reports=[e for e in items if e['ai']]
     processed=[e for e in items if e['review']]
@@ -104,7 +114,7 @@ def render_events(review_only=False):
     actions=st.columns([1.2,1,1,2])
     if actions[0].button(f'优先调查 {len(targets)} 个事件',type='primary',disabled=not targets or running,width='stretch'):
         investigate(source,targets)
-    actions[1].download_button('导出处理清单',export_events(items),'气检_事件处理清单.csv','text/csv',width='stretch')
+    actions[1].download_button('导出处理清单',lambda:export_events(items),'气检_事件处理清单.csv','text/csv',width='stretch',on_click='ignore')
     if running and actions[2].button('取消未开始任务',width='stretch'):
         with JOB_LOCK:
             for job in current_jobs():
@@ -130,11 +140,9 @@ def render_events(review_only=False):
                 st.button(label,key='event_pick_'+item['id'],type='primary' if item['id']==selected else 'secondary',
                           width='stretch',on_click=select_event,args=(item['id'],))
             p1,p2,p3=st.columns([1,1.5,1])
-            if p1.button('‹',disabled=page==0,key='event_prev'):
-                st.session_state.event_page=page-1;st.rerun()
+            p1.button('‹',disabled=page==0,key='event_prev',on_click=change_event_page,args=(-1,))
             p2.caption(f'{page+1} / {(len(visible)-1)//7+1}')
-            if p3.button('›',disabled=(page+1)*7>=len(visible),key='event_next'):
-                st.session_state.event_page=page+1;st.rerun()
+            p3.button('›',disabled=(page+1)*7>=len(visible),key='event_next',on_click=change_event_page,args=(1,))
         with evidence,st.container(key='event_evidence'):
             st.markdown('<div class="event-eyebrow">事件证据 / '+escape(selected[:8].upper())+'</div>',unsafe_allow_html=True)
             st.subheader(event['station']+' · '+event['title'])
@@ -196,7 +204,8 @@ def render_events(review_only=False):
                 st.divider()
                 st.markdown('**核对完成后，保存你的判断**')
                 st.caption('进入原异常复核页，处理当前事件并保存证据回执。')
-                st.button('处理当前事件',icon=':material/fact_check:',width='stretch',on_click=navigate,args=('案例复核',))
+                if st.button('处理当前事件',icon=':material/fact_check:',width='stretch'):
+                    open_event_review()
                 if detail['reviews']:st.success('最近处理：'+detail['reviews'][-1]['decision'])
     if review_only:
         records=reviews(source['digest'])

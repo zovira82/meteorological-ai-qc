@@ -22,7 +22,9 @@ def forensic_frame(data: pd.DataFrame) -> pd.DataFrame:
     """Append causal descriptive features; preserves row IDs and input order."""
     if not {'row_id','station_id','time','temp_c','lane'}.issubset(data):
         raise ValueError('缺少分析所需的质检列')
-    df=data.copy(deep=True)
+    # Only add/replace columns below; share untouched columns instead of copying
+    # the large evidence strings and every model intermediate into a new table.
+    df=data.copy(deep=False)
     df['time']=pd.to_datetime(df.time,utc=True)
     if df.time.isna().any(): raise ValueError('检测记录包含无效时间')
     df['station_id']=df.station_id.astype(str)
@@ -31,14 +33,17 @@ def forensic_frame(data: pd.DataFrame) -> pd.DataFrame:
     df['weekday_utc']=df.time.dt.dayofweek
     df['is_review']=df.lane.ne('retain')
     df['lane_name']=df.lane.map(LANES).fillna(df.lane.astype(str))
-    ordered=df.sort_values(['station_id','time'],kind='stable')
+    if df.row_id.duplicated().any():
+        raise ValueError('检测记录包含重复 row_id')
+    ordered=df[['row_id','station_id','time','temp_c']].sort_values(['station_id','time'],kind='stable')
     prev=ordered.groupby('station_id').temp_c.shift()
     prev_time=ordered.groupby('station_id').time.shift()
     delta=(ordered.time-prev_time).dt.total_seconds()/3600
     ordered['step_hours_v7']=delta
     ordered['temperature_change_cph_v7']=((ordered.temp_c-prev)/delta).where((delta>0)&(delta<=3))
-    result=ordered[['row_id','step_hours_v7','temperature_change_cph_v7']]
-    df=df.merge(result,on='row_id',how='left',validate='one_to_one',sort=False)
+    result=ordered.set_index('row_id')
+    for column in ['step_hours_v7','temperature_change_cph_v7']:
+        df[column]=df.row_id.map(result[column])
     return df
 
 

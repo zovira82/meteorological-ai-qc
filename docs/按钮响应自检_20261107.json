@@ -1,0 +1,108 @@
+{
+  "before_server_seconds": [
+    {
+      "action": "home",
+      "seconds": 5.846,
+      "errors": []
+    },
+    {
+      "action": "load_history",
+      "seconds": 6.244,
+      "errors": []
+    },
+    {
+      "action": "select_event_0",
+      "seconds": 0.467,
+      "errors": []
+    },
+    {
+      "action": "select_event_1",
+      "seconds": 0.21,
+      "errors": []
+    },
+    {
+      "action": "select_event_2",
+      "seconds": 0.211,
+      "errors": []
+    },
+    {
+      "action": "review",
+      "seconds": 0.216,
+      "errors": []
+    },
+    {
+      "action": "analytics",
+      "seconds": 2.653,
+      "errors": []
+    },
+    {
+      "action": "guide",
+      "seconds": 0.047,
+      "errors": []
+    },
+    {
+      "action": "back_to_qc",
+      "seconds": 0.178,
+      "errors": []
+    }
+  ],
+  "after_server_seconds": [
+    {
+      "action": "home",
+      "seconds": 5.05,
+      "errors": []
+    },
+    {
+      "action": "load_history",
+      "seconds": 5.156,
+      "errors": []
+    },
+    {
+      "action": "select_event_0",
+      "seconds": 0.134,
+      "errors": []
+    },
+    {
+      "action": "select_event_1",
+      "seconds": 0.146,
+      "errors": []
+    },
+    {
+      "action": "select_event_2",
+      "seconds": 0.126,
+      "errors": []
+    },
+    {
+      "action": "review",
+      "seconds": 0.135,
+      "errors": []
+    },
+    {
+      "action": "analytics",
+      "seconds": 1.45,
+      "errors": []
+    },
+    {
+      "action": "guide",
+      "seconds": 0.05,
+      "errors": []
+    },
+    {
+      "action": "back_to_qc",
+      "seconds": 0.153,
+      "errors": []
+    }
+  ],
+  "browser_navigation_pointer_to_heading_ms": [
+    253,
+    285,
+    855
+  ],
+  "browser_end_to_end_including_automation_ms": [
+    2869,
+    1698,
+    2478
+  ],
+  "checks": "9 targeted tests and 2 existing feature tests passed",
+  "limits": "单机单次测量；标题出现不等于所有图表加载完毕；系统内存占用曾达到95.8%；未执行付费AI调用"
+}

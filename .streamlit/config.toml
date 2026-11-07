@@ -3,6 +3,9 @@ address = "127.0.0.1"
 port = 18538
 maxUploadSize = 20
 headless = true
+fileWatcherType = "none"
+websocketPingInterval = 60
+disconnectedSessionTTL = 300
 
 [browser]
 gatherUsageStats = false

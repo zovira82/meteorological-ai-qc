@@ -99,12 +99,15 @@ def render_v7_analytics(root:Path):
         st.caption(SOURCE_LABELS.get(st.session_state.get('qc_mode_loaded'),'当前质检结果'))
         st.button('返回智能质检',width='stretch',on_click=navigate,args=('智能质检',))
     if station!='all':x=x[x.station_id==station]
-    x=x[x.lane.isin(lanes)].copy()
+    if set(lanes)!=set(LANE_LABEL):
+        x=x[x.lane.isin(lanes)]
     if x.empty:st.info('筛选后无记录');return
     default_start=max(x.time.min().date(),(x.time.max()-pd.Timedelta(days=29)).date())
     dates=st.date_input('分析时段 · UTC',value=(default_start,x.time.max().date()),min_value=x.time.min().date(),max_value=x.time.max().date(),key='v8_date_'+st.session_state.get('qc_data_sha','')[:10])
     if isinstance(dates,(tuple,list)) and len(dates)==2:
-        x=x[x.time.dt.date.between(dates[0],dates[1])].copy()
+        begin=pd.Timestamp(dates[0],tz='UTC')
+        end=pd.Timestamp(dates[1],tz='UTC')+pd.Timedelta(days=1)
+        x=x[x.time.ge(begin)&x.time.lt(end)]
     elif isinstance(dates,(tuple,list)) and len(dates)==1:
         st.info('请再选择结束日期。');return
     if x.empty:st.info('当前时段没有观测。');return
@@ -143,7 +146,7 @@ def render_v7_analytics(root:Path):
                     if len(frame)>3500:
                         step=max(1,len(frame)//2500)
                         frame=pd.concat([frame[frame.is_review],frame[~frame.is_review].iloc[::step]]).drop_duplicates('row_id').sort_values('time')
-                    frame=frame.copy();frame['station']=frame.station_id.map(NAMES).fillna(frame.station_id)
+                    frame=frame[['row_id','station_id','time','temp_c','is_review','lane_name']].copy();frame['station']=frame.station_id.map(NAMES).fillna(frame.station_id)
                     frame['时间 UTC']=frame.time.dt.strftime('%Y-%m-%d %H:%M')
                     base=alt.Chart(frame).encode(x=alt.X('time:T',title='UTC观测时间',scale=alt.Scale(type='utc')),y=alt.Y('temp_c:Q',title='气温 °C',scale=alt.Scale(zero=False)))
                     line=base.mark_line(strokeWidth=1.65,opacity=.83).encode(color=alt.Color('station:N',legend=alt.Legend(title=None),scale=alt.Scale(range=['#65c4b9','#86a6cc','#ddb783','#ac96da'])),tooltip=['station','时间 UTC:N','temp_c:Q'])
@@ -240,7 +243,8 @@ def render_v7_analytics(root:Path):
             with t4:
                 with st.container(key='analytics_card_report'):
                     section('检测分析报告')
-                    st.download_button('下载HTML质检报告',export_audit_html(x,source=st.session_state.get('qc_source','本地检测结果')),file_name='气检_检测分析报告.html',mime='text/html',type='primary',width='stretch')
-                    st.download_button('导出当前特征数据CSV',x.to_csv(index=False).encode('utf-8-sig'),file_name='气检_特征数据.csv',mime='text/csv',width='stretch')
+                    source_label=st.session_state.get('qc_source','本地检测结果')
+                    st.download_button('下载HTML质检报告',lambda:export_audit_html(x,source=source_label),file_name='气检_检测分析报告.html',mime='text/html',type='primary',width='stretch',on_click='ignore')
+                    st.download_button('导出当前特征数据CSV',lambda:x.to_csv(index=False).encode('utf-8-sig'),file_name='气检_特征数据.csv',mime='text/csv',width='stretch',on_click='ignore')
                     with st.expander('分析来源与版本信息'):
                         st.json({'记录数':len(x),'来源指纹':file_digest(x),'站点数':x.station_id.nunique(),'状态统计':{str(k):int(v) for k,v in x.lane.value_counts().items()},'data_type':'历史观测 / 离线判别；未由专家确证设备故障'})

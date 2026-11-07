@@ -340,16 +340,16 @@ def render_quality_control(root:Path, manifest:dict, review_only=False):
         with a:
             if chosen is not None:
                 st.button('复核选中记录',type='primary',width='stretch',on_click=_open_review,args=(str(chosen.row_id),),key='qc_review_selected')
-        with b: st.download_button('导出当前筛选 CSV',_export(filtered),'气检_筛选结果.csv','text/csv',width='stretch',on_click='ignore')
+        with b: st.download_button('导出当前筛选 CSV',lambda:_export(filtered),'气检_筛选结果.csv','text/csv',width='stretch',on_click='ignore')
         with c:
             if len(data)>20_000 and st.session_state.qc_mode_loaded in FROZEN_SNAPSHOTS:
                 export_panel=st.expander('导出全部质检结果',key=f'full_export_{namespace}',on_change='rerun')
                 if export_panel.open:
                     with export_panel:
                         source_file=FROZEN_SNAPSHOTS[st.session_state.qc_mode_loaded][0]
-                        st.download_button('下载完整 CSV',(root/source_file).read_bytes(),
+                        st.download_button('下载完整 CSV',(root/source_file).read_bytes,
                                            '气检_全部质检结果.csv','text/csv',width='stretch',on_click='ignore')
             else:
-                st.download_button('导出全部质检结果',_export(data),
+                st.download_button('导出全部质检结果',lambda:_export(data),
                                    '气检_全部质检结果.csv','text/csv',width='stretch',on_click='ignore')
     st.button('查看统计分析',icon=':material/bar_chart:',on_click=navigate,args=('多维分析',))

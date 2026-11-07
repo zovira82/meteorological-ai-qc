@@ -210,7 +210,8 @@ h1.hero-subtitle{font-size:clamp(24px,2.3vw,32px)!important;font-weight:500!impo
 .atlas-station:nth-of-type(3n) .node-halo{animation-delay:-.8s}
 .atlas-beam{animation-duration:2.8s;stroke-dasharray:16 84;filter:drop-shadow(0 0 2px #73d8e9)}
 .st-key-home_hero{animation:none}
-[data-testid="stElementContainer"][data-stale="true"]{opacity:0!important;filter:none!important;transition:none!important;pointer-events:none!important}
+/* Keep the previous view readable while the next result is being rendered. */
+[data-testid="stElementContainer"][data-stale="true"]{opacity:.65!important;filter:none!important;transition:none!important}
 .st-key-home_sample button,.st-key-home_upload button{transition:transform .2s,box-shadow .2s,background .2s}
 .st-key-home_sample button:hover,.st-key-home_upload button:hover{transform:translateY(-2px);box-shadow:0 7px 25px #7ccef52b}
 [class*="st-key-home_feature_"]{transition:transform .22s,border-color .22s,background .22s}
