@@ -48,7 +48,7 @@ def stat(label, value, note=''):
 
 
 def shell():
-    st.set_page_config(page_title='气检 · 气象观测质检', page_icon='◉', layout='wide', initial_sidebar_state='expanded')
+    st.set_page_config(page_title='气检 · 气象观测质检', page_icon='◉', layout='wide', initial_sidebar_state='auto')
     alt.theme.register('qijian_dark', enable=True)(chart_theme)
     st.markdown(f'<style>{Path(__file__).with_name("theme.css").read_text(encoding="utf-8")}</style>', unsafe_allow_html=True)
     st.session_state.setdefault('workspace_view', '首页')
@@ -81,6 +81,7 @@ def shell():
                           type='primary' if st.session_state.workspace_view == route else 'tertiary',
                           on_click=navigate, args=(route,))
         st.markdown('<div class="sidebar-note"><span class="live-dot"></span> 本地工作空间<br><small>导入 · 检测 · 复核 · 导出</small></div>', unsafe_allow_html=True)
+    st.html('<span id="qx-current-route" data-view="'+escape(st.session_state.workspace_view,quote=True)+'" hidden></span><script>'+Path(__file__).with_name('navigation.js').read_text(encoding='utf-8')+'</script>',unsafe_allow_javascript=True)
     if st.session_state.get('_last_route') != st.session_state.workspace_view:
         st.html("<script>document.querySelector('[data-testid=stMain]')?.scrollTo(0,0);</script>", unsafe_allow_javascript=True)
         st.session_state._last_route = st.session_state.workspace_view

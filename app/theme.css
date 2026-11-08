@@ -15,7 +15,11 @@
 .ai-empty h3{margin-top:24px!important}.ai-empty p{font-size:15px;line-height:1.9;max-width:420px}
 .stApp{background:radial-gradient(ellipse at 80% 0%,#14233c 0,transparent 48%),var(--bg);color:var(--text);font-family:'Microsoft YaHei','Segoe UI',sans-serif}
 [data-testid="stHeader"]{background:transparent}
-[data-testid="stToolbar"],#MainMenu,footer{display:none}
+#MainMenu,footer,[data-testid="stAppDeployButton"]{display:none}
+/* Keep Streamlit's running/connection indicators and sidebar opener visible. */
+#qx-navigation-status{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:100002;display:flex;align-items:center;gap:12px;max-width:calc(100vw - 24px);padding:10px 15px;border:1px solid #426783;border-radius:9px;background:#13273b;color:#dce7f5;font:13px 'Microsoft YaHei','Segoe UI',sans-serif;box-shadow:0 6px 24px #0005}
+#qx-navigation-status[hidden],#qx-navigation-status button[hidden]{display:none}
+#qx-navigation-status button{border:1px solid #68a7e1;border-radius:5px;background:#244d75;color:#fff;padding:6px 10px;white-space:nowrap;cursor:pointer}
 .block-container{max-width:1560px;padding:2.5rem 3rem 3rem}
 [data-testid="stSidebar"]{background:#080f1b;border-right:1px solid #1e2c40;min-width:230px;max-width:250px}
 [data-testid="stSidebarUserContent"]{padding:1.4rem 1.2rem}

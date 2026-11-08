@@ -1,0 +1,22 @@
+{
+  "browser": "现有内嵌浏览器标签页",
+  "verified_routes": [
+    "首页",
+    "智能质检",
+    "异常复核",
+    "站点对比",
+    "使用指南",
+    "统计分析",
+    "项目总览",
+    "历史案例",
+    "技术机制",
+    "实验评估",
+    "数据溯源"
+  ],
+  "narrow_sidebar_collapses_after_navigation": true,
+  "preserved_observations": 130358,
+  "preserved_event": "天津滨海 · 2025-07-12 03:00",
+  "ui_exceptions": 0,
+  "navigation_state_tests": "4 passed",
+  "limits": "连接日志存在历史断开；本次修复导航遮挡和反馈，不宣称消除所有系统内存压力或浏览器断连；首次资料加载仍需等待"
+}
