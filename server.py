@@ -38,12 +38,12 @@ def analyze(session, raw=None, full=False):
                 if hashlib.sha256((folder/filename).read_bytes()).hexdigest()!=metadata[key]:raise ValueError('演示数据校验失败')
             result=(read_saved_snapshot(folder/'predictions.csv',decode_evidence=False),metadata['label'],metadata['observations_sha256'])
         elif raw is None:
-            if DEMO is None: DEMO=qc_from_source(ROOT,next(iter(FROZEN_SNAPSHOTS)),decode_evidence=False)
+            if DEMO is None: DEMO=qc_from_source(ROOT,'四站完整历史观测 · 已保存结果',decode_evidence=False)
             result=DEMO
         else: result=qc_from_source(ROOT,'上传CSV · 运行模型',raw,decode_evidence=False)
         frame,label,digest=result
         events=discover(frame,digest)
-        with LOCK: session.update(frame=frame,label=label,digest=digest,events=events,state='ready',error=None)
+        with LOCK: session.update(frame=frame,label=label,digest=digest,events=events,state='ready',error=None,trend_scan=None)
         existing={j['id'] for j in session.get('ai_jobs',[])}
         for path in (ROOT/'data'/'ai_investigations').glob('*.json'):
             if path.stem in existing:continue
@@ -80,22 +80,43 @@ class Handler(SimpleHTTPRequestHandler):
             return super().do_GET()
         s=self.session();q={k:v[0] for k,v in parse_qs(url.query).items()}
         try:
-            if url.path=='/api/health':return self.send({'application':'observatory-web','instance':str(ROOT),'version':'0.2.0'})
+            if url.path=='/api/health':return self.send({'application':'observatory-web','instance':str(ROOT),'version':'0.3.0'})
             if url.path=='/api/status':return self.send({**{k:s.get(k) for k in ['state','error','digest']},'ai_configured':bool(s.get('api_key') or config()['DEEPSEEK_API_KEY']),'remembered':bool(load_connection(ROOT)),'ai_model':s.get('ai_model') or config()['DEEPSEEK_MODEL'] or 'deepseek-flash'})
             if url.path=='/api/methods':
                 from agent import METHODS
-                return self.send({'methods':[dict(id=m[0],title=m[1],text=m[2],source='继承的项目方法说明 v1，非外部气象标准') for m in METHODS], 'demo':json.loads((ROOT/'data/web_demo/manifest.json').read_text(encoding='utf-8'))})
+                from knowledge_base import corpus
+                return self.send({'methods':[dict(m,source=m['publisher']) for m in corpus(METHODS)], 'demo':json.loads((ROOT/'data/web_demo/manifest.json').read_text(encoding='utf-8'))})
+            if url.path=='/api/evaluation':
+                path=ROOT/'docs'/'evaluation_current.json'
+                result=json.loads(path.read_text(encoding='utf-8')) if path.exists() else {'status':'not_run','message':'本版评估尚未完成'}
+                live=ROOT/'docs/live_ai_evaluation.json'
+                if live.exists():result['live_ai']=json.loads(live.read_text(encoding='utf-8'))
+                return self.send(result)
             if url.path=='/api/demo-observations':return self.send((ROOT/'data/web_demo/observations.csv').read_bytes(),mime='text/csv; charset=utf-8',filename='historical_observations.csv')
-            if url.path=='/api/agent-jobs':return self.send([j for j in s.get('ai_jobs',[]) if j.get('digest')==s.get('digest')])
+            if url.path=='/api/agent-jobs':return self.send([
+                {**{k:j.get(k) for k in ('id','event_id','state','error','stage','round','cancel_requested')},
+                 'trace':[{'tool':t['tool'],'arguments':{},'result':{}} for t in j.get('trace',[])]}
+                for j in s.get('ai_jobs',[]) if j.get('digest')==s.get('digest')])
             if url.path=='/api/template':return self.send(sample_csv(),mime='text/csv; charset=utf-8',filename='synthetic_format_example.csv')
             if url.path=='/api/reviews':return self.send([r for r in read_receipts() if r['versions']['data_sha256']==s.get('digest')])
             if s.get('state')!='ready':return self.send({'error':'请先载入数据。'},409)
             df=s['frame'];view=df
+            if url.path=='/api/statistics':
+                pending=df[df.lane!='retain']
+                daily=pending.assign(day=pending.time.dt.strftime('%Y-%m-%d')).groupby('day').size()
+                stations=[]
+                for station,part in df.groupby('station_id'):
+                    stations.append({'station':NAMES.get(station,station),'rows':len(part),'flagged':int((part.lane!='retain').sum()),
+                        'temperature_complete':round(float(part.temp_c.notna().mean()*100),2),
+                        'min_c':float(part.temp_c.min()) if part.temp_c.notna().any() else None,
+                        'max_c':float(part.temp_c.max()) if part.temp_c.notna().any() else None})
+                return self.send({'stations':stations,'daily':[{'day':k,'count':int(v)} for k,v in daily.items()],
+                    'lanes':{str(k):int(v) for k,v in df.lane.value_counts().items()},'rows':len(df)})
             if url.path=='/api/events':
                 items=event_list(s);feedback=event_reviews(s['digest'])
                 opinions=[r for r in feedback if r.get('agrees_with_ai') is not None]
                 return self.send({'events':items,'rows':len(df),'pending_rows':sum(e['count'] for e in items),'digest':s['digest'],
-                    'label':s['label'],'start':df.time.min().isoformat(),'end':df.time.max().isoformat(),
+                    'label':s['label'],'trend_scan':s.get('trend_scan'),'start':df.time.min().isoformat(),'end':df.time.max().isoformat(),
                     'stations':[{'id':x,'name':NAMES.get(x,x)} for x in df.station_id.unique()],
                     'feedback':{'reviews':len(feedback),'compared':len(opinions),'disagreements':sum(not r['agrees_with_ai'] for r in opinions)}})
             if url.path=='/api/event':return self.send(event_detail(s,q.get('id')))
@@ -108,7 +129,7 @@ class Handler(SimpleHTTPRequestHandler):
                 out=pd.DataFrame(export)
                 for col in out.select_dtypes(include=['object','string']).columns:
                     out[col]=out[col].map(lambda x:"'"+x if isinstance(x,str) and x.startswith(('=','+','-','@')) else x)
-                return self.send(out.to_csv(index=False).encode('utf-8-sig'),mime='text/csv; charset=utf-8',filename='qijian_event_actions.csv')
+                return self.send(out.to_csv(index=False).encode('utf-8-sig'),mime='text/csv; charset=utf-8',filename='weatherqc_event_actions.csv')
             if url.path=='/api/event-reviews':return self.send(event_reviews(s['digest']))
             if q.get('pending')=='1':view=view[view.lane!='retain']
             if q.get('station'):view=view[view.station_id==q['station']]
@@ -134,7 +155,7 @@ class Handler(SimpleHTTPRequestHandler):
                 out=view.copy()
                 for col in out.select_dtypes(include=['object','string']).columns:
                     out[col]=out[col].map(lambda v: "'"+v if isinstance(v,str) and v.startswith(('=','+','-','@')) else v)
-                return self.send(out.to_csv(index=False).encode('utf-8-sig'),mime='text/csv; charset=utf-8',filename='qijian_results.csv')
+                return self.send(out.to_csv(index=False).encode('utf-8-sig'),mime='text/csv; charset=utf-8',filename='weatherqc_results.csv')
             self.send({'error':'接口不存在'},404)
         except Exception:
             traceback.print_exc();self.send({'error':'请求失败，请检查筛选条件或本机日志。'},400)
@@ -145,6 +166,28 @@ class Handler(SimpleHTTPRequestHandler):
         if length>20*1024*1024:return self.send({'error':'文件不得超过20MB'},413)
         body=self.rfile.read(length)
         try:
+            if self.path=='/api/trend-scan':
+                if s.get('state')!='ready':raise ValueError('请先载入观测')
+                if any(j['state'] in ('running','queued') for j in s.get('ai_jobs',[])):raise ValueError('请等待或取消调查后再执行补充筛查')
+                if s.get('trend_scan'):return self.send(s['trend_scan'])
+                def scan():
+                    try:
+                        from temporal_analysis import residual_features, VERSION
+                        frame=residual_features(s['frame'])
+                        extra=frame.supplemental_candidate & (frame.lane=='retain')
+                        frame.loc[extra,'lane']='review'
+                        frame.loc[extra,'suspected_type']='drift'
+                        frame.loc[extra & frame.hampel_candidate & ~frame.cusum_candidate,'suspected_type']='spike'
+                        frame.loc[extra,'priority']=frame.loc[extra,'supplemental_score'].clip(upper=8)/8
+                        result={'version':VERSION,'added_rows':int(extra.sum()),'candidate_rows':int(frame.supplemental_candidate.sum()),
+                            'methods':{name:int(frame[name+'_candidate'].sum()) for name in ('trend','hampel','cusum')},
+                            'note':'持续性、稳健残差与双向累积偏差的补充线索；不是已确认故障。原始气温和冻结模型分数不变。'}
+                        with LOCK:s.update(frame=frame,events=discover(frame,s['digest']),trend_scan=result,state='ready')
+                    except Exception:
+                        traceback.print_exc()
+                        with LOCK:s.update(state='ready',error='补充筛查失败，原有观测仍可使用')
+                with LOCK:s['state']='running';POOL.submit(scan)
+                return self.send({'state':'running'},202)
             if self.path=='/api/event-review':
                 if s.get('state')!='ready':raise ValueError('请先载入观测')
                 data=json.loads(body)
@@ -178,6 +221,14 @@ class Handler(SimpleHTTPRequestHandler):
                     for job in s.get('ai_jobs',[]):
                         if job['state']=='queued':job['state']='cancelled'
                 return self.send({'cancelled':True})
+            if self.path=='/api/cancel-investigation':
+                data=json.loads(body)
+                with LOCK:
+                    for job in s.get('ai_jobs',[]):
+                        if job['id']==data.get('id') and job['state'] in ('queued','running'):
+                            job['cancel_requested']=True
+                            if job['state']=='queued':job['state']='cancelled'
+                return self.send({'cancel_requested':True,'note':'正在发送的模型请求返回后停止，不保存新的结论'})
             if self.path=='/api/ai-config':
                 data=json.loads(body);key=str(data.get('api_key','')).strip();model=str(data.get('model','deepseek-flash')).strip()
                 key=key or s.get('api_key') or config()['DEEPSEEK_API_KEY']
@@ -231,3 +282,4 @@ if __name__=='__main__':
     (ROOT/'tmp'/'web.pid').write_text(str(__import__('os').getpid()))
     if args.open:webbrowser.open(f'http://127.0.0.1:{args.port}')
     print(f'气检 Web http://127.0.0.1:{args.port}',flush=True);server.serve_forever()
+
