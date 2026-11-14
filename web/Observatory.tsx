@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import { api, download, time, number } from "./api";
 import type { Dataset, Detail, Job, Receipt, Status } from "./types";
+import HomeGlobe, { homeArchive, homeFeatures } from "./HomeGlobe";
 import AiPanel from "./AiPanel";
 import ReviewPanel from "./ReviewPanel";
 import Connection from "./Connection";
@@ -345,67 +346,36 @@ export default function Observatory() {
           )}
           {route === "home" && (
             <>
-              <section className="panel home-intro">
-                <div>
-                  <span className="tag">观测质量工作台</span>
-                  <h2>气温异常，需要证据解释。</h2>
-                  <p>
-                    对照本站、邻站和时间变化，区分天气过程与疑似设备异常。AI
-                    调查保留支持依据和反证，人工确认后留下可追溯的复核记录。
-                  </p>
-                  <div className="page-actions">
-                    {data ? (
-                      <button
-                        className="primary"
-                        onClick={() => navigate("work")}
-                      >
-                        继续检查当前 {data.rows} 条观测
-                      </button>
-                    ) : (
-                      <button
-                        className="primary"
-                        disabled={locked}
-                        onClick={() => load()}
-                      >
-                        检查四站冬季示例
-                      </button>
-                    )}
-                    <button onClick={() => navigate("methods")}>
-                      方法与验证结果
-                    </button>
-                  </div>
-                  <small>
-                    示例为 471
-                    条真实历史观测及已保存检测结果，不是已确认故障样本。
-                  </small>
-                </div>
-                <div className="workflow-description">
-                  {[
-                    ["发现疑点", "规则与模型筛查，按事件组织"],
-                    ["对照证据", "原始观测、整段趋势与邻站曲线"],
-                    ["AI 调查", "调用工具、追溯引用、核对数值"],
-                    ["人工复核", "选择证据、保存意见、跟进处理"],
-                  ].map(([h, p]) => (
-                    <div key={h}>
-                      <b>{h}</b>
-                      <p>{p}</p>
+              <section className="panel restored-home">
+                <div className="restored-hero">
+                  <div className="hero-copy">
+                    <h2>气象智核</h2>
+                    <h3>AI驱动的气象观测质控与复核</h3>
+                    <p>识别异常观测，对照时空证据。<br/>让真实天气变化被看见、被保留。</p>
+                    <div className="page-actions">
+                      <button className="primary" disabled={locked} onClick={()=>load()}>体验示例</button>
+                      <button disabled={locked} onClick={()=>file.current?.click()}>导入数据</button>
                     </div>
-                  ))}
+                    {data && <button className="home-text-link" onClick={()=>navigate("work")}>继续本次质检 · {data.rows.toLocaleString()} 条观测</button>}
+                  </div>
+                  <HomeGlobe/>
+                </div>
+                <div className="home-archive-metrics">
+                  <div><strong>4 <small>站</small></strong><span>京津冀观测网络</span></div>
+                  <div><strong>{homeArchive.count.toLocaleString()} <small>条</small></strong><span>历史气象观测</span></div>
+                  <div><strong>{homeArchive.days} <small>天</small></strong><span>观测覆盖时间</span></div>
+                  <div><span>历史资料时段</span><b>{homeArchive.period}</b></div>
                 </div>
               </section>
-              <section className="panel guide">
-                <h2>现场演示路径</h2>
-                <p>
-                  体验示例 → 智能质检选择事件 → 查看原始观测与整段分析 → 开始 AI
-                  调查 → 核对依据 → 人工复核并保存 → 异常复核中查看待办与修订。
-                </p>
-                <p>
-                  多算法补充筛查会重新计算残差持续性线索，不改写原始读数；没有
-                  API 时仍能完成数据查看与人工复核。
-                </p>
-                <a className="button" href="/api/template">
-                  下载导入格式模板
-                </a>
+              <section className="home-task-grid">
+                {[
+                  ["观测质检","检测突刺、卡死与漂移，定位需要关注的记录。","work","进入智能质检"],
+                  ["站点对比","对照气温走势与空间关系，查看邻站参照。","stations","打开站点对比"],
+                  ["证据复核","查看规则与观测证据，保存判断并导出结果。","reviews","进入异常复核"],
+                ].map(([title,description,target,label],i)=><article className="panel" key={target}>
+                  <div className="home-task-top"><h3>{title}</h3><div dangerouslySetInnerHTML={{__html:homeFeatures[i]}}/></div>
+                  <p>{description}</p><button className="home-text-link" onClick={()=>navigate(target)}>{label} →</button>
+                </article>)}
               </section>
             </>
           )}
