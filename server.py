@@ -28,6 +28,7 @@ NAMES={'CHI0000ZBAD':'北京大兴','CHI0000ZBTJ':'天津滨海','CHI0000ZBSJ':'
 FIELDS=['row_id','station_id','time','temp_c','neighbor_temp_v2','neighbor_residual','run_hours','model_probability','stuck_score','drift_score','support_index','lane','suspected_type','priority']
 def records(df):
     return json.loads(df.to_json(orient='records',date_format='iso'))
+
 def analyze(session, raw=None, full=False):
     global DEMO
     try:
@@ -103,6 +104,17 @@ class Handler(SimpleHTTPRequestHandler):
             if url.path=='/api/reviews':return self.send([r for r in read_receipts() if r['versions']['data_sha256']==s.get('digest')])
             if s.get('state')!='ready':return self.send({'error':'请先载入数据。'},409)
             df=s['frame'];view=df
+            if url.path=='/api/analytics':
+                from analytics import visual_summary
+                key=(s.get('digest'),str(s.get('trend_scan')),tuple(sorted(q.items())))
+                cache=s.setdefault('visual_cache',{})
+                if key not in cache:
+                    result=visual_summary(df,NAMES,q)
+                    membership={rid:e['id'] for e in s.get('events',[]) for rid in e['row_ids']}
+                    for point in result.get('points',[]):point['event_id']=membership.get(str(point['row_id']))
+                    if len(cache)>=8:cache.clear()
+                    cache[key]=result
+                return self.send(cache[key])
             if url.path=='/api/statistics':
                 pending=df[df.lane!='retain']
                 daily=pending.assign(day=pending.time.dt.strftime('%Y-%m-%d')).groupby('day').size()
