@@ -1,0 +1,38 @@
+{
+  "chat": "气检材料修改",
+  "thread_id": "01a18252-329c-7353-9165-9622b7706ef6",
+  "reference": "C:/Users/35880/Downloads/模板合集202606277655964928900415000(1).pptx",
+  "scripts": [
+    {
+      "name": "draw_forest_visual.py",
+      "source": "C:\\Users\\35880\\Documents\\ChatGPT\\其他项目\\气检_V9.4_审查\\05_气检\\参赛材料\\draw_forest_visual.py",
+      "sha256": "a3a083a4c718094f4235deea94a0bb506af1fbceb6592ba7edc828afe2a5e0a7"
+    },
+    {
+      "name": "refine_figures_feedback.py",
+      "source": "C:\\Users\\35880\\Documents\\ChatGPT\\其他项目\\气检_V9.4_审查\\05_气检\\参赛材料\\refine_figures_feedback.py",
+      "sha256": "1a6aa04ae510bfd5398e1e9f122817b4e7ec23c9f6ae27af9c8b09f23e6ceb36"
+    },
+    {
+      "name": "redraw_template_figures.py",
+      "source": "C:\\Users\\35880\\Documents\\ChatGPT\\其他项目\\气检_V9.4_审查\\05_气检\\参赛材料\\redraw_template_figures.py",
+      "sha256": "3c5bf1707b4e5711d33e206c8b4ecfbb5cd8d700276c49d408f5067d90208295"
+    },
+    {
+      "name": "revise_fonts_connectors.py",
+      "source": "C:\\Users\\35880\\Documents\\ChatGPT\\其他项目\\气检_V9.4_审查\\05_气检\\参赛材料\\revise_fonts_connectors.py",
+      "sha256": "f0332c9db9c6cacd8d7695d7cee9add730cddc1d90096c9bf8f770b6a7e68ee1"
+    },
+    {
+      "name": "revise_black_figure_text.py",
+      "source": "C:\\Users\\35880\\Documents\\ChatGPT\\其他项目\\气检_V9.4_审查\\05_气检\\参赛材料\\revise_black_figure_text.py",
+      "sha256": "e185d2b150402d330c44f8ff87afbf389818832e01f2bac7ae499bd39d1ca0fd"
+    },
+    {
+      "name": "redraw_workflow_clean.py",
+      "source": "C:\\Users\\35880\\Documents\\ChatGPT\\其他项目\\气检_V9.4_审查\\05_气检\\参赛材料\\redraw_workflow_clean.py",
+      "sha256": "0695c6aba3a24e7c9880dcf21a29b18ded509dcb1fcc3af16194456389fb5f18"
+    }
+  ],
+  "note": "历史脚本只作溯源参考，包含旧目录写入逻辑，不直接执行。新图使用独立脚本与输出目录。"
+}

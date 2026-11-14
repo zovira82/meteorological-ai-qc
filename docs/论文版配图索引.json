@@ -1,0 +1,222 @@
+{
+  "figures": [
+    {
+      "number": 1,
+      "caption": "从观测接入到人工复核的处理链路",
+      "source": "docs\\paper_assets\\image2.png",
+      "width_cm": 14.5
+    },
+    {
+      "number": 2,
+      "caption": "四站位置与原项目合格邻站关系",
+      "source": "docs\\paper_assets\\image3.png",
+      "width_cm": 14.5
+    },
+    {
+      "number": 3,
+      "caption": "2023—2026年四站逐月气温与原始报告覆盖率",
+      "source": "docs\\paper_assets\\image15.png",
+      "width_cm": 14.5
+    },
+    {
+      "number": 4,
+      "caption": "时间历史、空间参照与报告台阶三类证据",
+      "source": "docs\\paper_assets\\image4.png",
+      "width_cm": 14.5
+    },
+    {
+      "number": 5,
+      "caption": "随机森林的采样、树集成与概率汇总过程",
+      "source": "docs\\paper_assets\\随机森林.png",
+      "width_cm": 13.146936347412254
+    },
+    {
+      "number": 6,
+      "caption": "梯度提升树的逐轮更新过程",
+      "source": "docs\\paper_assets\\梯度提升树.png",
+      "width_cm": 14.5
+    },
+    {
+      "number": 7,
+      "caption": "极端随机树的随机候选切分与选择",
+      "source": "docs\\paper_assets\\极端随机树.png",
+      "width_cm": 14.5
+    },
+    {
+      "number": 8,
+      "caption": "四类人工注入事件的持续时间",
+      "source": "docs\\paper_assets\\image8.png",
+      "width_cm": 14.5
+    },
+    {
+      "number": 9,
+      "caption": "事件级与逐点评价：同一事件与其实际改变点",
+      "source": "docs\\paper_assets\\image9.png",
+      "width_cm": 14.5
+    },
+    {
+      "number": 10,
+      "caption": "邻站一致性、时效、覆盖与历史持续性的组合",
+      "source": "docs\\paper_assets\\时空支持.png",
+      "width_cm": 14.5
+    },
+    {
+      "number": 11,
+      "caption": "规则约束、模型评分与时空证据的合成关系",
+      "source": "docs\\paper_assets\\证据门控.png",
+      "width_cm": 14.5
+    },
+    {
+      "number": 12,
+      "caption": "卡死与缓慢漂移的典型曲线示意",
+      "source": "docs\\paper_assets\\精度感知分型.png",
+      "width_cm": 14.5
+    },
+    {
+      "number": 13,
+      "caption": "持续性、局部突变与累积偏差的信号示意（非实测观测）",
+      "source": "docs\\paper_assets\\残差算法信号示意.png",
+      "width_cm": 14.5
+    },
+    {
+      "number": 14,
+      "caption": "AI取证工具、实际证据与结构化校验回路",
+      "source": "docs\\paper_assets\\AI工具调查与校验回路.png",
+      "width_cm": 14.5
+    },
+    {
+      "number": 15,
+      "caption": "面向Web与AI调查的分层系统架构",
+      "source": "docs\\paper_assets\\新版系统层级架构.png",
+      "width_cm": 14.5
+    },
+    {
+      "number": 16,
+      "caption": "当前网页首页与任务入口",
+      "source": "output\\playwright\\visual-home-final.png",
+      "width_cm": 14.5
+    },
+    {
+      "number": 17,
+      "caption": "事件队列、原始曲线与完整AI研判",
+      "source": "output\\playwright\\weatherqc-work.png",
+      "width_cm": 14.5
+    },
+    {
+      "number": 18,
+      "caption": "证据选择、人工结论及后续核查表单",
+      "source": "output\\playwright\\weatherqc-review-panel.png",
+      "width_cm": 14.5
+    },
+    {
+      "number": 19,
+      "caption": "2026年9月历史复核候选比例日历",
+      "source": "docs\\paper_assets\\image26.png",
+      "width_cm": 14.5
+    },
+    {
+      "number": 20,
+      "caption": "四站全时段UTC小时平均气温",
+      "source": "docs\\paper_assets\\image27.png",
+      "width_cm": 14.5
+    },
+    {
+      "number": 21,
+      "caption": "2026年9月四站逐时气温与质检标记",
+      "source": "docs\\paper_assets\\image28.png",
+      "width_cm": 14.5
+    },
+    {
+      "number": 22,
+      "caption": "检测特征的Spearman相关矩阵",
+      "source": "docs\\paper_assets\\image29.png",
+      "width_cm": 12.084291187739463
+    },
+    {
+      "number": 23,
+      "caption": "气象要素完整率与真实空值",
+      "source": "docs\\paper_assets\\image30.png",
+      "width_cm": 14.5
+    },
+    {
+      "number": 24,
+      "caption": "模型分数与邻站残差散点",
+      "source": "docs\\paper_assets\\image31.png",
+      "width_cm": 14.5
+    },
+    {
+      "number": 25,
+      "caption": "各状态内部的风险分数分布",
+      "source": "docs\\paper_assets\\image32.png",
+      "width_cm": 14.5
+    },
+    {
+      "number": 26,
+      "caption": "历史逐站质检结构与候选数量",
+      "source": "docs\\paper_assets\\image33.png",
+      "width_cm": 14.5
+    },
+    {
+      "number": 27,
+      "caption": "2026年9月末四站逐小时气温",
+      "source": "docs\\paper_assets\\image34.png",
+      "width_cm": 14.5
+    },
+    {
+      "number": 28,
+      "caption": "原项目两期事件检出与未注入记录标记率",
+      "source": "docs\\paper_assets\\图39_跨期检出与标记率_紧凑黑字版.png",
+      "width_cm": 14.5
+    },
+    {
+      "number": 29,
+      "caption": "四类注入事件在2025年与2026年的检出数",
+      "source": "docs\\paper_assets\\图40_四类事件检出数_宋体黑字版.png",
+      "width_cm": 14.5
+    },
+    {
+      "number": 30,
+      "caption": "原始观测与2026年人工慢漂移副本",
+      "source": "docs\\paper_assets\\image35.png",
+      "width_cm": 14.5
+    },
+    {
+      "number": 31,
+      "caption": "新增组合对合成改变点的检出（分子/分母为实际计数）",
+      "source": "docs\\paper_assets\\本版合成对照.png",
+      "width_cm": 14.5
+    }
+  ],
+  "original_media_preserved": 40,
+  "preserve_only_parts": 56,
+  "source_sha256": "f622dfe4d993138a9646beccd23b32d4038ba0c93f927fc33b7cdbf8ae4a4368",
+  "headings": [
+    "作品简介",
+    "一、作品概述",
+    "1.1 背景与意义",
+    "1.2 作品定位和目标",
+    "二、需求分析",
+    "2.1 质检记录的信息需求",
+    "2.2 需求与应用场景",
+    "三、气象数据与人工智能技术",
+    "3.1 使用的数据链",
+    "3.2 邻站参照与时间约束",
+    "3.3 规则、模型与复核如何配合",
+    "3.4 AI工具调查与检索校验",
+    "3.5 系统总体架构与复核对象",
+    "3.6 证据化人工复核",
+    "四、项目实施",
+    "4.1 导入、事件查看与AI分析",
+    "4.2 人工复核与修订",
+    "4.3 时空图谱与特征诊断",
+    "4.4 站点对比与结果导出",
+    "4.5 环境、部署与快速复现",
+    "五、应用成效与验证",
+    "5.1 历史跨时段注入实验",
+    "5.2 新增残差算法的合成对照",
+    "5.3 真实模型调用与软件验收",
+    "六、总结与展望",
+    "七、参考文献",
+    "八、AI工具使用说明与开发记录"
+  ]
+}

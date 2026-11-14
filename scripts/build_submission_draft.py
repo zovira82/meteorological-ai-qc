@@ -149,6 +149,8 @@ def main():
     print(str(target))
 
 if __name__=='__main__':
+    if (OUT/'气象智核-技术方案.docx').exists():
+        raise SystemExit('论文版已替代简报；请编辑技术方案.docx或使用build_paper_from_template.py，不覆盖现有正式PDF。')
     main()
     # The short brief is superseded by the original-proposal revision.
     if (OUT/'气象智核-技术方案编辑源.json').exists():

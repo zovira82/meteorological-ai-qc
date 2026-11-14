@@ -337,6 +337,8 @@ def method_figure(c,page,top):
 
 if __name__=='__main__':
     import sys
+    if (ROOT/'提交材料/气象智核-技术方案.docx').exists():
+        raise SystemExit('已有论文版Word，请使用build_paper_from_template.py；此旧简报生成器不再覆盖正式材料。')
     if '--compose' in sys.argv:compose()
     render()
 
