@@ -16,6 +16,7 @@ from qijian.v2_pipeline import load_bundle
 load_bundle=lru_cache(maxsize=1)(load_bundle)
 from qijian.v2_review_policy import receipt, append_receipt, read_receipts, DECISIONS
 from agent import config, run_agent
+from event_engine import discover, event_list, event_detail, save_review, reviews as event_reviews
 POOL=ThreadPoolExecutor(max_workers=1)
 AI_POOL=ThreadPoolExecutor(max_workers=1)
 SESSIONS={}
@@ -33,13 +34,14 @@ def analyze(session, raw=None):
             result=DEMO
         else: result=qc_from_source(ROOT,'上传CSV · 运行模型',raw,decode_evidence=False)
         frame,label,digest=result
-        with LOCK: session.update(frame=frame,label=label,digest=digest,state='ready',error=None)
+        events=discover(frame,digest)
+        with LOCK: session.update(frame=frame,label=label,digest=digest,events=events,state='ready',error=None)
         existing={j['id'] for j in session.get('ai_jobs',[])}
         for path in (ROOT/'data'/'ai_investigations').glob('*.json'):
             if path.stem in existing:continue
             report=json.loads(path.read_text(encoding='utf-8'))
             if report.get('data_sha256')==digest:
-                session.setdefault('ai_jobs',[]).append({'id':path.stem,'row_id':report['row_id'],'digest':digest,'state':'done','report':report,'trace':list(report['evidence'].values())})
+                session.setdefault('ai_jobs',[]).append({'id':path.stem,'event_id':report.get('event',{}).get('id'),'row_id':report['row_id'],'digest':digest,'state':'done','report':report,'trace':list(report['evidence'].values())})
     except Exception as e:
         with LOCK: session.update(state='error',error=str(e) if isinstance(e,ValueError) else '分析未完成，请查看本机日志并检查输入资料。')
         traceback.print_exc()
@@ -77,6 +79,25 @@ class Handler(SimpleHTTPRequestHandler):
             if url.path=='/api/reviews':return self.send([r for r in read_receipts() if r['versions']['data_sha256']==s.get('digest')])
             if s.get('state')!='ready':return self.send({'error':'请先载入数据。'},409)
             df=s['frame'];view=df
+            if url.path=='/api/events':
+                items=event_list(s);feedback=event_reviews(s['digest'])
+                opinions=[r for r in feedback if r.get('agrees_with_ai') is not None]
+                return self.send({'events':items,'rows':len(df),'pending_rows':sum(e['count'] for e in items),'digest':s['digest'],
+                    'label':s['label'],'start':df.time.min().isoformat(),'end':df.time.max().isoformat(),
+                    'stations':[{'id':x,'name':NAMES.get(x,x)} for x in df.station_id.unique()],
+                    'feedback':{'reviews':len(feedback),'compared':len(opinions),'disagreements':sum(not r['agrees_with_ai'] for r in opinions)}})
+            if url.path=='/api/event':return self.send(event_detail(s,q.get('id')))
+            if url.path=='/api/event-export':
+                items=event_list(s)
+                export=[{'event_id':e['id'],'station':e['station'],'start_utc':e['start'],'end_utc':e['end'],
+                    'affected_rows':e['count'],'clue':e['title'],'ai_conclusion':(e['ai'] or {}).get('conclusion'),
+                    'ai_priority':(e['ai'] or {}).get('priority'),'human_decision':(e['review'] or {}).get('decision'),
+                    'reviewer':(e['review'] or {}).get('reviewer'),'note':(e['review'] or {}).get('note')} for e in items]
+                out=pd.DataFrame(export)
+                for col in out.select_dtypes(include=['object','string']).columns:
+                    out[col]=out[col].map(lambda x:"'"+x if isinstance(x,str) and x.startswith(('=','+','-','@')) else x)
+                return self.send(out.to_csv(index=False).encode('utf-8-sig'),mime='text/csv; charset=utf-8',filename='qijian_event_actions.csv')
+            if url.path=='/api/event-reviews':return self.send(event_reviews(s['digest']))
             if q.get('pending')=='1':view=view[view.lane!='retain']
             if q.get('station'):view=view[view.station_id==q['station']]
             if q.get('lane'):view=view[view.lane==q['lane']]
@@ -112,6 +133,37 @@ class Handler(SimpleHTTPRequestHandler):
         if length>20*1024*1024:return self.send({'error':'文件不得超过20MB'},413)
         body=self.rfile.read(length)
         try:
+            if self.path=='/api/event-review':
+                if s.get('state')!='ready':raise ValueError('请先载入观测')
+                with LOCK: saved=save_review(s,json.loads(body))
+                return self.send(saved,201)
+            if self.path=='/api/event-investigate':
+                if s.get('state')!='ready':raise ValueError('请先载入观测')
+                if not(s.get('api_key') or config()['DEEPSEEK_API_KEY']):raise ValueError('请先在连接设置中配置 DeepSeek')
+                data=json.loads(body);ids=data.get('event_ids',[])
+                if not isinstance(ids,list) or not 1<=len(ids)<=20 or any(not isinstance(x,str) for x in ids):raise ValueError('每批调查 1 至 20 个事件')
+                lookup={e['id']:e for e in s['events']}
+                if not set(ids)<=lookup.keys():raise ValueError('事件已失效，请刷新列表')
+                with LOCK:
+                    jobs=s.setdefault('ai_jobs',[])
+                    if any(j['state'] in ('running','queued') for j in jobs):raise ValueError('当前调查尚未结束；可取消未开始的任务')
+                    for eid in dict.fromkeys(ids):
+                        event=lookup[eid]
+                        job=dict(id=uuid.uuid4().hex,event_id=eid,row_id=event['representative'],digest=s['digest'],state='queued',trace=[])
+                        jobs.append(job)
+                        snapshot={k:s.get(k) for k in ('frame','digest','api_key','ai_model')};snapshot['event']=event
+                        def work(j=job,source=snapshot):
+                            with LOCK:
+                                if j['state']=='cancelled':return
+                                j['state']='running'
+                            run_agent(source,j['row_id'],j)
+                        AI_POOL.submit(work)
+                return self.send({'scheduled':len(set(ids))},202)
+            if self.path=='/api/cancel-queued':
+                with LOCK:
+                    for job in s.get('ai_jobs',[]):
+                        if job['state']=='queued':job['state']='cancelled'
+                return self.send({'cancelled':True})
             if self.path=='/api/ai-config':
                 data=json.loads(body);key=str(data.get('api_key','')).strip();model=str(data.get('model','deepseek-flash')).strip()
                 if not key or len(key)>500 or not model or len(model)>100:raise ValueError('请填写有效的密钥与模型名称')
