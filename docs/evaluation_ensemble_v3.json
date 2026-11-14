@@ -1,0 +1,533 @@
+{
+  "created_at_utc": "2026-11-14T08:51:57.639412+00:00",
+  "status": "synthetic_behavior_benchmark",
+  "scope": "6 个完全合成场景，非真实天气背景、非独立盲测、非真实设备故障准确率。相同复核预算为每场景 3% 的观测点。指标不用于宣称业务收益。",
+  "algorithm_version": "residual-ensemble-v3",
+  "model_sha256": "18e459ee21df181d006831268bae562f564ce28a9be1173cd2d87b821eb89e28",
+  "algorithm_sha256": "fa41389dc31b66f2bbda0a8165db98afde5c4903dc2b079120430e5dfe8736ca",
+  "cases": [
+    {
+      "case": "normal",
+      "seed": 202611340,
+      "rows": 672,
+      "methods": {
+        "rules": {
+          "changed_points": 0,
+          "changed_detected": 0,
+          "changed_recall": null,
+          "synthetic_unchanged_flags": 2,
+          "flagged_total": 2,
+          "event_detected": null,
+          "first_detection_hours": null
+        },
+        "frozen_model": {
+          "changed_points": 0,
+          "changed_detected": 0,
+          "changed_recall": null,
+          "synthetic_unchanged_flags": 0,
+          "flagged_total": 0,
+          "event_detected": null,
+          "first_detection_hours": null
+        },
+        "residual_persistence": {
+          "changed_points": 0,
+          "changed_detected": 0,
+          "changed_recall": null,
+          "synthetic_unchanged_flags": 0,
+          "flagged_total": 0,
+          "event_detected": null,
+          "first_detection_hours": null
+        },
+        "hampel": {
+          "changed_points": 0,
+          "changed_detected": 0,
+          "changed_recall": null,
+          "synthetic_unchanged_flags": 0,
+          "flagged_total": 0,
+          "event_detected": null,
+          "first_detection_hours": null
+        },
+        "cusum": {
+          "changed_points": 0,
+          "changed_detected": 0,
+          "changed_recall": null,
+          "synthetic_unchanged_flags": 0,
+          "flagged_total": 0,
+          "event_detected": null,
+          "first_detection_hours": null
+        },
+        "model_plus_residual": {
+          "changed_points": 0,
+          "changed_detected": 0,
+          "changed_recall": null,
+          "synthetic_unchanged_flags": 0,
+          "flagged_total": 0,
+          "event_detected": null,
+          "first_detection_hours": null
+        }
+      },
+      "equal_review_budget": 20,
+      "at_equal_budget": {
+        "frozen_model": {
+          "changed_points": 0,
+          "changed_detected": 0,
+          "changed_recall": null,
+          "synthetic_unchanged_flags": 20,
+          "flagged_total": 20,
+          "event_detected": null,
+          "first_detection_hours": null
+        },
+        "model_plus_residual": {
+          "changed_points": 0,
+          "changed_detected": 0,
+          "changed_recall": null,
+          "synthetic_unchanged_flags": 20,
+          "flagged_total": 20,
+          "event_detected": null,
+          "first_detection_hours": null
+        }
+      }
+    },
+    {
+      "case": "regional_warming",
+      "seed": 202611341,
+      "rows": 672,
+      "methods": {
+        "rules": {
+          "changed_points": 0,
+          "changed_detected": 0,
+          "changed_recall": null,
+          "synthetic_unchanged_flags": 2,
+          "flagged_total": 2,
+          "event_detected": null,
+          "first_detection_hours": null
+        },
+        "frozen_model": {
+          "changed_points": 0,
+          "changed_detected": 0,
+          "changed_recall": null,
+          "synthetic_unchanged_flags": 3,
+          "flagged_total": 3,
+          "event_detected": null,
+          "first_detection_hours": null
+        },
+        "residual_persistence": {
+          "changed_points": 0,
+          "changed_detected": 0,
+          "changed_recall": null,
+          "synthetic_unchanged_flags": 0,
+          "flagged_total": 0,
+          "event_detected": null,
+          "first_detection_hours": null
+        },
+        "hampel": {
+          "changed_points": 0,
+          "changed_detected": 0,
+          "changed_recall": null,
+          "synthetic_unchanged_flags": 0,
+          "flagged_total": 0,
+          "event_detected": null,
+          "first_detection_hours": null
+        },
+        "cusum": {
+          "changed_points": 0,
+          "changed_detected": 0,
+          "changed_recall": null,
+          "synthetic_unchanged_flags": 1,
+          "flagged_total": 1,
+          "event_detected": null,
+          "first_detection_hours": null
+        },
+        "model_plus_residual": {
+          "changed_points": 0,
+          "changed_detected": 0,
+          "changed_recall": null,
+          "synthetic_unchanged_flags": 4,
+          "flagged_total": 4,
+          "event_detected": null,
+          "first_detection_hours": null
+        }
+      },
+      "equal_review_budget": 20,
+      "at_equal_budget": {
+        "frozen_model": {
+          "changed_points": 0,
+          "changed_detected": 0,
+          "changed_recall": null,
+          "synthetic_unchanged_flags": 20,
+          "flagged_total": 20,
+          "event_detected": null,
+          "first_detection_hours": null
+        },
+        "model_plus_residual": {
+          "changed_points": 0,
+          "changed_detected": 0,
+          "changed_recall": null,
+          "synthetic_unchanged_flags": 20,
+          "flagged_total": 20,
+          "event_detected": null,
+          "first_detection_hours": null
+        }
+      }
+    },
+    {
+      "case": "drift_up",
+      "seed": 202611342,
+      "rows": 672,
+      "methods": {
+        "rules": {
+          "changed_points": 47,
+          "changed_detected": 3,
+          "changed_recall": 0.0638,
+          "synthetic_unchanged_flags": 3,
+          "flagged_total": 6,
+          "event_detected": true,
+          "first_detection_hours": 42.0
+        },
+        "frozen_model": {
+          "changed_points": 47,
+          "changed_detected": 0,
+          "changed_recall": 0.0,
+          "synthetic_unchanged_flags": 2,
+          "flagged_total": 2,
+          "event_detected": false,
+          "first_detection_hours": null
+        },
+        "residual_persistence": {
+          "changed_points": 47,
+          "changed_detected": 17,
+          "changed_recall": 0.3617,
+          "synthetic_unchanged_flags": 0,
+          "flagged_total": 17,
+          "event_detected": true,
+          "first_detection_hours": 20.0
+        },
+        "hampel": {
+          "changed_points": 47,
+          "changed_detected": 0,
+          "changed_recall": 0.0,
+          "synthetic_unchanged_flags": 0,
+          "flagged_total": 0,
+          "event_detected": false,
+          "first_detection_hours": null
+        },
+        "cusum": {
+          "changed_points": 47,
+          "changed_detected": 38,
+          "changed_recall": 0.8085,
+          "synthetic_unchanged_flags": 28,
+          "flagged_total": 66,
+          "event_detected": true,
+          "first_detection_hours": 9.0
+        },
+        "model_plus_residual": {
+          "changed_points": 47,
+          "changed_detected": 38,
+          "changed_recall": 0.8085,
+          "synthetic_unchanged_flags": 30,
+          "flagged_total": 68,
+          "event_detected": true,
+          "first_detection_hours": 9.0
+        }
+      },
+      "equal_review_budget": 20,
+      "at_equal_budget": {
+        "frozen_model": {
+          "changed_points": 47,
+          "changed_detected": 11,
+          "changed_recall": 0.234,
+          "synthetic_unchanged_flags": 9,
+          "flagged_total": 20,
+          "event_detected": true,
+          "first_detection_hours": 33.0
+        },
+        "model_plus_residual": {
+          "changed_points": 47,
+          "changed_detected": 20,
+          "changed_recall": 0.4255,
+          "synthetic_unchanged_flags": 0,
+          "flagged_total": 20,
+          "event_detected": true,
+          "first_detection_hours": 25.0
+        }
+      }
+    },
+    {
+      "case": "drift_down",
+      "seed": 202611343,
+      "rows": 672,
+      "methods": {
+        "rules": {
+          "changed_points": 47,
+          "changed_detected": 8,
+          "changed_recall": 0.1702,
+          "synthetic_unchanged_flags": 3,
+          "flagged_total": 11,
+          "event_detected": true,
+          "first_detection_hours": 35.0
+        },
+        "frozen_model": {
+          "changed_points": 47,
+          "changed_detected": 15,
+          "changed_recall": 0.3191,
+          "synthetic_unchanged_flags": 2,
+          "flagged_total": 17,
+          "event_detected": true,
+          "first_detection_hours": 30.0
+        },
+        "residual_persistence": {
+          "changed_points": 47,
+          "changed_detected": 27,
+          "changed_recall": 0.5745,
+          "synthetic_unchanged_flags": 0,
+          "flagged_total": 27,
+          "event_detected": true,
+          "first_detection_hours": 20.0
+        },
+        "hampel": {
+          "changed_points": 47,
+          "changed_detected": 0,
+          "changed_recall": 0.0,
+          "synthetic_unchanged_flags": 0,
+          "flagged_total": 0,
+          "event_detected": false,
+          "first_detection_hours": null
+        },
+        "cusum": {
+          "changed_points": 47,
+          "changed_detected": 30,
+          "changed_recall": 0.6383,
+          "synthetic_unchanged_flags": 30,
+          "flagged_total": 60,
+          "event_detected": true,
+          "first_detection_hours": 17.0
+        },
+        "model_plus_residual": {
+          "changed_points": 47,
+          "changed_detected": 30,
+          "changed_recall": 0.6383,
+          "synthetic_unchanged_flags": 32,
+          "flagged_total": 62,
+          "event_detected": true,
+          "first_detection_hours": 17.0
+        }
+      },
+      "equal_review_budget": 20,
+      "at_equal_budget": {
+        "frozen_model": {
+          "changed_points": 47,
+          "changed_detected": 15,
+          "changed_recall": 0.3191,
+          "synthetic_unchanged_flags": 5,
+          "flagged_total": 20,
+          "event_detected": true,
+          "first_detection_hours": 31.0
+        },
+        "model_plus_residual": {
+          "changed_points": 47,
+          "changed_detected": 17,
+          "changed_recall": 0.3617,
+          "synthetic_unchanged_flags": 3,
+          "flagged_total": 20,
+          "event_detected": true,
+          "first_detection_hours": 30.0
+        }
+      }
+    },
+    {
+      "case": "spike",
+      "seed": 202611344,
+      "rows": 672,
+      "methods": {
+        "rules": {
+          "changed_points": 1,
+          "changed_detected": 1,
+          "changed_recall": 1.0,
+          "synthetic_unchanged_flags": 4,
+          "flagged_total": 5,
+          "event_detected": true,
+          "first_detection_hours": 0.0
+        },
+        "frozen_model": {
+          "changed_points": 1,
+          "changed_detected": 1,
+          "changed_recall": 1.0,
+          "synthetic_unchanged_flags": 6,
+          "flagged_total": 7,
+          "event_detected": true,
+          "first_detection_hours": 0.0
+        },
+        "residual_persistence": {
+          "changed_points": 1,
+          "changed_detected": 0,
+          "changed_recall": 0.0,
+          "synthetic_unchanged_flags": 0,
+          "flagged_total": 0,
+          "event_detected": false,
+          "first_detection_hours": null
+        },
+        "hampel": {
+          "changed_points": 1,
+          "changed_detected": 1,
+          "changed_recall": 1.0,
+          "synthetic_unchanged_flags": 0,
+          "flagged_total": 1,
+          "event_detected": true,
+          "first_detection_hours": 0.0
+        },
+        "cusum": {
+          "changed_points": 1,
+          "changed_detected": 1,
+          "changed_recall": 1.0,
+          "synthetic_unchanged_flags": 3,
+          "flagged_total": 4,
+          "event_detected": true,
+          "first_detection_hours": 0.0
+        },
+        "model_plus_residual": {
+          "changed_points": 1,
+          "changed_detected": 1,
+          "changed_recall": 1.0,
+          "synthetic_unchanged_flags": 9,
+          "flagged_total": 10,
+          "event_detected": true,
+          "first_detection_hours": 0.0
+        }
+      },
+      "equal_review_budget": 20,
+      "at_equal_budget": {
+        "frozen_model": {
+          "changed_points": 1,
+          "changed_detected": 1,
+          "changed_recall": 1.0,
+          "synthetic_unchanged_flags": 19,
+          "flagged_total": 20,
+          "event_detected": true,
+          "first_detection_hours": 0.0
+        },
+        "model_plus_residual": {
+          "changed_points": 1,
+          "changed_detected": 1,
+          "changed_recall": 1.0,
+          "synthetic_unchanged_flags": 19,
+          "flagged_total": 20,
+          "event_detected": true,
+          "first_detection_hours": 0.0
+        }
+      }
+    },
+    {
+      "case": "stuck",
+      "seed": 202611345,
+      "rows": 672,
+      "methods": {
+        "rules": {
+          "changed_points": 48,
+          "changed_detected": 47,
+          "changed_recall": 0.9792,
+          "synthetic_unchanged_flags": 5,
+          "flagged_total": 52,
+          "event_detected": true,
+          "first_detection_hours": 1.0
+        },
+        "frozen_model": {
+          "changed_points": 48,
+          "changed_detected": 47,
+          "changed_recall": 0.9792,
+          "synthetic_unchanged_flags": 5,
+          "flagged_total": 52,
+          "event_detected": true,
+          "first_detection_hours": 1.0
+        },
+        "residual_persistence": {
+          "changed_points": 48,
+          "changed_detected": 22,
+          "changed_recall": 0.4583,
+          "synthetic_unchanged_flags": 0,
+          "flagged_total": 22,
+          "event_detected": true,
+          "first_detection_hours": 6.0
+        },
+        "hampel": {
+          "changed_points": 48,
+          "changed_detected": 4,
+          "changed_recall": 0.0833,
+          "synthetic_unchanged_flags": 0,
+          "flagged_total": 4,
+          "event_detected": true,
+          "first_detection_hours": 4.0
+        },
+        "cusum": {
+          "changed_points": 48,
+          "changed_detected": 31,
+          "changed_recall": 0.6458,
+          "synthetic_unchanged_flags": 25,
+          "flagged_total": 56,
+          "event_detected": true,
+          "first_detection_hours": 4.0
+        },
+        "model_plus_residual": {
+          "changed_points": 48,
+          "changed_detected": 47,
+          "changed_recall": 0.9792,
+          "synthetic_unchanged_flags": 29,
+          "flagged_total": 76,
+          "event_detected": true,
+          "first_detection_hours": 1.0
+        }
+      },
+      "equal_review_budget": 20,
+      "at_equal_budget": {
+        "frozen_model": {
+          "changed_points": 48,
+          "changed_detected": 20,
+          "changed_recall": 0.4167,
+          "synthetic_unchanged_flags": 0,
+          "flagged_total": 20,
+          "event_detected": true,
+          "first_detection_hours": 6.0
+        },
+        "model_plus_residual": {
+          "changed_points": 48,
+          "changed_detected": 20,
+          "changed_recall": 0.4167,
+          "synthetic_unchanged_flags": 0,
+          "flagged_total": 20,
+          "event_detected": true,
+          "first_detection_hours": 8.0
+        }
+      }
+    }
+  ],
+  "retrieval_smoke": [
+    {
+      "query": "附近观测 天气形势 站点环境",
+      "expected": "MO-COMPARE",
+      "returned": [
+        "MO-COMPARE",
+        "M3"
+      ],
+      "hit_at_4": true
+    },
+    {
+      "query": "缺测 有效观测数量 质量检查",
+      "expected": "NCEI-CRN",
+      "returned": [
+        "NCEI-CRN",
+        "NCEI-ISD",
+        "MO-COMPARE"
+      ],
+      "hit_at_4": true
+    },
+    {
+      "query": "ISD 气温 露点 来源",
+      "expected": "NCEI-ISD",
+      "returned": [
+        "NCEI-ISD"
+      ],
+      "hit_at_4": true
+    }
+  ],
+  "ai_effectiveness": "需独立人工标注案例评估；本地程序测试不代替真实 AI 效果",
+  "elapsed_seconds": 35.38
+}

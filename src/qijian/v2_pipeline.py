@@ -55,6 +55,10 @@ def predict(frame, bundle, *, precomputed=None, include_ablations=True):
 
 
 def load_bundle(path=None):
+    pin = project_path('configs/web_model.json')
+    pinned = json.loads(pin.read_text(encoding='utf-8')) if path is None and pin.exists() else None
+    if pinned:
+        path = pinned['bundle_path']
     if path is None:
         current = project_path("models/v2_innovation/continuous_four_station_20261029/bundle.joblib")
         complete = project_path("reports/continuous_four_station_20261029/evaluation.json")
@@ -65,4 +69,6 @@ def load_bundle(path=None):
     manifest = json.loads(target.with_suffix(".json").read_text(encoding="utf-8"))
     if sha256(target.read_bytes()).hexdigest() != manifest["model_sha256"]:
         raise ValueError("Frozen model digest mismatch")
+    if pinned and manifest['model_sha256'] != pinned['model_sha256']:
+        raise ValueError('WEB model version does not match the pinned configuration')
     return joblib.load(target), manifest

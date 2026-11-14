@@ -1,0 +1,156 @@
+{
+  "created_at_utc": "2026-11-14T08:49:47.313894+00:00",
+  "scope": "两个历史事件，初始固定证据与工具调查各一次；另保留两次固定证据失败修复重试，共六次真实 API 运行。无故障真值及独立人工评分，不证明准确率或 Agent 优越性。",
+  "runs": [
+    {
+      "event_id": "c5dc9a6b7a0f01d84810",
+      "case": "天气变化候选",
+      "mode": "fixed_evidence",
+      "state": "done",
+      "error": null,
+      "model": "deepseek-flash",
+      "seconds": 58.38,
+      "tokens": 162493,
+      "evidence_count": 11,
+      "numeric_checks": 2,
+      "warnings": [
+        "第 3 条包含数值但未提供可自动核验的结构化测量，需人工核对。",
+        "第 4 条包含数值但未提供可自动核验的结构化测量，需人工核对。",
+        "第 5 条包含数值但未提供可自动核验的结构化测量，需人工核对。",
+        "第 6 条包含数值但未提供可自动核验的结构化测量，需人工核对。"
+      ],
+      "report_file": "data/ai_investigations/evaluation-7b175cbada0b46b2913ec749e09d90bf.json",
+      "human_label": null,
+      "semantic_support_evaluated": false
+    },
+    {
+      "event_id": "c5dc9a6b7a0f01d84810",
+      "case": "天气变化候选",
+      "mode": "tool_agent",
+      "state": "done",
+      "error": null,
+      "model": "deepseek-flash",
+      "seconds": 41.0,
+      "tokens": 52044,
+      "evidence_count": 6,
+      "numeric_checks": 8,
+      "warnings": [
+        "第 4 条包含数值但未提供可自动核验的结构化测量，需人工核对。",
+        "第 6 条包含数值但未提供可自动核验的结构化测量，需人工核对。",
+        "第 7 条包含数值但未提供可自动核验的结构化测量，需人工核对。"
+      ],
+      "report_file": "data/ai_investigations/evaluation-ba751095f9b141f3b898f908b9ef7433.json",
+      "human_label": null,
+      "semantic_support_evaluated": false
+    },
+    {
+      "event_id": "6169234441c81115d218",
+      "case": "连续相同读数",
+      "mode": "fixed_evidence",
+      "state": "error",
+      "error": "模型未在规定轮次内完成有效的证据化判断，请重试。",
+      "model": null,
+      "seconds": null,
+      "tokens": null,
+      "evidence_count": 0,
+      "numeric_checks": 0,
+      "warnings": [],
+      "report_file": null,
+      "human_label": null,
+      "semantic_support_evaluated": false
+    },
+    {
+      "event_id": "6169234441c81115d218",
+      "case": "连续相同读数",
+      "mode": "tool_agent",
+      "state": "done",
+      "error": null,
+      "model": "deepseek-flash",
+      "seconds": 32.06,
+      "tokens": 56148,
+      "evidence_count": 6,
+      "numeric_checks": 8,
+      "warnings": [
+        "第 2 条包含数值但未提供可自动核验的结构化测量，需人工核对。",
+        "第 4 条包含数值但未提供可自动核验的结构化测量，需人工核对。",
+        "第 5 条包含数值但未提供可自动核验的结构化测量，需人工核对。"
+      ],
+      "report_file": "data/ai_investigations/evaluation-badb04ab91ea4ae694f4ed63217ab7bf.json",
+      "human_label": null,
+      "semantic_support_evaluated": false
+    },
+    {
+      "event_id": "6169234441c81115d218",
+      "case": "连续相同读数",
+      "mode": "fixed_evidence",
+      "retry": true,
+      "state": "error",
+      "error": "模型未在规定轮次内完成有效的证据化判断，请重试。",
+      "seconds": null,
+      "tokens": null,
+      "numeric_checks": 0,
+      "validation_errors": [
+        {
+          "tool": "submit_assessment",
+          "error": "数值引用字段不存在或没有有效数值"
+        },
+        {
+          "tool": "submit_assessment",
+          "error": "数值引用字段不存在或没有有效数值"
+        },
+        {
+          "tool": "submit_assessment",
+          "error": "数值引用字段不存在或没有有效数值"
+        },
+        {
+          "tool": "submit_assessment",
+          "error": "数值引用字段不存在或没有有效数值"
+        },
+        {
+          "tool": "submit_assessment",
+          "error": "数值引用字段不存在或没有有效数值"
+        },
+        {
+          "tool": "submit_assessment",
+          "error": "数值引用字段不存在或没有有效数值"
+        },
+        {
+          "tool": "submit_assessment",
+          "error": "数值引用字段不存在或没有有效数值"
+        },
+        {
+          "tool": "submit_assessment",
+          "error": "数值引用字段不存在或没有有效数值"
+        },
+        {
+          "tool": "submit_assessment",
+          "error": "数值引用字段不存在或没有有效数值"
+        }
+      ],
+      "report_file": null,
+      "human_label": null,
+      "semantic_support_evaluated": false
+    },
+    {
+      "event_id": "6169234441c81115d218",
+      "case": "连续相同读数",
+      "mode": "fixed_evidence",
+      "retry": true,
+      "change": "返还合法数值目录并支持直接观测字段",
+      "state": "done",
+      "error": null,
+      "seconds": 24.89,
+      "tokens": 54480,
+      "numeric_checks": 22,
+      "validation_errors": [
+        {
+          "tool": "submit_assessment",
+          "error": "数值引用 E5.neighbor_residual 不存在或为空；请从 valid_measurements 中选取，缺测不得补造"
+        }
+      ],
+      "report_file": "data/ai_investigations/evaluation-repair-eb083a9fde2a4e71931f2b7d438ae59a.json",
+      "human_label": null,
+      "semantic_support_evaluated": false
+    }
+  ]
+}

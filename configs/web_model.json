@@ -1,0 +1,5 @@
+{
+  "bundle_path": "models/v2_innovation/continuous_four_station_20261029/bundle.joblib",
+  "model_sha256": "18e459ee21df181d006831268bae562f564ce28a9be1173cd2d87b821eb89e28",
+  "purpose": "显式固定 WEB 上传与评估模型，避免依靠历史报告文件是否存在切换模型"
+}

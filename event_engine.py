@@ -85,10 +85,13 @@ def event_detail(session, event_id):
     members=frame[frame.row_id.isin(event['row_ids'])]
     fields=[c for c in ['row_id','station_id','time','temp_c','dewpoint_c','wind_ms','neighbor_temp_v2','neighbor_residual','run_hours','model_probability','rule_evidence'] if c in members]
     from evidence_metrics import event_metrics
+    from temporal_analysis import event_diagnostics
     return dict(event=event, history=json.loads(history[columns].to_json(orient='records', date_format='iso')),
                 observations=json.loads(members[fields].to_json(orient='records',date_format='iso')),
                 metrics=event_metrics(members),
-                report=report, reviews=[r for r in reviews(session['digest']) if r['event_id'] == event_id])
+                diagnostics=event_diagnostics(frame,event),
+                report=report,report_sha256=hashlib.sha256(json.dumps(report,sort_keys=True,ensure_ascii=False).encode()).hexdigest() if report else None,
+                reviews=[r for r in reviews(session['digest']) if r['event_id'] == event_id])
 
 
 def save_review(session, payload):
@@ -107,15 +110,48 @@ def _save_review(session, payload):
     if decision not in ['保留观测', '标记待维护核查', '证据不足，继续观察']:
         raise ValueError('请选择有效的处理结论')
     report = detail['report']
+    # v2 is mandatory for the new WEB client; legacy Streamlit receipts remain readable.
+    structured={}
+    if payload.get('review_schema')=='v2':
+        if payload.get('expected_ai_report_sha256')!=detail['report_sha256']:
+            raise ValueError('AI 报告已更新，请重新核对证据后保存，草稿仍保留')
+        refs=payload.get('evidence_ids',[])
+        allowed={'OBS','TREND'} | set((report or {}).get('evidence',{}))
+        if not isinstance(refs,list) or not refs or not all(isinstance(x,str) and x in allowed for x in refs):
+            raise ValueError('请至少选择一项本次实际核对的有效证据')
+        disagreement=str(payload.get('disagreement_reason','')).strip()
+        if payload.get('agrees_with_ai') is False and len(disagreement)<5:raise ValueError('请说明与 AI 存在分歧的具体原因')
+        state=payload.get('followup_status','open')
+        if state not in ('open','investigating','closed'):raise ValueError('后续核查状态无效')
+        owner=str(payload.get('followup_owner','')).strip()
+        due=str(payload.get('followup_due','')).strip()
+        closure=str(payload.get('closure_note','')).strip()
+        if state!='closed' and (not owner or not due):raise ValueError('待核查事项需填写负责人和计划复核日期')
+        if due:
+            try:datetime.strptime(due,'%Y-%m-%d')
+            except ValueError:raise ValueError('复核日期须为 YYYY-MM-DD')
+        if state=='closed' and len(closure)<5:raise ValueError('关闭事项前请填写核查结果')
+        selected=payload.get('scope_row_ids') or detail['event']['row_ids']
+        if not isinstance(selected,list) or not selected or not all(isinstance(x,str) and x in detail['event']['row_ids'] for x in selected):
+            raise ValueError('处理范围必须属于当前事件')
+        if any(len(x)>2000 for x in (disagreement,owner,closure)):raise ValueError('复核字段过长')
+        structured=dict(review_schema='v2',evidence_ids=sorted(set(refs)),disagreement_reason=disagreement,
+            followup_status=state,followup_owner=owner,followup_due=due,closure_note=closure,
+            scope_row_ids=list(dict.fromkeys(selected)),reviewer_identity='local_unverified_name',
+            evidence_snapshot={k:detail['metrics'] if k=='OBS' else detail['diagnostics'] if k=='TREND' else report['evidence'][k] for k in refs})
     entry = dict(event_id=payload['event_id'], data_sha256=session['digest'], reviewer=reviewer,
         note=note, decision=decision, created_at_utc=datetime.now(timezone.utc).isoformat(),
         scope={'station_id': detail['event']['station_id'], 'start': detail['event']['start'], 'end': detail['event']['end'], 'rows':detail['event']['count']},
         ai_conclusion=report['result']['conclusion'] if report else None,
         agrees_with_ai=payload.get('agrees_with_ai') if report and isinstance(payload.get('agrees_with_ai'), bool) else None,
         ai_report_sha256=hashlib.sha256(json.dumps(report, sort_keys=True, ensure_ascii=False).encode()).hexdigest() if report else None)
+    entry.update(structured)
+    if structured:
+        scoped=session['frame'][session['frame'].row_id.isin(structured['scope_row_ids'])]
+        entry['scope'].update(rows=len(scoped),start=scoped.time.min().isoformat(),end=scoped.time.max().isoformat())
     prior = reviews(session['digest'])
     request_id=payload.get('request_id')
-    fingerprint=hashlib.sha256(json.dumps({k:payload.get(k) for k in ['event_id','reviewer','note','decision','agrees_with_ai','data_sha256','expected_previous']},sort_keys=True,ensure_ascii=False).encode()).hexdigest()
+    fingerprint=hashlib.sha256(json.dumps({k:v for k,v in payload.items() if k!='request_id'},sort_keys=True,ensure_ascii=False).encode()).hexdigest()
     if request_id:
         if not isinstance(request_id,str) or len(request_id)>100:raise ValueError('提交标识无效')
         duplicate=next((r for r in prior if r.get('request_id')==request_id),None)
