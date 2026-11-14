@@ -17,8 +17,8 @@ LANES = {'hard':'硬约束异常','review':'疑似异常','candidate':'极端天
 TYPES = {'stuck':'卡死','drift':'漂移','spike':'突刺','unit':'单位异常','normal':'未注入','unverified':'待核验'}
 COLORS = {'hard':'#ff8792','review':'#f3bd75','candidate':'#b69cff','retain':'#5b91c7'}
 FULL_MODE = '四站完整历史观测 · 已保存结果'
-MODES = {FULL_MODE:'四站完整历史观测', '上传CSV · 运行模型':'导入 CSV'}
-SOURCE_LABELS = {FULL_MODE:'四站历史观测 · 2023 年 1 月至 2026 年 9 月',
+MODES = {'快速演示 · 四站冬季片段':'快速演示 · 471 条',FULL_MODE:'四站完整历史观测', '上传CSV · 运行模型':'导入 CSV'}
+SOURCE_LABELS = {'快速演示 · 四站冬季片段':'四站冬季片段 · 2023-12-18 至 12-22 · 历史检测结果',FULL_MODE:'四站历史观测 · 2023 年 1 月至 2026 年 9 月',
                  'NOAA真实观测 · 冻结结果':'历史观测 · 已保存检测结果',
                  '人工故障挑战 · 冻结结果':'历史观测 + 模拟故障 · 已保存检测结果',
                  '上传CSV · 运行模型':'导入观测 · 本次模型检测'}

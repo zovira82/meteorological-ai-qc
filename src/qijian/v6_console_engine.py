@@ -14,6 +14,10 @@ import pandas as pd
 from .schema import read_csv
 
 FROZEN_SNAPSHOTS = {
+    '快速演示 · 四站冬季片段': (
+        'data/web_demo/predictions.csv', 'data/web_demo/observations.csv',
+        '四站冬季片段 · 2023-12-18 至 12-22 · 471 条历史检测结果，非现场重算',
+    ),
     '四站完整历史观测 · 已保存结果': (
         'reports/continuous_four_station_20261029/real_background_predictions.csv',
         'data/continuous_four_station_2023_2026/observations_hourly.csv',

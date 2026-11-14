@@ -108,7 +108,7 @@ def render_home(root):
         with left:
             st.markdown('<div class="hero-copy"><div class="hero-product">气检</div><h1 class="hero-subtitle">极端天气保真质检</h1><p class="hero-description">识别异常观测，对照时空证据。<br>让真实天气变化被看见、被保留。</p></div>',unsafe_allow_html=True)
             a,b=st.columns([1,1],gap='small')
-            sample_mode='四站完整历史观测 · 已保存结果' if (root/'reports/continuous_four_station_20261029/real_background_predictions.csv').exists() else 'NOAA真实观测 · 冻结结果'
+            sample_mode='快速演示 · 四站冬季片段'
             with a:st.button('体验示例',type='primary',icon=':material/play_arrow:',width='stretch',key='home_sample',on_click=navigate,args=('智能质检',sample_mode,True))
             with b:st.button('导入数据',icon=':material/upload_file:',width='stretch',key='home_upload',on_click=navigate,args=('智能质检','上传CSV · 运行模型'))
             st.button('查看操作指南',key='home_guide',type='tertiary',on_click=navigate,args=('使用指南',))
@@ -169,3 +169,4 @@ def render_mechanisms(manifest):
     with st.expander('参数与参考方法'):
         st.json(manifest['thresholds'])
         st.markdown('[HadISD · 序列与邻站质控](https://www.metoffice.gov.uk/hadobs/hadisd/)　 /　 [NIST EWMA · 漂移监测](https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc324.htm)')
+

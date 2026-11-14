@@ -119,6 +119,35 @@ def report_preview(text, limit=190):
     return text[:cut+1]+'…' if cut>=limit//2 else text[:limit]+'…'
 
 
+@st.dialog('核对原始证据',width='large')
+def evidence_dialog(report,eid):
+    item=report['evidence'][eid]
+    st.subheader(eid+' · '+TOOL_NAMES.get(item['tool'],item['tool']))
+    st.caption('本次报告实际保存的工具输出。引用存在不等于判断正确，请核对观测与解释是否一致。')
+    value=item['result']
+    observations=value.get('observations',[])
+    if observations:
+        st.dataframe(pd.DataFrame(observations),hide_index=True,width='stretch',height=260)
+    for method in value.get('items',[]):
+        st.markdown('**'+method.get('title','方法')+'**')
+        st.write(method.get('text',''))
+        st.caption('来源：'+value.get('source','项目方法说明，非外部标准'))
+    if value.get('computed_metrics'):
+        st.markdown('**程序计算的事件数值**')
+        st.json(value['computed_metrics'],expanded=True)
+    with st.expander('完整工具输出与参数'):
+        st.json(item,expanded=False)
+    st.download_button('下载这条证据',json.dumps(item,ensure_ascii=False,indent=2),'观测有据_'+eid+'.json','application/json')
+
+
+def evidence_buttons(report,claim,prefix):
+    ids=[eid for eid in claim['evidence_ids'] if eid in report['evidence']]
+    columns=st.columns(max(1,len(ids)))
+    for col,eid in zip(columns,ids):
+        if col.button(eid+' · '+TOOL_NAMES.get(report['evidence'][eid]['tool'],'证据'),key=prefix+'_'+eid,width='stretch'):
+            evidence_dialog(report,eid)
+
+
 def render_full_report(report,event_id):
     result=report['result']
     panel=st.expander(f'完整研判报告 · {len(result["claims"])} 条依据',key='event_report_'+event_id,on_change='rerun')
@@ -132,6 +161,7 @@ def render_full_report(report,event_id):
                 for index,claim in enumerate(result['claims']):
                     with columns[index%2]:
                         st.markdown('<div class="event-claim">'+escape(claim['statement'])+'<small>'+escape(' / '.join(claim['evidence_ids']))+'</small></div>',unsafe_allow_html=True)
+                        evidence_buttons(report,claim,'claim_full_'+event_id+'_'+str(index))
         if limits.open:
             with limits:
                 left,right=st.columns(2,gap='large')
@@ -233,8 +263,13 @@ def render_events(review_only=False):
                 if running and not any(j['state'] in ('running','queued') for j in current_jobs()):st.rerun()
             progress()
             with st.expander('查看事件观测明细'):
-                st.dataframe(history[history.time>=pd.Timestamp(event['start'])],hide_index=True,width='stretch',height=240)
-                st.caption('长事件图表可能抽样；完整资料可在逐条观测视图导出。')
+                st.dataframe(pd.DataFrame(detail['observations']),hide_index=True,width='stretch',height=240)
+                st.caption('这里展示事件成员的完整观测；曲线可能抽样。空值是缺测，不代表零。')
+            with st.expander('核对事件数值'):
+                measured=detail['metrics']
+                st.write(f'事件成员 {measured["observation_count"]} 条，缺失气温 {measured["missing_temperature_count"]} 条。')
+                st.write(f'时间跨度 {measured["span_hours"]} 小时；相对邻站温差范围 {measured["residual_min_c"]} 至 {measured["residual_max_c"]} °C。')
+                st.caption(measured['definition'])
             with st.expander('事件分组依据'):
                 st.write('同一站点的待查证读数，间隔不超过 3 小时，合并为一个事件；天气候选和其他异常分别归组。分组是待调查线索，不代表已确认故障。')
         with verdict,st.container(key='event_verdict'):
@@ -250,6 +285,10 @@ def render_events(review_only=False):
                     st.markdown('**优先核查**')
                     st.write(report_preview(result['next_checks'][0],120))
                 st.caption(f'以上为摘要；{len(result["claims"])} 条完整依据、反证与引用见下方「完整研判报告」。')
+                if result['claims']:
+                    st.markdown('**核对关键依据**')
+                    st.write(report_preview(result['claims'][0]['statement'],140))
+                    evidence_buttons(report,result['claims'][0],'claim_main_'+selected)
                 st.download_button('下载完整报告',lambda:json.dumps(report,ensure_ascii=False,indent=2),'气检_事件调查.json','application/json',on_click='ignore')
             elif job and job['state'] in ('queued','running'):
                 st.info('已加入队列，等待调查。' if job['state']=='queued' else 'AI 正在调用工具核查这段事件。切换页面不会中断任务。')
@@ -283,20 +322,50 @@ def render_events(review_only=False):
 def render_review(source,detail):
     event,report=detail['event'],detail['report']
     st.divider();st.markdown('**保存事件处理结论**')
-    with st.form('event_review_'+event['id']):
-        decision=st.selectbox('处理结论',['保留观测','标记待维护核查','证据不足，继续观察'])
-        reviewer=st.text_input('复核人',max_chars=100)
-        note=st.text_area('判断依据',max_chars=2000,placeholder='结合观测曲线、设备资料或 AI 证据填写',height=100)
-        opinion=st.selectbox('与 AI 判断是否一致',['暂不评价','一致，采纳判断','存在分歧']) if report else '暂不评价'
-        submit=st.form_submit_button('确认并保存',type='primary',width='stretch')
+    identity=source['digest']+':'+event['id']
+    drafts=st.session_state.setdefault('review_drafts_v2',{})
+    latest=detail['reviews'][-1] if detail['reviews'] else None
+    draft=drafts.setdefault(identity,dict(reviewer='',note='',decision='证据不足，继续观察',opinion='暂不评价',request_id=uuid.uuid4().hex,expected_previous=latest['sha256'] if latest else None,saved=False))
+    def edited(field,widget):
+        draft[field]=st.session_state[widget]
+        draft['request_id']=uuid.uuid4().hex
+        draft['expected_previous']=draft.get('last_sha',draft['expected_previous'])
+        draft['saved']=False
+    def widget_key(field):
+        key='review_v2_'+identity+'_'+field
+        if key not in st.session_state:st.session_state[key]=draft[field]
+        return key
+    st.caption(f'本次处理 {event["station"]}，{event["count"]} 条观测。切换事件时保留已输入的草稿。')
+    key=widget_key('decision')
+    st.selectbox('处理结论',['保留观测','标记待维护核查','证据不足，继续观察'],key=key,on_change=edited,args=('decision',key))
+    key=widget_key('reviewer')
+    st.text_input('复核人',max_chars=100,key=key,on_change=edited,args=('reviewer',key))
+    key=widget_key('note')
+    st.text_area('判断依据',max_chars=2000,placeholder='结合观测曲线、设备资料或 AI 证据填写',height=100,key=key,on_change=edited,args=('note',key))
+    if report:
+        key=widget_key('opinion')
+        st.selectbox('与 AI 判断是否一致',['暂不评价','一致，采纳判断','存在分歧'],key=key,on_change=edited,args=('opinion',key))
+    submit=st.button('确认并保存',type='primary',width='stretch',key='save_'+identity,disabled=draft['saved'])
     if submit:
         try:
             with REVIEW_LOCK:
-                saved=save_review(source,dict(event_id=event['id'],reviewer=reviewer,note=note,decision=decision,agrees_with_ai=None if opinion=='暂不评价' else opinion=='一致，采纳判断'))
+                saved=save_review(source,dict(event_id=event['id'],reviewer=draft['reviewer'],note=draft['note'],decision=draft['decision'],agrees_with_ai=None if draft['opinion']=='暂不评价' else draft['opinion']=='一致，采纳判断',data_sha256=source['digest'],request_id=draft['request_id'],expected_previous=draft['expected_previous']))
             st.session_state.event_last_saved=saved
+            draft['saved']=True;draft['last_sha']=saved['sha256']
             st.rerun()
-        except ValueError as exc:st.error(str(exc))
+        except ValueError as exc:
+            st.error(str(exc))
+            if '新复核' in str(exc):draft['conflict']=True
+    if draft.get('conflict'):
+        st.warning('该事件出现了其他修订。请核对下方最新结论，再重新提交；草稿未丢失。')
+        if st.button('已核对最新结论，允许保存修订',key='resolve_'+identity):
+            current=reviews(source['digest']);last=next((r for r in reversed(current) if r['event_id']==event['id']),None)
+            draft['expected_previous']=last['sha256'] if last else None;draft['request_id']=uuid.uuid4().hex;draft.pop('conflict',None);st.rerun()
     saved=st.session_state.get('event_last_saved')
     if saved and saved['event_id']==event['id'] and saved['data_sha256']==source['digest']:
-        st.success('处理结论已保存，原始观测未修改。')
+        st.success(f'第 {saved.get("revision",1)} 版处理结论已保存，原始观测未修改。')
         st.download_button('下载本次回执',json.dumps(saved,ensure_ascii=False,indent=2),'气检_事件回执.json','application/json')
+    if latest:
+        with st.expander('最近保存的结论与修订'):
+            st.write(latest['decision']);st.write(latest['note'])
+            st.caption(f'复核人：{latest["reviewer"]} · 第 {latest.get("revision",1)} 版 · {latest["created_at_utc"]}')
