@@ -192,5 +192,6 @@
       "unchanged": true
     }
   ],
-  "text_encoding_check": true
+  "text_encoding_check": true,
+  "rendered_visual_review": "29页已渲染检查；复核目录、表格、图注、截图及方法图，无文字表格越界。"
 }
