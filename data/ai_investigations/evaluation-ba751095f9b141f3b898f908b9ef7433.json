@@ -1,0 +1,1222 @@
+{
+  "schema": "qijian.agent.v1",
+  "row_id": "64c2c44faaa602de9ae45ade",
+  "station_id": "CHI0000ZBAD",
+  "observation_time": "2023-12-22 02:00:00+00:00",
+  "data_sha256": "4a99231dbd8b388ec29d9e2cdaf176d9db1b0b62b720d8063cfdf6b83f23bd08",
+  "model": "deepseek-flash",
+  "result": {
+    "conclusion": "疑似设备异常",
+    "counter_evidence": [
+      "3 个邻站在事件期间同步出现强降温，区域天气过程真实存在，可解释偏离的方向与时段（E3、E5）。",
+      "末点残差已收窄至 -2.5 °C，事件内残差斜率为 +0.2802 °C/h，偏离正在恢复，不符合持续恶化型设备故障（E3、E5）。",
+      "E1 中 22-23 时 run_hours 1~2、stuck_score 升至 0.29，但观测分辨率为 1.0 °C，整度读数重复可能属正常，不足以判定卡死（E1、E2、E6）。",
+      "邻站代表值可能受站点距离、海拔（3~71 m）与共同偏差影响，残差本身不是故障真值（E3、E5）。"
+    ],
+    "claims": [
+      {
+        "evidence_ids": [
+          "E1"
+        ],
+        "measurements": [
+          {
+            "evidence_id": "E1",
+            "metric": "observation_count",
+            "unit": "count",
+            "value": 13
+          },
+          {
+            "evidence_id": "E1",
+            "metric": "span_hours",
+            "unit": "h",
+            "value": 12
+          },
+          {
+            "evidence_id": "E1",
+            "metric": "temp_min_c",
+            "unit": "°C",
+            "value": -20
+          },
+          {
+            "evidence_id": "E1",
+            "metric": "temp_max_c",
+            "unit": "°C",
+            "value": -10
+          }
+        ],
+        "statement": "事件共 13 条成员观测，时间跨度 12.0 h，气温极值 -20.0~-10.0 °C，无缺测；跨度为事件起止跨度，不等于连续异常时长。"
+      },
+      {
+        "evidence_ids": [
+          "E3"
+        ],
+        "measurements": [
+          {
+            "evidence_id": "E3",
+            "metric": "baseline_residual_median_c",
+            "unit": "°C",
+            "value": 0
+          },
+          {
+            "evidence_id": "E3",
+            "metric": "event_residual_median_c",
+            "unit": "°C",
+            "value": -9
+          },
+          {
+            "evidence_id": "E3",
+            "metric": "residual_shift_c",
+            "unit": "°C",
+            "value": -9
+          }
+        ],
+        "statement": "事件期邻站残差中位数 -9.0 °C，较 48 h 基线中位数 0.0 °C 偏移 -9.0 °C，属显著系统性负偏。"
+      },
+      {
+        "evidence_ids": [
+          "E3"
+        ],
+        "measurements": [
+          {
+            "evidence_id": "E3",
+            "metric": "residual_slope_c_per_hour",
+            "unit": "°C/h",
+            "value": 0.2802
+          }
+        ],
+        "statement": "事件内残差斜率为 +0.2802 °C/h，即偏离在事件后段收窄，不支持持续恶化型故障。"
+      },
+      {
+        "evidence_ids": [
+          "E4"
+        ],
+        "statement": "48 h 窗口显示残差自 12-21T09 起由 ±1.5 °C 内逐步转为 -3.0、-3.5、-5.5，14 时骤降至 -9.5 并持续，属渐进偏离后维持的形态。"
+      },
+      {
+        "evidence_ids": [
+          "E3",
+          "E5"
+        ],
+        "statement": "3 个邻站在事件期间同步强降温（ZBTJ -9→-12→-8，ZBAA -8→-13→-7，ZBSJ -10→-18→-6），说明存在真实区域天气信号，本站偏离不能全部归因于设备。"
+      },
+      {
+        "evidence_ids": [
+          "E2",
+          "E5"
+        ],
+        "statement": "目标时刻 02:00 本站 -10.0 °C，邻站代表值 -7.5 °C，残差 -2.5 °C，邻站资料时效 1.0，偏离已明显收窄。"
+      },
+      {
+        "evidence_ids": [
+          "E2"
+        ],
+        "statement": "目标观测规则证据为偏离过去气温中位数 8.50 °C；模型分数 0.4526 仅为模型输出分数，不是校准概率；stuck_score 0.0、drift_score 0.166。"
+      },
+      {
+        "evidence_ids": [
+          "E6"
+        ],
+        "statement": "方法卡 M2/M3 与 Met Office 摘要均指出：单站偏离邻站不能独立证明设备故障，卡死需结合观测精度判断，缓慢漂移应看残差趋势；这些为项目/外部摘要，非权威规范。"
+      }
+    ],
+    "next_checks": [
+      "调取该站 2023-12-21 至 12-22 的传感器维护、校准与探头更换记录，确认是否存在防辐射罩污染或通风故障。",
+      "交叉核对同站露点、湿度、气压等要素，判断是否为温湿一体传感器异常。",
+      "检查 12-21T14 时突跳前后的分钟级原始数据，区分阶跃型与渐变型偏离。",
+      "将窗口延长至 72 h，观察 12-22 之后残差是否回到 ±2 °C 内，以区分过程性偏离与持续性偏差。",
+      "补充更近或同海拔的邻站资料，降低邻站代表值误差后再复核残差幅度。"
+    ],
+    "priority": "中",
+    "summary": "事件覆盖 2023-12-21T14:00 至 2023-12-22T02:00，13 条成员观测、跨度 12.0 h，气温 -20.0~-10.0 °C，邻站残差 -10.5~-2.5 °C 全程为负。相对 48 h 基线（残差中位数 0.0 °C），事件期残差中位数 -9.0 °C，偏移 -9.0 °C，且偏离在 12-21 上午逐步建立、14 时突跳后持续，形态偏向设备侧。但 3 个邻站同期确实同步强降温，末点残差已收窄至 -2.5 °C、事件内残差斜率为 +0.2802 °C/h，说明偏离正在恢复，天气贡献不可排除。未取得维护日志，故保留不确定性，建议人工复核而非直接定性。",
+    "uncertainty": "未取得任何维护、校准或更换日志，无法核查设备实际状态，也不能断言存在真实故障；事件分组为待核查线索而非故障真值；12.0 h 为事件起止跨度，不等于连续异常时长；邻站仅 3 个且海拔差异较大，代表值存在误差；方法卡与外部摘要不构成对本站诊断的权威背书；末点偏离收窄的成因（天气回暖或设备恢复）尚不能区分。"
+  },
+  "evidence": {
+    "E1": {
+      "tool": "inspect_event",
+      "arguments": {},
+      "result": {
+        "grouping": "同站非保留观测，间隔不超过3小时；天气候选与其他异常分开。分组不代表已确认故障。",
+        "start": "2023-12-21T14:00:00+00:00",
+        "end": "2023-12-22T02:00:00+00:00",
+        "eligible_members": 13,
+        "total_members": 13,
+        "sampled": false,
+        "computed_metrics": {
+          "observation_count": 13,
+          "span_hours": 12.0,
+          "temp_min_c": -20.0,
+          "temp_max_c": -10.0,
+          "residual_min_c": -10.5,
+          "residual_max_c": -2.5,
+          "missing_temperature_count": 0,
+          "definition": "事件成员观测的计数、时间跨度及极值。跨度不等于每小时连续异常；缺测不填零。"
+        },
+        "observations": [
+          {
+            "time": "2023-12-21T14:00:00.000Z",
+            "temp_c": -18.0,
+            "neighbor_temp_v2": -8.5,
+            "neighbor_residual": -9.5,
+            "run_hours": 0.0,
+            "lane": "candidate",
+            "stuck_score": 0.0,
+            "drift_score": 1.0
+          },
+          {
+            "time": "2023-12-21T15:00:00.000Z",
+            "temp_c": -13.0,
+            "neighbor_temp_v2": -8.5,
+            "neighbor_residual": -4.5,
+            "run_hours": 0.0,
+            "lane": "candidate",
+            "stuck_score": 0.0,
+            "drift_score": 1.0
+          },
+          {
+            "time": "2023-12-21T16:00:00.000Z",
+            "temp_c": -19.0,
+            "neighbor_temp_v2": -8.5,
+            "neighbor_residual": -10.5,
+            "run_hours": 0.0,
+            "lane": "candidate",
+            "stuck_score": 0.0,
+            "drift_score": 1.0
+          },
+          {
+            "time": "2023-12-21T17:00:00.000Z",
+            "temp_c": -18.0,
+            "neighbor_temp_v2": -9.0,
+            "neighbor_residual": -9.0,
+            "run_hours": 0.0,
+            "lane": "candidate",
+            "stuck_score": 0.0,
+            "drift_score": 1.0
+          },
+          {
+            "time": "2023-12-21T18:00:00.000Z",
+            "temp_c": -19.0,
+            "neighbor_temp_v2": -9.0,
+            "neighbor_residual": -10.0,
+            "run_hours": 0.0,
+            "lane": "candidate",
+            "stuck_score": 0.0,
+            "drift_score": 1.0
+          },
+          {
+            "time": "2023-12-21T19:00:00.000Z",
+            "temp_c": -18.0,
+            "neighbor_temp_v2": -9.0,
+            "neighbor_residual": -9.0,
+            "run_hours": 0.0,
+            "lane": "candidate",
+            "stuck_score": 0.0,
+            "drift_score": 1.0
+          },
+          {
+            "time": "2023-12-21T20:00:00.000Z",
+            "temp_c": -19.0,
+            "neighbor_temp_v2": -9.5,
+            "neighbor_residual": -9.5,
+            "run_hours": 0.0,
+            "lane": "candidate",
+            "stuck_score": 0.0,
+            "drift_score": 1.0
+          },
+          {
+            "time": "2023-12-21T21:00:00.000Z",
+            "temp_c": -20.0,
+            "neighbor_temp_v2": -10.0,
+            "neighbor_residual": -10.0,
+            "run_hours": 0.0,
+            "lane": "candidate",
+            "stuck_score": 0.0,
+            "drift_score": 1.0
+          },
+          {
+            "time": "2023-12-21T22:00:00.000Z",
+            "temp_c": -20.0,
+            "neighbor_temp_v2": -11.5,
+            "neighbor_residual": -8.5,
+            "run_hours": 1.0,
+            "lane": "candidate",
+            "stuck_score": 0.1428571429,
+            "drift_score": 0.9952294759
+          },
+          {
+            "time": "2023-12-21T23:00:00.000Z",
+            "temp_c": -20.0,
+            "neighbor_temp_v2": -11.5,
+            "neighbor_residual": -8.5,
+            "run_hours": 2.0,
+            "lane": "candidate",
+            "stuck_score": 0.2857142857,
+            "drift_score": 0.625098756
+          },
+          {
+            "time": "2023-12-22T00:00:00.000Z",
+            "temp_c": -17.0,
+            "neighbor_temp_v2": -11.0,
+            "neighbor_residual": -6.0,
+            "run_hours": 0.0,
+            "lane": "candidate",
+            "stuck_score": 0.0,
+            "drift_score": 0.1173189056
+          },
+          {
+            "time": "2023-12-22T01:00:00.000Z",
+            "temp_c": -16.0,
+            "neighbor_temp_v2": -9.0,
+            "neighbor_residual": -7.0,
+            "run_hours": 0.0,
+            "lane": "candidate",
+            "stuck_score": 0.0,
+            "drift_score": 3.98716e-05
+          },
+          {
+            "time": "2023-12-22T02:00:00.000Z",
+            "temp_c": -10.0,
+            "neighbor_temp_v2": -7.5,
+            "neighbor_residual": -2.5,
+            "run_hours": 0.0,
+            "lane": "candidate",
+            "stuck_score": 0.0,
+            "drift_score": 0.1664748006
+          }
+        ]
+      }
+    },
+    "E2": {
+      "tool": "inspect_observation",
+      "arguments": {},
+      "result": {
+        "row_id": "64c2c44faaa602de9ae45ade",
+        "station_id": "CHI0000ZBAD",
+        "time": "2023-12-22T02:00:00.000Z",
+        "available_at": "2023-12-22T02:00:00.000Z",
+        "temp_c": -10.0,
+        "dewpoint_c": -17.0,
+        "wind_ms": 0.0,
+        "latitude": 39.5092,
+        "longitude": 116.4106,
+        "elevation_m": 29.9,
+        "resolution_c": 1.0,
+        "model_probability": 0.4525671705,
+        "stuck_score": 0.0,
+        "drift_score": 0.1664748006,
+        "support_index": 0.4125,
+        "lane": "candidate",
+        "rule_evidence": [
+          "偏离过去气温中位数 8.50°C"
+        ]
+      }
+    },
+    "E3": {
+      "tool": "inspect_event_trend",
+      "arguments": {},
+      "result": {
+        "version": "residual-persistence-v1",
+        "start": "2023-12-21T14:00:00+00:00",
+        "end": "2023-12-22T02:00:00+00:00",
+        "computed_metrics": {
+          "baseline_count": 48,
+          "event_valid_pairs": 13,
+          "baseline_residual_median_c": 0.0,
+          "event_residual_median_c": -9.0,
+          "residual_shift_c": -9.0,
+          "residual_slope_c_per_hour": 0.2802,
+          "neighbor_station_count": 3,
+          "missing_reference_count": 0
+        },
+        "neighbor_observations": [
+          {
+            "station_id": "CHI0000ZBSJ",
+            "time": "2023-12-21T08:00:00.000Z",
+            "temp_c": -5.0,
+            "neighbor_temp_v2": null
+          },
+          {
+            "station_id": "CHI0000ZBSJ",
+            "time": "2023-12-21T09:00:00.000Z",
+            "temp_c": -6.0,
+            "neighbor_temp_v2": null
+          },
+          {
+            "station_id": "CHI0000ZBSJ",
+            "time": "2023-12-21T10:00:00.000Z",
+            "temp_c": -8.0,
+            "neighbor_temp_v2": null
+          },
+          {
+            "station_id": "CHI0000ZBSJ",
+            "time": "2023-12-21T11:00:00.000Z",
+            "temp_c": -10.0,
+            "neighbor_temp_v2": null
+          },
+          {
+            "station_id": "CHI0000ZBSJ",
+            "time": "2023-12-21T12:00:00.000Z",
+            "temp_c": -10.0,
+            "neighbor_temp_v2": null
+          },
+          {
+            "station_id": "CHI0000ZBSJ",
+            "time": "2023-12-21T13:00:00.000Z",
+            "temp_c": -10.0,
+            "neighbor_temp_v2": null
+          },
+          {
+            "station_id": "CHI0000ZBSJ",
+            "time": "2023-12-21T14:00:00.000Z",
+            "temp_c": -11.0,
+            "neighbor_temp_v2": null
+          },
+          {
+            "station_id": "CHI0000ZBSJ",
+            "time": "2023-12-21T15:00:00.000Z",
+            "temp_c": -9.0,
+            "neighbor_temp_v2": null
+          },
+          {
+            "station_id": "CHI0000ZBSJ",
+            "time": "2023-12-21T16:00:00.000Z",
+            "temp_c": -10.0,
+            "neighbor_temp_v2": null
+          },
+          {
+            "station_id": "CHI0000ZBSJ",
+            "time": "2023-12-21T17:00:00.000Z",
+            "temp_c": -13.0,
+            "neighbor_temp_v2": null
+          },
+          {
+            "station_id": "CHI0000ZBSJ",
+            "time": "2023-12-21T18:00:00.000Z",
+            "temp_c": -12.0,
+            "neighbor_temp_v2": null
+          },
+          {
+            "station_id": "CHI0000ZBSJ",
+            "time": "2023-12-21T19:00:00.000Z",
+            "temp_c": -15.0,
+            "neighbor_temp_v2": null
+          },
+          {
+            "station_id": "CHI0000ZBSJ",
+            "time": "2023-12-21T20:00:00.000Z",
+            "temp_c": -12.0,
+            "neighbor_temp_v2": null
+          },
+          {
+            "station_id": "CHI0000ZBSJ",
+            "time": "2023-12-21T21:00:00.000Z",
+            "temp_c": -14.0,
+            "neighbor_temp_v2": null
+          },
+          {
+            "station_id": "CHI0000ZBSJ",
+            "time": "2023-12-21T22:00:00.000Z",
+            "temp_c": -15.0,
+            "neighbor_temp_v2": null
+          },
+          {
+            "station_id": "CHI0000ZBSJ",
+            "time": "2023-12-21T23:00:00.000Z",
+            "temp_c": -18.0,
+            "neighbor_temp_v2": null
+          },
+          {
+            "station_id": "CHI0000ZBSJ",
+            "time": "2023-12-22T00:00:00.000Z",
+            "temp_c": -17.0,
+            "neighbor_temp_v2": null
+          },
+          {
+            "station_id": "CHI0000ZBSJ",
+            "time": "2023-12-22T01:00:00.000Z",
+            "temp_c": -10.0,
+            "neighbor_temp_v2": null
+          },
+          {
+            "station_id": "CHI0000ZBSJ",
+            "time": "2023-12-22T02:00:00.000Z",
+            "temp_c": -6.0,
+            "neighbor_temp_v2": null
+          },
+          {
+            "station_id": "CHI0000ZBTJ",
+            "time": "2023-12-21T08:00:00.000Z",
+            "temp_c": -8.0,
+            "neighbor_temp_v2": -8.0
+          },
+          {
+            "station_id": "CHI0000ZBTJ",
+            "time": "2023-12-21T09:00:00.000Z",
+            "temp_c": -8.0,
+            "neighbor_temp_v2": -9.5
+          },
+          {
+            "station_id": "CHI0000ZBTJ",
+            "time": "2023-12-21T10:00:00.000Z",
+            "temp_c": -9.0,
+            "neighbor_temp_v2": -10.0
+          },
+          {
+            "station_id": "CHI0000ZBTJ",
+            "time": "2023-12-21T11:00:00.000Z",
+            "temp_c": -9.0,
+            "neighbor_temp_v2": -10.0
+          },
+          {
+            "station_id": "CHI0000ZBTJ",
+            "time": "2023-12-21T12:00:00.000Z",
+            "temp_c": -9.0,
+            "neighbor_temp_v2": -9.5
+          },
+          {
+            "station_id": "CHI0000ZBTJ",
+            "time": "2023-12-21T13:00:00.000Z",
+            "temp_c": -9.0,
+            "neighbor_temp_v2": -11.0
+          },
+          {
+            "station_id": "CHI0000ZBTJ",
+            "time": "2023-12-21T14:00:00.000Z",
+            "temp_c": -9.0,
+            "neighbor_temp_v2": -13.0
+          },
+          {
+            "station_id": "CHI0000ZBTJ",
+            "time": "2023-12-21T15:00:00.000Z",
+            "temp_c": -9.0,
+            "neighbor_temp_v2": -10.5
+          },
+          {
+            "station_id": "CHI0000ZBTJ",
+            "time": "2023-12-21T16:00:00.000Z",
+            "temp_c": -9.0,
+            "neighbor_temp_v2": -13.5
+          },
+          {
+            "station_id": "CHI0000ZBTJ",
+            "time": "2023-12-21T17:00:00.000Z",
+            "temp_c": -9.0,
+            "neighbor_temp_v2": -13.5
+          },
+          {
+            "station_id": "CHI0000ZBTJ",
+            "time": "2023-12-21T18:00:00.000Z",
+            "temp_c": -9.0,
+            "neighbor_temp_v2": -14.0
+          },
+          {
+            "station_id": "CHI0000ZBTJ",
+            "time": "2023-12-21T19:00:00.000Z",
+            "temp_c": -9.0,
+            "neighbor_temp_v2": -13.5
+          },
+          {
+            "station_id": "CHI0000ZBTJ",
+            "time": "2023-12-21T20:00:00.000Z",
+            "temp_c": -9.0,
+            "neighbor_temp_v2": -14.5
+          },
+          {
+            "station_id": "CHI0000ZBTJ",
+            "time": "2023-12-21T21:00:00.000Z",
+            "temp_c": -10.0,
+            "neighbor_temp_v2": -15.0
+          },
+          {
+            "station_id": "CHI0000ZBTJ",
+            "time": "2023-12-21T22:00:00.000Z",
+            "temp_c": -12.0,
+            "neighbor_temp_v2": -15.5
+          },
+          {
+            "station_id": "CHI0000ZBTJ",
+            "time": "2023-12-21T23:00:00.000Z",
+            "temp_c": -10.0,
+            "neighbor_temp_v2": -16.5
+          },
+          {
+            "station_id": "CHI0000ZBTJ",
+            "time": "2023-12-22T00:00:00.000Z",
+            "temp_c": -10.0,
+            "neighbor_temp_v2": -14.5
+          },
+          {
+            "station_id": "CHI0000ZBTJ",
+            "time": "2023-12-22T01:00:00.000Z",
+            "temp_c": -9.0,
+            "neighbor_temp_v2": -12.5
+          },
+          {
+            "station_id": "CHI0000ZBTJ",
+            "time": "2023-12-22T02:00:00.000Z",
+            "temp_c": -8.0,
+            "neighbor_temp_v2": -8.5
+          },
+          {
+            "station_id": "METAR_ZBAA",
+            "time": "2023-12-21T08:00:00.000Z",
+            "temp_c": -7.0,
+            "neighbor_temp_v2": -8.5
+          },
+          {
+            "station_id": "METAR_ZBAA",
+            "time": "2023-12-21T09:00:00.000Z",
+            "temp_c": -8.0,
+            "neighbor_temp_v2": -9.5
+          },
+          {
+            "station_id": "METAR_ZBAA",
+            "time": "2023-12-21T10:00:00.000Z",
+            "temp_c": -8.0,
+            "neighbor_temp_v2": -10.5
+          },
+          {
+            "station_id": "METAR_ZBAA",
+            "time": "2023-12-21T11:00:00.000Z",
+            "temp_c": -8.0,
+            "neighbor_temp_v2": -10.5
+          },
+          {
+            "station_id": "METAR_ZBAA",
+            "time": "2023-12-21T12:00:00.000Z",
+            "temp_c": -8.0,
+            "neighbor_temp_v2": -10.0
+          },
+          {
+            "station_id": "METAR_ZBAA",
+            "time": "2023-12-21T13:00:00.000Z",
+            "temp_c": -8.0,
+            "neighbor_temp_v2": -11.5
+          },
+          {
+            "station_id": "METAR_ZBAA",
+            "time": "2023-12-21T14:00:00.000Z",
+            "temp_c": -8.0,
+            "neighbor_temp_v2": -13.5
+          },
+          {
+            "station_id": "METAR_ZBAA",
+            "time": "2023-12-21T15:00:00.000Z",
+            "temp_c": -8.0,
+            "neighbor_temp_v2": -11.0
+          },
+          {
+            "station_id": "METAR_ZBAA",
+            "time": "2023-12-21T16:00:00.000Z",
+            "temp_c": -8.0,
+            "neighbor_temp_v2": -14.0
+          },
+          {
+            "station_id": "METAR_ZBAA",
+            "time": "2023-12-21T17:00:00.000Z",
+            "temp_c": -9.0,
+            "neighbor_temp_v2": -13.5
+          },
+          {
+            "station_id": "METAR_ZBAA",
+            "time": "2023-12-21T18:00:00.000Z",
+            "temp_c": -9.0,
+            "neighbor_temp_v2": -14.0
+          },
+          {
+            "station_id": "METAR_ZBAA",
+            "time": "2023-12-21T19:00:00.000Z",
+            "temp_c": -9.0,
+            "neighbor_temp_v2": -13.5
+          },
+          {
+            "station_id": "METAR_ZBAA",
+            "time": "2023-12-21T20:00:00.000Z",
+            "temp_c": -10.0,
+            "neighbor_temp_v2": -14.0
+          },
+          {
+            "station_id": "METAR_ZBAA",
+            "time": "2023-12-21T21:00:00.000Z",
+            "temp_c": -10.0,
+            "neighbor_temp_v2": -15.0
+          },
+          {
+            "station_id": "METAR_ZBAA",
+            "time": "2023-12-21T22:00:00.000Z",
+            "temp_c": -11.0,
+            "neighbor_temp_v2": -16.0
+          },
+          {
+            "station_id": "METAR_ZBAA",
+            "time": "2023-12-21T23:00:00.000Z",
+            "temp_c": -13.0,
+            "neighbor_temp_v2": -15.0
+          },
+          {
+            "station_id": "METAR_ZBAA",
+            "time": "2023-12-22T00:00:00.000Z",
+            "temp_c": -12.0,
+            "neighbor_temp_v2": -13.5
+          },
+          {
+            "station_id": "METAR_ZBAA",
+            "time": "2023-12-22T01:00:00.000Z",
+            "temp_c": -9.0,
+            "neighbor_temp_v2": -12.5
+          },
+          {
+            "station_id": "METAR_ZBAA",
+            "time": "2023-12-22T02:00:00.000Z",
+            "temp_c": -7.0,
+            "neighbor_temp_v2": -9.0
+          }
+        ],
+        "neighbor_rows_total": 57,
+        "sampled": false,
+        "limitations": [
+          "邻站代表值可能受站点距离、海拔和共同偏差影响；趋势是线索，不是设备故障真值。",
+          "统计覆盖事件起止内全部可用观测，不仅是被标记成员；时间跨度不等于持续故障时长。"
+        ]
+      }
+    },
+    "E4": {
+      "tool": "inspect_time_window",
+      "arguments": {
+        "hours": 48
+      },
+      "result": {
+        "hours": 48,
+        "observations": [
+          {
+            "time": "2023-12-20T02:00:00.000Z",
+            "temp_c": -11.0,
+            "neighbor_temp_v2": -10.0,
+            "neighbor_residual": -1.0,
+            "run_hours": 0.0
+          },
+          {
+            "time": "2023-12-20T03:00:00.000Z",
+            "temp_c": -11.0,
+            "neighbor_temp_v2": -9.5,
+            "neighbor_residual": -1.5,
+            "run_hours": 1.0
+          },
+          {
+            "time": "2023-12-20T04:00:00.000Z",
+            "temp_c": -9.0,
+            "neighbor_temp_v2": -9.0,
+            "neighbor_residual": 0.0,
+            "run_hours": 0.0
+          },
+          {
+            "time": "2023-12-20T05:00:00.000Z",
+            "temp_c": -9.0,
+            "neighbor_temp_v2": -8.5,
+            "neighbor_residual": -0.5,
+            "run_hours": 1.0
+          },
+          {
+            "time": "2023-12-20T06:00:00.000Z",
+            "temp_c": -8.0,
+            "neighbor_temp_v2": -9.0,
+            "neighbor_residual": 1.0,
+            "run_hours": 0.0
+          },
+          {
+            "time": "2023-12-20T07:00:00.000Z",
+            "temp_c": -8.0,
+            "neighbor_temp_v2": -9.0,
+            "neighbor_residual": 1.0,
+            "run_hours": 1.0
+          },
+          {
+            "time": "2023-12-20T08:00:00.000Z",
+            "temp_c": -9.0,
+            "neighbor_temp_v2": -9.0,
+            "neighbor_residual": 0.0,
+            "run_hours": 0.0
+          },
+          {
+            "time": "2023-12-20T09:00:00.000Z",
+            "temp_c": -10.0,
+            "neighbor_temp_v2": -9.5,
+            "neighbor_residual": -0.5,
+            "run_hours": 0.0
+          },
+          {
+            "time": "2023-12-20T10:00:00.000Z",
+            "temp_c": -10.0,
+            "neighbor_temp_v2": -10.5,
+            "neighbor_residual": 0.5,
+            "run_hours": 1.0
+          },
+          {
+            "time": "2023-12-20T11:00:00.000Z",
+            "temp_c": -11.0,
+            "neighbor_temp_v2": -11.0,
+            "neighbor_residual": 0.0,
+            "run_hours": 0.0
+          },
+          {
+            "time": "2023-12-20T12:00:00.000Z",
+            "temp_c": -11.0,
+            "neighbor_temp_v2": -12.0,
+            "neighbor_residual": 1.0,
+            "run_hours": 1.0
+          },
+          {
+            "time": "2023-12-20T13:00:00.000Z",
+            "temp_c": -11.0,
+            "neighbor_temp_v2": -12.0,
+            "neighbor_residual": 1.0,
+            "run_hours": 2.0
+          },
+          {
+            "time": "2023-12-20T14:00:00.000Z",
+            "temp_c": -12.0,
+            "neighbor_temp_v2": -13.0,
+            "neighbor_residual": 1.0,
+            "run_hours": 0.0
+          },
+          {
+            "time": "2023-12-20T15:00:00.000Z",
+            "temp_c": -13.0,
+            "neighbor_temp_v2": -13.0,
+            "neighbor_residual": 0.0,
+            "run_hours": 0.0
+          },
+          {
+            "time": "2023-12-20T16:00:00.000Z",
+            "temp_c": -13.0,
+            "neighbor_temp_v2": -13.0,
+            "neighbor_residual": 0.0,
+            "run_hours": 1.0
+          },
+          {
+            "time": "2023-12-20T17:00:00.000Z",
+            "temp_c": -14.0,
+            "neighbor_temp_v2": -13.0,
+            "neighbor_residual": -1.0,
+            "run_hours": 0.0
+          },
+          {
+            "time": "2023-12-20T18:00:00.000Z",
+            "temp_c": -15.0,
+            "neighbor_temp_v2": -14.0,
+            "neighbor_residual": -1.0,
+            "run_hours": 0.0
+          },
+          {
+            "time": "2023-12-20T19:00:00.000Z",
+            "temp_c": -15.0,
+            "neighbor_temp_v2": -14.0,
+            "neighbor_residual": -1.0,
+            "run_hours": 1.0
+          },
+          {
+            "time": "2023-12-20T20:00:00.000Z",
+            "temp_c": -15.0,
+            "neighbor_temp_v2": -14.0,
+            "neighbor_residual": -1.0,
+            "run_hours": 2.0
+          },
+          {
+            "time": "2023-12-20T21:00:00.000Z",
+            "temp_c": -15.0,
+            "neighbor_temp_v2": -14.0,
+            "neighbor_residual": -1.0,
+            "run_hours": 3.0
+          },
+          {
+            "time": "2023-12-20T22:00:00.000Z",
+            "temp_c": -14.0,
+            "neighbor_temp_v2": -14.0,
+            "neighbor_residual": 0.0,
+            "run_hours": 0.0
+          },
+          {
+            "time": "2023-12-20T23:00:00.000Z",
+            "temp_c": -14.0,
+            "neighbor_temp_v2": -14.0,
+            "neighbor_residual": 0.0,
+            "run_hours": 1.0
+          },
+          {
+            "time": "2023-12-21T00:00:00.000Z",
+            "temp_c": -14.0,
+            "neighbor_temp_v2": -14.0,
+            "neighbor_residual": 0.0,
+            "run_hours": 2.0
+          },
+          {
+            "time": "2023-12-21T01:00:00.000Z",
+            "temp_c": -13.0,
+            "neighbor_temp_v2": -13.0,
+            "neighbor_residual": 0.0,
+            "run_hours": 0.0
+          },
+          {
+            "time": "2023-12-21T02:00:00.000Z",
+            "temp_c": -12.0,
+            "neighbor_temp_v2": -12.0,
+            "neighbor_residual": 0.0,
+            "run_hours": 0.0
+          },
+          {
+            "time": "2023-12-21T03:00:00.000Z",
+            "temp_c": -10.0,
+            "neighbor_temp_v2": -11.0,
+            "neighbor_residual": 1.0,
+            "run_hours": 0.0
+          },
+          {
+            "time": "2023-12-21T04:00:00.000Z",
+            "temp_c": -9.0,
+            "neighbor_temp_v2": -10.0,
+            "neighbor_residual": 1.0,
+            "run_hours": 0.0
+          },
+          {
+            "time": "2023-12-21T05:00:00.000Z",
+            "temp_c": -8.0,
+            "neighbor_temp_v2": -9.0,
+            "neighbor_residual": 1.0,
+            "run_hours": 0.0
+          },
+          {
+            "time": "2023-12-21T06:00:00.000Z",
+            "temp_c": -8.0,
+            "neighbor_temp_v2": -8.0,
+            "neighbor_residual": 0.0,
+            "run_hours": 1.0
+          },
+          {
+            "time": "2023-12-21T07:00:00.000Z",
+            "temp_c": -8.0,
+            "neighbor_temp_v2": -7.5,
+            "neighbor_residual": -0.5,
+            "run_hours": 2.0
+          },
+          {
+            "time": "2023-12-21T08:00:00.000Z",
+            "temp_c": -9.0,
+            "neighbor_temp_v2": -7.5,
+            "neighbor_residual": -1.5,
+            "run_hours": 0.0
+          },
+          {
+            "time": "2023-12-21T09:00:00.000Z",
+            "temp_c": -11.0,
+            "neighbor_temp_v2": -8.0,
+            "neighbor_residual": -3.0,
+            "run_hours": 0.0
+          },
+          {
+            "time": "2023-12-21T10:00:00.000Z",
+            "temp_c": -12.0,
+            "neighbor_temp_v2": -8.5,
+            "neighbor_residual": -3.5,
+            "run_hours": 0.0
+          },
+          {
+            "time": "2023-12-21T11:00:00.000Z",
+            "temp_c": -12.0,
+            "neighbor_temp_v2": -8.5,
+            "neighbor_residual": -3.5,
+            "run_hours": 1.0
+          },
+          {
+            "time": "2023-12-21T12:00:00.000Z",
+            "temp_c": -11.0,
+            "neighbor_temp_v2": -8.5,
+            "neighbor_residual": -2.5,
+            "run_hours": 0.0
+          },
+          {
+            "time": "2023-12-21T13:00:00.000Z",
+            "temp_c": -14.0,
+            "neighbor_temp_v2": -8.5,
+            "neighbor_residual": -5.5,
+            "run_hours": 0.0
+          },
+          {
+            "time": "2023-12-21T14:00:00.000Z",
+            "temp_c": -18.0,
+            "neighbor_temp_v2": -8.5,
+            "neighbor_residual": -9.5,
+            "run_hours": 0.0
+          },
+          {
+            "time": "2023-12-21T15:00:00.000Z",
+            "temp_c": -13.0,
+            "neighbor_temp_v2": -8.5,
+            "neighbor_residual": -4.5,
+            "run_hours": 0.0
+          },
+          {
+            "time": "2023-12-21T16:00:00.000Z",
+            "temp_c": -19.0,
+            "neighbor_temp_v2": -8.5,
+            "neighbor_residual": -10.5,
+            "run_hours": 0.0
+          },
+          {
+            "time": "2023-12-21T17:00:00.000Z",
+            "temp_c": -18.0,
+            "neighbor_temp_v2": -9.0,
+            "neighbor_residual": -9.0,
+            "run_hours": 0.0
+          },
+          {
+            "time": "2023-12-21T18:00:00.000Z",
+            "temp_c": -19.0,
+            "neighbor_temp_v2": -9.0,
+            "neighbor_residual": -10.0,
+            "run_hours": 0.0
+          },
+          {
+            "time": "2023-12-21T19:00:00.000Z",
+            "temp_c": -18.0,
+            "neighbor_temp_v2": -9.0,
+            "neighbor_residual": -9.0,
+            "run_hours": 0.0
+          },
+          {
+            "time": "2023-12-21T20:00:00.000Z",
+            "temp_c": -19.0,
+            "neighbor_temp_v2": -9.5,
+            "neighbor_residual": -9.5,
+            "run_hours": 0.0
+          },
+          {
+            "time": "2023-12-21T21:00:00.000Z",
+            "temp_c": -20.0,
+            "neighbor_temp_v2": -10.0,
+            "neighbor_residual": -10.0,
+            "run_hours": 0.0
+          },
+          {
+            "time": "2023-12-21T22:00:00.000Z",
+            "temp_c": -20.0,
+            "neighbor_temp_v2": -11.5,
+            "neighbor_residual": -8.5,
+            "run_hours": 1.0
+          },
+          {
+            "time": "2023-12-21T23:00:00.000Z",
+            "temp_c": -20.0,
+            "neighbor_temp_v2": -11.5,
+            "neighbor_residual": -8.5,
+            "run_hours": 2.0
+          },
+          {
+            "time": "2023-12-22T00:00:00.000Z",
+            "temp_c": -17.0,
+            "neighbor_temp_v2": -11.0,
+            "neighbor_residual": -6.0,
+            "run_hours": 0.0
+          },
+          {
+            "time": "2023-12-22T01:00:00.000Z",
+            "temp_c": -16.0,
+            "neighbor_temp_v2": -9.0,
+            "neighbor_residual": -7.0,
+            "run_hours": 0.0
+          },
+          {
+            "time": "2023-12-22T02:00:00.000Z",
+            "temp_c": -10.0,
+            "neighbor_temp_v2": -7.5,
+            "neighbor_residual": -2.5,
+            "run_hours": 0.0
+          }
+        ],
+        "count": 49,
+        "latest_run_hours": 0.0
+      }
+    },
+    "E5": {
+      "tool": "inspect_neighbors",
+      "arguments": {},
+      "result": {
+        "observations": [
+          {
+            "station_id": "CHI0000ZBSJ",
+            "time": "2023-12-22T02:00:00.000Z",
+            "temp_c": -6.0,
+            "latitude": 38.2807,
+            "longitude": 114.6973,
+            "elevation_m": 71.0
+          },
+          {
+            "station_id": "CHI0000ZBTJ",
+            "time": "2023-12-22T02:00:00.000Z",
+            "temp_c": -8.0,
+            "latitude": 39.1244,
+            "longitude": 117.3462,
+            "elevation_m": 3.0
+          },
+          {
+            "station_id": "METAR_ZBAA",
+            "time": "2023-12-22T02:00:00.000Z",
+            "temp_c": -7.0,
+            "latitude": 40.08,
+            "longitude": 116.585,
+            "elevation_m": 35.4
+          }
+        ],
+        "reference": {
+          "neighbor_temp_v2": -7.5,
+          "neighbor_residual": -2.5,
+          "neighbor_freshness": 1.0
+        }
+      }
+    },
+    "E6": {
+      "tool": "search_methods",
+      "arguments": {
+        "query": "气温残差持续偏低 邻站同步变化 设备漂移与天气变化判别"
+      },
+      "result": {
+        "source": "可溯源资料摘要与项目方法卡 v2",
+        "items": [
+          {
+            "id": "M3",
+            "title": "邻站与极端天气",
+            "text": "区域天气变化可能导致多个站点同步异常。邻站地理位置、海拔、资料时效和缺测影响可比性。邻站温差本身不是故障真值；无邻站时应说明证据不足。",
+            "publisher": "本项目",
+            "section": "方法卡 v1",
+            "url": null,
+            "kind": "project",
+            "version": "2026-11-14",
+            "text_sha256": "80027bb7cb600b680127f08c387d4e930c8da48bbabb03d4032ab35c215d3198",
+            "source_note": "经人工整理的来源摘要，非原文条款或已验证故障标签",
+            "relevance": 0.2562
+          },
+          {
+            "id": "MO-COMPARE",
+            "title": "邻站比较与天气背景",
+            "text": "观测质量核查应对照附近观测及天气形势；发现可疑读数后需要进一步检查。站点环境、暴露条件和观测方法影响可比性。单站偏离邻站不能独立证明设备故障。",
+            "url": "https://weather.metoffice.gov.uk/learn-about/how-forecasts-are-made/observations/in-depth-classifying-land-based-observations",
+            "publisher": "Met Office",
+            "section": "Quality control and station comparability",
+            "kind": "external_summary",
+            "version": "2026-11-14",
+            "text_sha256": "fcc54e3fa4215676282a7bb316a64092d8b721e18e415b3cf7eff5006654e9e9",
+            "source_note": "经人工整理的来源摘要，非原文条款或已验证故障标签",
+            "relevance": 0.144
+          },
+          {
+            "id": "M2",
+            "title": "时间证据与卡死漂移",
+            "text": "卡死表现为读数长时间不变，需结合观测精度判断；整度数据重复可能正常。缓慢漂移应检查相对邻站残差随时间的趋势，不应只凭一个点定性。",
+            "publisher": "本项目",
+            "section": "方法卡 v1",
+            "url": null,
+            "kind": "project",
+            "version": "2026-11-14",
+            "text_sha256": "c13aaf2ddf0edf98bfa24542834d770402c7572af65663d9897819876a7eda08",
+            "source_note": "经人工整理的来源摘要，非原文条款或已验证故障标签",
+            "relevance": 0.1424
+          }
+        ],
+        "matched": true,
+        "limitation": "仅为小规模资料检索；无匹配时不强行返回文档，未验证语义蕴含。"
+      }
+    }
+  },
+  "usage_tokens": 52044,
+  "seconds": 41.0,
+  "created_at_utc": "2026-11-14T08:47:52.382927+00:00",
+  "live_model": true,
+  "agent_code_sha256": "1f096851fcc6ec1d81aaf4bc287c84a727acfe68fec176bf54188da4bda7f35c",
+  "event": {
+    "id": "c5dc9a6b7a0f01d84810",
+    "station_id": "CHI0000ZBAD",
+    "station": "北京大兴",
+    "start": "2023-12-21T14:00:00+00:00",
+    "end": "2023-12-22T02:00:00+00:00",
+    "duration_hours": 12.0,
+    "count": 13,
+    "title": "天气变化候选",
+    "kind": "drift",
+    "hard": false,
+    "category": "weather",
+    "representative": "64c2c44faaa602de9ae45ade",
+    "priority": 1.08,
+    "temp_min": -20.0,
+    "temp_max": -10.0
+  },
+  "prompt_sha256": "1fc60d20390445a21779e53a9dd123b2a472db9fa35307baf133fc526878c2e6",
+  "request_context_sha256": "ddfc145a7a0db6ef8246f269d6df141e84edca5ca74e86a294fe61262ef5fa45",
+  "provider_model": "deepseek-flash",
+  "validation": {
+    "checked_measurements": [
+      {
+        "evidence_id": "E1",
+        "metric": "observation_count",
+        "unit": "count",
+        "value": 13,
+        "matched": true
+      },
+      {
+        "evidence_id": "E1",
+        "metric": "span_hours",
+        "unit": "h",
+        "value": 12,
+        "matched": true
+      },
+      {
+        "evidence_id": "E1",
+        "metric": "temp_min_c",
+        "unit": "°C",
+        "value": -20,
+        "matched": true
+      },
+      {
+        "evidence_id": "E1",
+        "metric": "temp_max_c",
+        "unit": "°C",
+        "value": -10,
+        "matched": true
+      },
+      {
+        "evidence_id": "E3",
+        "metric": "baseline_residual_median_c",
+        "unit": "°C",
+        "value": 0,
+        "matched": true
+      },
+      {
+        "evidence_id": "E3",
+        "metric": "event_residual_median_c",
+        "unit": "°C",
+        "value": -9,
+        "matched": true
+      },
+      {
+        "evidence_id": "E3",
+        "metric": "residual_shift_c",
+        "unit": "°C",
+        "value": -9,
+        "matched": true
+      },
+      {
+        "evidence_id": "E3",
+        "metric": "residual_slope_c_per_hour",
+        "unit": "°C/h",
+        "value": 0.2802,
+        "matched": true
+      }
+    ],
+    "warnings": [
+      "第 4 条包含数值但未提供可自动核验的结构化测量，需人工核对。",
+      "第 6 条包含数值但未提供可自动核验的结构化测量，需人工核对。",
+      "第 7 条包含数值但未提供可自动核验的结构化测量，需人工核对。"
+    ],
+    "semantic_support": "requires_human_review",
+    "scope": "仅核验显式数值字段和单位；不证明自然语言推断、故障原因或全部数值正确。"
+  },
+  "assessment_version": "event-trend-numeric-guard-v2",
+  "investigation_mode": "tool_agent"
+}

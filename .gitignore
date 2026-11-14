@@ -8,3 +8,12 @@ data/reviews/
 data/ai_investigations/
 data/event_reviews/
 dist/
+
+.playwright-cli/
+.env.*
+!.env.example
+*.log
+*.pid
+*.bundle
+提交材料/*运行与源码/
+提交材料/*.zip
