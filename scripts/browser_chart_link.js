@@ -1,0 +1,31 @@
+async(page)=>{
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto('http://127.0.0.1:18538/');
+ await page.getByRole('button',{name:'体验示例',exact:true}).click();
+ await page.locator('.evidence-panel .recharts-line').first().waitFor();
+ await page.getByRole('button',{name:'统计分析',exact:true}).click();
+ await page.getByRole('tab',{name:'特征诊断',exact:true}).click();
+ await page.getByLabel('选择散点记录',{exact:true}).waitFor();
+ const point=await page.evaluate(async()=>{const v=await(await fetch('/api/analytics')).json();return v.points.find(p=>p.event_id&&p.model_probability!==null&&p.neighbor_residual!==null)});
+ await page.getByLabel('选择散点记录',{exact:true}).selectOption(point.row_id);
+ await page.getByRole('button',{name:'进入对应事件复核',exact:true}).click();
+ await page.locator('.evidence-panel .recharts-line').first().waitFor();
+ const member=await page.evaluate(async ({id,row})=>{const v=await(await fetch('/api/event?id='+id)).json();return v.observations.some(p=>p.row_id===row)},{id:point.event_id,row:point.row_id});
+ if(!member)throw Error('Wrong event membership');
+ await page.screenshot({path:'output/playwright/weatherqc-work.png'});
+ await page.locator('.review-panel').screenshot({path:'output/playwright/weatherqc-review-panel.png'});
+ await page.getByRole('button',{name:'统计分析',exact:true}).click();
+ await page.getByRole('tab',{name:'特征诊断',exact:true}).click();
+ await page.getByLabel('选择散点记录',{exact:true}).waitFor();
+ await page.locator('.recharts-scatter-symbol path').last().click();
+ await page.locator('.selected-observation').waitFor();
+ const directClick=await page.locator('.selected-observation').textContent();
+ await page.getByLabel('选择散点记录',{exact:true}).selectOption('');
+ await page.screenshot({path:'output/playwright/visual-stats-features.png',fullPage:true});
+ await page.setViewportSize({width:390,height:950});
+ await page.waitForFunction(()=>document.documentElement.scrollWidth<=innerWidth);
+ await page.screenshot({path:'output/playwright/visual-features-mobile.png',fullPage:true});
+ const mobileWidth=await page.evaluate(()=>document.documentElement.scrollWidth);
+ await page.setViewportSize({width:1600,height:1000});
+ return {member,directClick,mobileWidth,errors};
+}

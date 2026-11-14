@@ -1,0 +1,34 @@
+{
+  "date": "2026-11-14",
+  "python_tests": {
+    "passed": 37,
+    "failed": 0
+  },
+  "frontend": "tsc and vite build passed",
+  "browser": {
+    "home_chart_count": 0,
+    "station_filter_rows": 117,
+    "calendar_selected_day": "2023-12-18",
+    "feature_selector": "run_hours",
+    "download": "气象智核_图表数据.json",
+    "page_widths": [
+      {
+        "viewport": 900,
+        "document": 885
+      },
+      {
+        "viewport": 390,
+        "document": 375
+      }
+    ],
+    "javascript_page_errors": [],
+    "scatter_pointer_click": true,
+    "scatter_keyboard_selector": true,
+    "linked_event_contains_exact_row_id": true,
+    "features_mobile_width": 390,
+    "features_mobile_viewport": 390,
+    "unchanged_polling_does_not_set_new_state": true
+  },
+  "aic_source_unchanged": true,
+  "scope": "本机真实浏览器检查与聚合测试；不替代业务准确率或全设备体验评估。"
+}

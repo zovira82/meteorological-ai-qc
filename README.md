@@ -22,6 +22,12 @@
 
 未配置 API 仍可复现导入、筛查、曲线、人工复核和导出，不伪造 AI 报告。姓名为本机填写，未实现账户认证。
 
+## 统计分析与站点对比
+
+统计分析恢复时空图谱、特征诊断、异常分布三个分组，共用站点、状态、UTC 日期筛选。支持时间条缩放、图例显隐、日历点击、热力格悬停和图表数据下载。站点页包含经纬度示意、多站轨迹以及同步悬停的本站/邻站小图。首页保持简洁入口。
+
+图表聚合与原始记录分开：统计使用全量筛选记录，曲线每站约 300 个时间桶，散点按状态最多 500 条，页面注明口径。缺测不补零；月度覆盖按唯一有效小时计算。性能实测见 `docs/analytics_performance.json`。
+
 ## 算法和 AI
 
 - 冻结随机森林与时空/物理规则。`configs/web_model.json` 显式固定模型路径与摘要，避免发行包缺少历史报告而悄然切换模型。
@@ -36,7 +42,7 @@
 
 ```powershell
 npm.cmd run build
-.\.venv\Scripts\python.exe -m pytest tests/test_upgrade.py tests/test_event_visuals.py tests/test_native_events.py tests/test_observatory.py tests/test_events.py tests/test_web_agent.py tests/test_v6_console_engine.py -q -p no:cacheprovider
+.\.venv\Scripts\python.exe -m pytest tests/test_analytics.py tests/test_upgrade.py tests/test_event_visuals.py tests/test_native_events.py tests/test_observatory.py tests/test_events.py tests/test_web_agent.py tests/test_v6_console_engine.py -q -p no:cacheprovider
 .\.venv\Scripts\python.exe scripts/evaluate_web_upgrade.py --seed-base 202611440
 ```
 
@@ -50,6 +56,7 @@ npm.cmd run build
 
 最小运行包需 `data/web_demo`、显式固定模型、configs、src、Python 后端、dist 和依赖清单。完整历史归档为可选本机资料，不能声称仅克隆仓库即可运行全部旧实验。模型为本项目可信文件，不接收用户上传的 pickle/joblib。
 
-`提交材料/气象智核-技术说明.pdf`、`docs/提交材料进度.md`、`docs/演示视频分镜与讲稿.md` 与本轮实现同步。团队姓名、学校、报名编号以本赛道实际报名信息填写；不沿用 AIC 编号。
+`提交材料/气象智核-技术说明.pdf` 为根据原38页方案逐章修订的29页版本，附同源编辑JSON与Markdown正文；`docs/提交材料进度.md`、`docs/演示视频分镜与讲稿.md` 与本轮实现同步。团队姓名、学校、报名编号以本赛道实际报名信息填写；不沿用 AIC 编号。
 
 仍待完成：独立人工标注的真实效果评估、最终 5–8 分钟讲解视频、评审可访问的远程仓库、真实多模态证据分析。原始 Prompt 对话导出尚未齐全，开发索引不冒充原始对话。跨赛事复用资格须按赛事答复确认。
+

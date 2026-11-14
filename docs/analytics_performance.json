@@ -1,0 +1,10 @@
+{
+  "rows": 130358,
+  "stations": 4,
+  "days": 1369,
+  "series_points": 1200,
+  "scatter_points": 1500,
+  "aggregate_seconds": 3.534,
+  "response_bytes": 677198,
+  "scope": "本机直接调用聚合函数；不含文件读取、网络和浏览器绘制。"
+}

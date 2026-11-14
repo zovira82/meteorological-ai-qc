@@ -12,7 +12,7 @@ ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'提交材料';OUT.mkdir(exist_ok=True)
 pdfmetrics.registerFont(TTFont('CN','C:/Windows/Fonts/msyh.ttc',subfontIndex=0))
 pdfmetrics.registerFont(TTFont('CNBold','C:/Windows/Fonts/msyhbd.ttc',subfontIndex=0))
-style=ParagraphStyle('body',fontName='CN',fontSize=10.5,leading=20,textColor=HexColor('#273e51'),wordWrap='CJK')
+style=ParagraphStyle('body',fontName='CN',fontSize=10.5,leading=18.5,textColor=HexColor('#273e51'),wordWrap='CJK')
 small=ParagraphStyle('small',parent=style,fontSize=8.5,leading=15)
 pages=[
 ('气象智核',[
@@ -21,12 +21,24 @@ pages=[
 '工作路径：发现异常事件，查看原始观测和计算依据，AI 调取整段趋势、邻站与方法资料，人工选择依据并保存结论，随后跟进核查和追加修订。原始读数始终保留。',
 '当前交付采用 React + TypeScript 的深色网页和 Python API，正式入口为本机 18538。原 AIC 工程未修改；旧 Streamlit 保留为历史实现，主流程不使用 iframe。',
 '本材料区分已实现、实测结果与待验证项。团队姓名、学校和本赛道报名编号应由参赛者按实际报名信息补充，不沿用原 AIC 编号。']),
+('需求分析与原项目继承',[
+'本次整理只读参考原 AIC 最终作品方案、答辩 PPT 和 AI 工具使用说明，没有修改原提交目录。沿用的是观测质量问题、四站数据来源、冻结随机森林、物理与时空规则；本赛道新增现代 Web 界面、工具驱动调查、可溯源检索、显式数值校验及证据化复核闭环。',
+'目标使用者为整理逐小时气象资料的研究人员、数据核查人员及教学演示者。任务不是自动替代设备检修，而是缩短从疑点到可复查结论的操作路径。当前原型尚无生产单位实地部署或真实设备维修回访证明。',
+'需求一：异常分数无法独立区分天气过程与设备问题，需要本站时序、邻站参照和方法来源共同核验。需求二：复核结果容易丢失上下文，需要留存观测范围、依据、模型报告版本和人工修订。需求三：大批观测不适合逐行阅读，需要共享筛选条件的可交互图表。',
+'原 AIC 数据说明区分了 130,359 条原始报告与 130,358 条有效气温记录：有一条原报告缺少气温。当前完整历史计算对应后者；发行包内置的是 471 条冬季片段，不将两个数量混写为同一数据集。原始报告覆盖 2023 年 1 月至 2026 年 9 月，来源包括 NOAA GHCNh 与 Ogimet 历史 METAR。',
+'原 AIC 材料中的模型训练/验证/测试分期、旧注入实验和旧版 672 条演示结果属于旧版本证据。传智杯材料只引用本版 evaluation_current.json 与真实调用报告的结果，不将旧性能指标直接套在新增 AI 功能上。']),
 ('用户任务与交互设计',[
 '气象观测复核人员从一批资料进入工作台。紧凑事件队列减少重复查看；中间显示本站、邻站与残差曲线，右侧按标签保留 AI 完整分析、全部依据、反证及核查步骤。',
 '事件由同站疑点在不超过三小时的间隔内归组，天气候选与其他异常分开。分组不等于故障确认。气温与残差共享 UTC 范围，缺测和超过 90 分钟的间隔断线。',
 '人工复核位于证据区域下方，包含采用证据、判断依据、复核人、与 AI 的分歧、负责人及复核日期。关闭事项必须记录核查结果；处理状态与原始读数分开。',
-'导航在后台调查期间仍可切换。模型实际工具状态由轻量轮询提供，不反复传输完整报告。用户可以停止调查；正在发送的 API 请求返回后停止，不生成新的成功结论。',
+'图表中的待查散点按原始记录标识关联事件，可直接进入对应复核。导航在后台调查期间仍可切换。模型实际工具状态由轻量轮询提供，不反复传输完整报告。用户可以停止调查；正在发送的 API 请求返回后停止，不生成新的成功结论。',
 '浏览器本地保存未提交草稿，按数据指纹与事件隔离。接口或保存失败直接说明原因，已有报告与历史回执保留。']),
+('统计分析与交互实现',[
+'首页保持简洁入口，不叠放大型统计看板。分析信息集中在统计分析和站点对比：多站温度轨迹、异常密度日历、小时温度热力图、逐月时次覆盖、气温四分位分布、Spearman 相关性、要素完整率、交叉特征散点、分数分布、质检结构及日期/小时分布。',
+'站点、质检状态和 UTC 起止日期共用一组筛选。曲线可用下方时间条缩放，图例控制站点显示；点击日历筛选当天，点击坐标图切换站点。站点小图同步悬停，分别对照本站与邻站参考。AI 报告全文保留，没有为缩短版面截断内容。',
+'完整率分母为筛选后的观测行数；逐月覆盖则以唯一有效气温小时数除以当前时段应有小时数，避免把非空字段率当作时间覆盖。缺测显示空格或断线，常量及有效配对不足六条的相关性不填零。模型分数分布是筛查结构，不是已确认故障概率。',
+'全部统计基于筛选后全量记录。曲线每站约 300 个时间桶，注明聚合均温；散点按质检状态确定性抽样，每状态最多 500 条。缓存按数据指纹、补充筛查状态和筛选条件隔离，不因界面切换重新运行模型。',
+'本机 130,358 条历史记录聚合实测约 3.5 秒，曲线 1,200 个点、散点 1,500 个点。该时间仅含聚合函数，不含首次文件读取、网络或浏览器绘制，不能宣传成所有设备的端到端响应时间。']),
 ('架构与复现',[
 '前端：React 19、TypeScript、Vite，按事件证据、AI 报告、复核、连接设置和资料视图拆分组件，图表按需加载。后端：本机 Python HTTP API 与单独的数据/模型任务线程池。',
 '事件服务管理数据指纹、事件列表、原始观测、诊断和复核记录；AI 服务管理工具、模型请求、校验与报告；原检测引擎负责字段校验、随机森林和物理/时空规则。',
@@ -59,7 +71,7 @@ pages=[
 ('真实 API 验证与软件验收',[
 '两个历史事件分别运行固定证据和工具驱动调查，保留模型用量、时间和输出。固定证据模式出现数值引用字段错误，初次修复前的重复失败仍留在记录中；增加合法字段目录后重试完成。',
 '没有独立人工标注或实际设备故障真值，因此这些调用仅验证模型集成、取证和校验流程，不能证明 Agent 比固定解释更准确。后续应按统一案例、复核预算、模型版本和人工标准评估。',
-'本轮 32 项 Python 核心测试通过，覆盖旧流程、上传推理、缺测与因果边界、三个补充算法、数值与单位错误、空检索、复核幂等、修订、跟进关闭及取消。测试通过不是检测准确率。',
+'本轮 37 项 Python 核心测试通过，覆盖旧流程、上传推理、缺测与因果边界、三个补充算法、图表统计一致性、缺测日期与唯一时次覆盖（状态筛选不缩小分母）、长序列输出边界、数值与单位错误、空检索、复核幂等、修订、跟进关闭及取消。测试通过不是检测准确率。',
 '前端 TypeScript 检查与生产构建通过。浏览器使用隔离回执目录验收刷新恢复草稿、结构化保存、待办显示、修订关闭与导航。最终浏览器记录和截图随材料提供。']),
 ('AI 协同开发与赛事对应',[
 '真实用户需求包括“把这些问题全部优化”“算法可以丰富一点”，以及对名称、深色布局和内容完整性的连续纠正。Git 记录按实际开发时间保留，不补造旧提交或用户对话。',
@@ -83,8 +95,17 @@ def main():
     content=[]
     for title,paragraphs in pages:
         content.append(Paragraph(title,heading))
+        if title=='架构与复现':
+            from reportlab.graphics.shapes import Drawing,Rect,String,Line
+            d=Drawing(495,86)
+            for i,(label,sub) in enumerate([('观测与规则','冻结模型 / 补充筛查'),('事件证据','原始曲线 / 邻站 / 方法'),('AI 调查','调用工具 / 数值校验'),('人工复核','证据快照 / 修订回执')]):
+                x=i*125;d.add(Rect(x,22,117,54,rx=4,ry=4,fillColor=HexColor('#eef3f6'),strokeColor=HexColor('#c5d4df')))
+                d.add(String(x+10,55,label,fontName='CNBold',fontSize=11,fillColor=HexColor('#173c50')))
+                d.add(String(x+8,37,sub,fontName='CN',fontSize=7.5,fillColor=HexColor('#547083')))
+                if i<3:d.add(Line(x+117,49,x+125,49,strokeColor=HexColor('#6f939e')))
+            content.extend([d,Spacer(1,8)])
         for text in paragraphs:
-            content.extend([Paragraph(text,style),Spacer(1,10)])
+            content.extend([Paragraph(text,style),Spacer(1,8)])
     content.extend([PageBreak(),Paragraph('本版合成对照的实际结果',heading)])
     result=json.loads((ROOT/'docs/evaluation_current.json').read_text(encoding='utf-8'))
     names={'normal':'正常变化','regional_warming':'同步升温','drift_up':'向上漂移','drift_down':'向下漂移','spike':'孤立突刺','stuck':'读数卡死'}
@@ -97,7 +118,7 @@ def main():
     content.extend([table,Spacer(1,20)])
     for text in ['版本：'+result['algorithm_version']+'。每场景 672 条。表中为阈值触发结果，完整记录另含各算法独立结果、同预算排序及检测延迟。','组合增加检出也可能增加核查量。例如向上漂移场景中，未改变点标记量也增加。正常与同步升温场景一起参与检查，不能只展示成功事件。','全部数据为合成测试，没有真实设备故障标签；不能视为业务准确率。脚本、随机种子、模型摘要和原始结果见 docs/evaluation_current.json。']:
         content.extend([Paragraph(text,style),Spacer(1,12)])
-    for file,title in [('weatherqc-work.png','深色事件工作台'),('weatherqc-review-panel.png','证据化人工复核')]:
+    for file,title in [('weatherqc-work.png','深色事件工作台'),('weatherqc-review-panel.png','证据化人工复核'),('visual-stats-features.png','特征诊断与风险分布'),('visual-stations.png','站点分布与多站对照')]:
         path=ROOT/'output/playwright'/file
         if not path.exists():continue
         w,h=Image.open(path).size;scale=min(495/w,560/h)
@@ -108,6 +129,28 @@ def main():
         c.setFillColor(HexColor('#ffffff'));c.setFont('CNBold',13);c.drawString(42,811,'气象智核 / 技术说明与实测记录')
         c.setFont('CN',8);c.setFillColor(HexColor('#627b90'));c.drawString(42,28,'2026-11-14 · 传智杯 AI WEB · 合成指标不代表真实故障准确率');c.drawRightString(553,28,str(doc.page))
     SimpleDocTemplate(str(target),pagesize=(595,842),leftMargin=50,rightMargin=50,topMargin=69,bottomMargin=54).build(content,onFirstPage=decorate,onLaterPages=decorate)
+    source=['# 气象智核——AI驱动的气象观测质控与复核系统','技术文档可编辑正文；与本次 PDF 使用相同生成来源。']
+    for title,paragraphs in pages:source.extend(['\n## '+title,*paragraphs])
+    (OUT/'气象智核-技术说明正文.md').write_text('\n\n'.join(source),encoding='utf-8')
+    disclosure=[]
+    ai_body=ParagraphStyle('ai-body',parent=style,fontSize=9.5,leading=16)
+    ai_heading=ParagraphStyle('ai-heading',parent=heading,fontSize=11.5,leading=18,spaceBefore=10,spaceAfter=6)
+    md=(ROOT/'docs/AI工具使用说明_传智杯WEB.md').read_text(encoding='utf-8')
+    for line in md.splitlines():
+        line=line.strip()
+        if not line:continue
+        if line.startswith('|'):
+            cells=[c.strip() for c in line.strip('|').split('|')]
+            if cells[0] in ('环节','---'):continue
+            disclosure.append(Paragraph(cells[0]+' / '+cells[1],ai_heading))
+            for item in cells[2:]:disclosure.extend([Paragraph(item,ai_body),Spacer(1,5)])
+        else:disclosure.extend([Paragraph(line.lstrip('# '),ai_heading if line.startswith('#') else ai_body),Spacer(1,5)])
+    SimpleDocTemplate(str(OUT/'气象智核-AI工具使用说明.pdf'),pagesize=(595,842),leftMargin=50,rightMargin=50,topMargin=69,bottomMargin=54).build(disclosure,onFirstPage=decorate,onLaterPages=decorate)
     print(str(target))
 
-if __name__=='__main__':main()
+if __name__=='__main__':
+    main()
+    # The short brief is superseded by the original-proposal revision.
+    if (OUT/'气象智核-技术方案编辑源.json').exists():
+        from revise_technical_from_original import render
+        render()

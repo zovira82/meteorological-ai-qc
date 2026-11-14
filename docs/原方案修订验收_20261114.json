@@ -1,0 +1,196 @@
+{
+  "pages": 29,
+  "body_characters": 16402,
+  "pdf_sha256": "61942a87ad76cd237879d94f84435defde44b5eef19419236ee2068ebd79d99f",
+  "layout": [
+    {
+      "page": 1,
+      "title": "气象智核",
+      "bottom": 569.0,
+      "chars": 190
+    },
+    {
+      "page": 2,
+      "title": "目录与修订范围",
+      "bottom": 230.0,
+      "chars": 303
+    },
+    {
+      "page": 3,
+      "title": "1.1 背景与意义 · 1.2 定位与目标",
+      "bottom": 124.5,
+      "chars": 728
+    },
+    {
+      "page": 4,
+      "title": "2.1 信息需求 · 2.2 用户场景",
+      "bottom": 212.0,
+      "chars": 574
+    },
+    {
+      "page": 5,
+      "title": "3.1 使用的数据链",
+      "bottom": 201.5,
+      "chars": 590
+    },
+    {
+      "page": 6,
+      "title": "3.2 邻站参照与时间约束",
+      "bottom": 144.0,
+      "chars": 726
+    },
+    {
+      "page": 7,
+      "title": "3.3.1 随机森林分类与风险评分",
+      "bottom": 82.5,
+      "chars": 677
+    },
+    {
+      "page": 8,
+      "title": "3.3.2–3.3.3 既往候选模型",
+      "bottom": 311.0,
+      "chars": 505
+    },
+    {
+      "page": 9,
+      "title": "3.3.4 时间划分与评价口径",
+      "bottom": 211.5,
+      "chars": 633
+    },
+    {
+      "page": 10,
+      "title": "3.3.5 时空门控与精度感知",
+      "bottom": 202.5,
+      "chars": 645
+    },
+    {
+      "page": 11,
+      "title": "3.3.6 新增残差算法与组合限制",
+      "bottom": 78.0,
+      "chars": 842
+    },
+    {
+      "page": 12,
+      "title": "3.4 DeepSeek工具驱动证据调查",
+      "bottom": 207.5,
+      "chars": 820
+    },
+    {
+      "page": 13,
+      "title": "3.5 可溯源检索与事实边界",
+      "bottom": 198.5,
+      "chars": 618
+    },
+    {
+      "page": 14,
+      "title": "3.6 系统总体架构与数据对象",
+      "bottom": 179.0,
+      "chars": 729
+    },
+    {
+      "page": 15,
+      "title": "3.7 人工回执与任务闭环",
+      "bottom": 294.5,
+      "chars": 604
+    },
+    {
+      "page": 16,
+      "title": "4.1 首页与智能质检工作区",
+      "bottom": 221.62,
+      "chars": 306
+    },
+    {
+      "page": 17,
+      "title": "4.2 人工复核与原值保留",
+      "bottom": 343.38,
+      "chars": 235
+    },
+    {
+      "page": 18,
+      "title": "4.3 时空图谱与覆盖口径",
+      "bottom": 98.72,
+      "chars": 517
+    },
+    {
+      "page": 19,
+      "title": "4.4 特征诊断与图表联动",
+      "bottom": 233.72,
+      "chars": 295
+    },
+    {
+      "page": 20,
+      "title": "4.5 站点对比、资料与导出",
+      "bottom": 272.72,
+      "chars": 255
+    },
+    {
+      "page": 21,
+      "title": "4.6 部署与十分钟功能复现",
+      "bottom": 167.0,
+      "chars": 451
+    },
+    {
+      "page": 22,
+      "title": "5.1 原项目跨时段实验",
+      "bottom": 127.5,
+      "chars": 395
+    },
+    {
+      "page": 23,
+      "title": "5.2 本版多算法合成对照",
+      "bottom": 180.5,
+      "chars": 540
+    },
+    {
+      "page": 24,
+      "title": "5.3 真实AI调用与错误修复",
+      "bottom": 228.5,
+      "chars": 450
+    },
+    {
+      "page": 25,
+      "title": "5.4 软件验收、性能与操作体验",
+      "bottom": 327.5,
+      "chars": 734
+    },
+    {
+      "page": 26,
+      "title": "应用价值、创新边界与优化路线",
+      "bottom": 345.5,
+      "chars": 639
+    },
+    {
+      "page": 27,
+      "title": "原方案参考文献与本版实现资料",
+      "bottom": 87.5,
+      "chars": 1298
+    },
+    {
+      "page": 28,
+      "title": "8.1 AI协同开发与采纳责任",
+      "bottom": 195.5,
+      "chars": 519
+    },
+    {
+      "page": 29,
+      "title": "8.2 三条真实核心迭代链与材料映射",
+      "bottom": 173.0,
+      "chars": 584
+    }
+  ],
+  "original_files": [
+    {
+      "file": "AIC-2026-22451112-智慧气象-气检——气象观测智能质控与复核系统-作品方案.pdf",
+      "unchanged": true
+    },
+    {
+      "file": "AIC-2026-22451112-智慧气象-气检——气象观测智能质控与复核系统-答辩PPT.pdf",
+      "unchanged": true
+    },
+    {
+      "file": "气检_AI工具使用说明.docx",
+      "unchanged": true
+    }
+  ],
+  "text_encoding_check": true
+}

@@ -8,19 +8,19 @@ TARGET=ROOT/'提交材料'/'气象智核_WEB_运行与源码'
 def main():
     TARGET.mkdir(parents=True,exist_ok=True)
     items=[]
-    for name in ['server.py','agent.py','event_engine.py','evidence_metrics.py','temporal_analysis.py','assessment_guard.py','knowledge_base.py','connection_store.py',
+    for name in ['server.py','analytics.py','agent.py','event_engine.py','evidence_metrics.py','temporal_analysis.py','assessment_guard.py','knowledge_base.py','connection_store.py',
                  'launch_observatory.py','launch_original.py','launch_legacy.py','setup_observatory.ps1','打开气象智核.bat','README.md',
                  'requirements-web.txt','requirements-lock.txt','.env.example','.gitignore','.gitattributes','package.json','package-lock.json','tsconfig.json','vite.config.js','index.html']:
         items.append(ROOT/name)
     for folder in ['src','app','configs','dist','data/web_demo','models/v2_innovation/continuous_four_station_20261029']:
         items.extend(p for p in (ROOT/folder).rglob('*') if p.is_file() and '__pycache__' not in p.parts)
-    items.extend((ROOT/'web').glob('*.tsx'));items.extend((ROOT/'web').glob('*.ts'));items.append(ROOT/'web/observatory.css')
-    for name in ['test_upgrade.py','test_event_visuals.py','test_native_events.py','test_observatory.py','test_events.py','test_web_agent.py','test_v6_console_engine.py']:
+    items.extend((ROOT/'web').glob('*.tsx'));items.extend((ROOT/'web').glob('*.ts'));items.append(ROOT/'web/observatory.css');items.append(ROOT/'web/visual-workspace.css')
+    for name in ['test_analytics.py','test_upgrade.py','test_event_visuals.py','test_native_events.py','test_observatory.py','test_events.py','test_web_agent.py','test_v6_console_engine.py']:
         items.append(ROOT/'tests'/name)
-    for name in ['evaluate_web_upgrade.py','evaluate_live_ai.py','serve_acceptance.py','browser_acceptance_final.js','browser_responsive.js','browser_navigation.js','build_submission_draft.py']:
+    for name in ['evaluate_web_upgrade.py','evaluate_live_ai.py','serve_acceptance.py','browser_acceptance_final.js','browser_responsive.js','browser_navigation.js','build_submission_draft.py','revise_technical_from_original.py','browser_visuals_final.js','browser_chart_link.js']:
         items.append(ROOT/'scripts'/name)
     for name in ['提交材料进度.md','核心能力升级真实记录_20261114.md','演示视频分镜与讲稿.md','真实开发记录索引.md','WEB升级验收_20261114.json',
-                 '发行包复现验收_20261114.json','evaluation_current.json','evaluation_residual_v1.json','evaluation_residual_v2.json','evaluation_ensemble_v3.json','live_ai_evaluation.json']:
+                 '发行包复现验收_20261114.json','原方案修订验收_20261114.json','原方案逐章修订说明_20261114.md','analytics_performance.json','图表恢复与界面验收_20261114.json','传智杯提交清单与AIC改编说明.md','AI工具使用说明_传智杯WEB.md','图表恢复真实记录_20261114.md','evaluation_current.json','evaluation_residual_v1.json','evaluation_residual_v2.json','evaluation_ensemble_v3.json','live_ai_evaluation.json']:
         items.append(ROOT/'docs'/name)
     # These small legacy snapshots are needed by the documented regression checks.
     for name in ['reports/v2_innovation/run_20261016/real_background_predictions.csv','reports/v2_innovation/run_20261016/holdout_predictions.csv',
@@ -29,13 +29,16 @@ def main():
     live=json.loads((ROOT/'docs/live_ai_evaluation.json').read_text(encoding='utf-8'))
     for run in live['runs']:
         if run.get('report_file'):items.append(ROOT/run['report_file'])
-    for name in ['weatherqc-work.png','weatherqc-review-panel.png']:
+    for name in ['weatherqc-work.png','weatherqc-review-panel.png','visual-stats-space.png','visual-stats-features.png','visual-stations.png']:
         items.append(ROOT/'output/playwright'/name)
     for source in dict.fromkeys(items):
         if not source.is_file():raise RuntimeError('Missing release dependency: '+str(source.relative_to(ROOT)))
         if source.suffix in ('.py','.ts','.tsx','.json','.md','.ps1','.bat') or source.name=='.env.example':
             if re.search(rb'sk-[A-Za-z0-9_-]{24,}',source.read_bytes()):raise RuntimeError('Possible credential in '+str(source.relative_to(ROOT)))
         dest=TARGET/source.relative_to(ROOT);dest.parent.mkdir(exist_ok=True,parents=True);shutil.copy2(source,dest)
+    for name in ['气象智核-技术说明.pdf','气象智核-AI工具使用说明.pdf','气象智核-技术说明正文.md','气象智核-技术方案编辑源.json']:
+        items.append(ROOT/'提交材料'/name)
+        dest=TARGET/'提交材料'/name;dest.parent.mkdir(exist_ok=True);shutil.copy2(ROOT/'提交材料'/name,dest)
     shutil.copy2(ROOT/'提交材料/气象智核-技术说明.pdf',TARGET/'气象智核-技术说明.pdf')
     history=TARGET/'真实开发历史.bundle'
     subprocess.run(['git','bundle','create',str(history),'--all'],cwd=ROOT,check=True)

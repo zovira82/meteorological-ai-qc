@@ -41,6 +41,8 @@ def main():
         assert set(detail['diagnostics']['algorithms'])=={'hampel','cusum','trend'}
         assert detail['report_sha256']
         assert http.get(base+'statistics',timeout=5).json()['rows']==471
+        visual=http.get(base+'analytics',timeout=10).json();assert visual['rows']==471 and len(visual['correlation'])==121
+        filtered=http.get(base+'analytics',params={'station':'CHI0000ZBAD'},timeout=10).json();assert filtered['rows']==117
         template=http.get(base+'template',timeout=5).content
         assert http.post(base+'analyze',data=template,timeout=5).status_code==202
         deadline=time.monotonic()+45
@@ -49,7 +51,7 @@ def main():
             time.sleep(.2)
         assert http.get(base+'events',timeout=5).json()['rows']==60
         result={'zip_integrity':True,'file_hashes_verified':len(manifest['files']),'source_isolation':True,
-                'demo_rows':471,'algorithms':3,'actual_model_upload_rows':60,
+                'demo_rows':471,'analytics_rows':471,'filtered_analytics_rows':117,'algorithms':3,'actual_model_upload_rows':60,
                 'runtime_seconds':round(time.monotonic()-started,2),
                 'limit':'使用已安装依赖的现有 Python 解释器验证复制目录；不是干净新机器安装时间。'}
         (ROOT/'docs/发行包复现验收_20261114.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8')
