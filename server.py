@@ -38,6 +38,8 @@ def analyze(session, raw=None, full=False):
                 if hashlib.sha256((folder/filename).read_bytes()).hexdigest()!=metadata[key]:raise ValueError('演示数据校验失败')
             result=(read_saved_snapshot(folder/'predictions.csv',decode_evidence=False),metadata['label'],metadata['observations_sha256'])
         elif raw is None:
+            if not (ROOT/'reports/continuous_four_station_20261029/real_background_predictions.csv').exists():
+                raise ValueError('此运行包未附完整历史归档，请使用内置示例或导入 CSV。')
             if DEMO is None: DEMO=qc_from_source(ROOT,'四站完整历史观测 · 已保存结果',decode_evidence=False)
             result=DEMO
         else: result=qc_from_source(ROOT,'上传CSV · 运行模型',raw,decode_evidence=False)
@@ -282,4 +284,3 @@ if __name__=='__main__':
     (ROOT/'tmp'/'web.pid').write_text(str(__import__('os').getpid()))
     if args.open:webbrowser.open(f'http://127.0.0.1:{args.port}')
     print(f'气检 Web http://127.0.0.1:{args.port}',flush=True);server.serve_forever()
-

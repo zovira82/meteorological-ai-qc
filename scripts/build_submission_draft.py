@@ -1,98 +1,113 @@
-"""Generate a factual current-version technical PDF; no invented evaluation results."""
+"""Build the current technical submission from actual implementation and results."""
 from pathlib import Path
 import json
 from reportlab.pdfgen import canvas
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.platypus import Paragraph
+from reportlab.platypus import Paragraph,Table,TableStyle
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.colors import HexColor
-from reportlab.lib.utils import ImageReader
-
+from PIL import Image
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'提交材料';OUT.mkdir(exist_ok=True)
-pdfmetrics.registerFont(TTFont('MicrosoftYaHei','C:/Windows/Fonts/msyh.ttc',subfontIndex=0))
-pdfmetrics.registerFont(TTFont('MicrosoftYaHeiBold','C:/Windows/Fonts/msyhbd.ttc',subfontIndex=0))
-body=ParagraphStyle('body',fontName='MicrosoftYaHei',fontSize=11,leading=21,textColor=HexColor('#34465b'),wordWrap='CJK')
+pdfmetrics.registerFont(TTFont('CN','C:/Windows/Fonts/msyh.ttc',subfontIndex=0))
+pdfmetrics.registerFont(TTFont('CNBold','C:/Windows/Fonts/msyhbd.ttc',subfontIndex=0))
+style=ParagraphStyle('body',fontName='CN',fontSize=10.5,leading=20,textColor=HexColor('#273e51'),wordWrap='CJK')
+small=ParagraphStyle('small',parent=style,fontSize=8.5,leading=15)
 pages=[
-('项目概述与当前状态',[
-'观测有据：AI协同气象异常复核工作台。目标赛道为传智杯 AI WEB 网页开发挑战赛。本文件是 2026 年 11 月 14 日的技术说明草稿，与当前实际实现对应，不是已经通过组委会审核的最终材料。',
-'系统面向气象观测复核人员。连续异常读数被整理成事件，用户查看本站、邻站和规则证据，AI 调用工具提出解释与后续检查建议，再由人工保存处理结论。原始观测始终保留。',
-'沿用气检的检测引擎、历史观测和深色完整页面。按用户要求，正式入口维持 http://127.0.0.1:18538/。本轮白色 React 原型未采用，不宣称主系统已完成 React 重写。',
-'本轮交付新增：471 条快速示例、证据弹窗、完整事件观测、计算摘要、复核草稿、幂等提交、修订关联与版本冲突检查。多案例真实模型评估及最终讲解视频尚未完成。']),
-('需求、场景与操作流程',[
-'核心问题：异常值不一定是设备故障。区域天气变化、观测精度、缺测、时空差异都可能产生疑点。只看固定阈值或模型分数无法解释全部情况，复核人员需要查看多个来源。',
-'用户路径：从首页体验示例或导入 CSV，在智能质检选择事件，检查本站与邻站曲线；发起 AI 调查后核对支持依据、反证和信息缺口；进入异常复核，填写处理结论、复核人和依据；保存后下载回执。',
-'事件分组规则：同站非保留记录按不超过三小时的间隔归组，天气候选与其他异常分开。分组是减少重复查看的组织方式，不是已经确认的设备故障。',
-'系统保留首页、智能质检、异常复核、站点对比、使用指南、统计分析和五个实验资料页面。新增能力直接接入原界面，不使用 iframe 或跳转另一套工作台。']),
-('资料来源与演示边界',[
-'基础资料继承原气检四站历史归档，覆盖 2023 年 1 月至 2026 年 9 月。快速示例截取 2023 年 12 月 18 日至 22 日，共 471 条记录、四个站点。',
-'原始片段与预测片段分别保存为 observations.csv、predictions.csv；manifest.json 记录来源路径、来源文件 SHA256、片段 SHA256、行数和时间范围。提取脚本可在完整归档存在时重建片段。',
-'快速示例读取已有冻结检测结果，不伪装为现场重新计算。预测特征可能使用片段之前的上下文，因此仅上传片段重新检测不保证得到完全相同的结果。原始归档 time_utc 与导入规范 time 的字段差异已在脚本中明确处理。',
-'历史疑点没有已确认设备故障标签。模拟注入实验与真实观测分开解释，不把模拟指标当真实故障检出率。缺测保持空值，图表不将缺测填成零。']),
-('系统架构与继承关系',[
-'当前结构：Streamlit 深色主页面负责导航与交互；event_engine.py 管理事件、范围和回执；agent.py 执行 DeepSeek 工具调查；src/qijian 提供原检测算法与字段校验；connection_store.py 管理本机 Windows 加密配置。',
-'事件工作区使用局部刷新，导出按需生成；首页快速示例减少首次读取全历史数据的负担。完整历史资料与统计、对比页面继续保留。',
-'本轮从气检_传智杯_AI_WEB_20261106 独立复制，继承 8 次真实 Git 提交及工作区来源记录。AIC 原工程与原提交材料不修改。复制的已保存 AI 报告保留生成时间，不计作新版重新评估。',
-'工程仍需补齐远程评审仓库及发布清单。主系统沿用 Streamlit，对 WEB 赛道现代前端工程能力的展示存在限制，不能通过材料措辞掩盖。']),
-('AI 调查、证据与可控性',[
-'DeepSeek 可调用 inspect_event、inspect_observation、inspect_time_window、inspect_neighbors、search_methods，最终通过 submit_assessment 提交结构化结果。事件模式必须完成五类取证，结论须引用已存在的 E 编号。',
-'工具按事件结束时刻限定取证，不使用未来观测。时间窗口、工具数量和请求轮数有上限。模型错误或证据校验失败时显示失败，不生成虚假成功结论。',
-'inspect_event 返回程序计算的计数、时间跨度、温度及邻站残差极值。界面同时提供完整事件成员观测。点击 AI 依据编号可打开当次工具结果和参数；方法检索可显示返回的方法卡内容。',
-'判断包含结论、复核优先级、支持依据、反证、不确定性及下一步。当前引用校验不能证明每句自然语言都被证据支持；逐句数值与语义自动核验尚未完成。方法库为六张项目说明卡的 TF-IDF 检索，不是权威规范库。']),
-('人工复核、草稿与修订',[
-'草稿以数据指纹与事件 ID 隔离，切换事件或页面时保留已提交到界面状态的输入。草稿位于浏览器会话对应的服务端状态，不承诺在服务重启后恢复未保存内容。',
-'回执包含事件范围、复核人、判断依据、人工结论、AI 结论及一致性评价、数据 SHA256 与 AI 报告 SHA256。保存结论不回写原始观测。',
-'同一请求标识重复提交返回原回执，避免重试产生重复记录。复用标识但更换内容会被拒绝。旧草稿若对应事件已有新复核，系统要求核对最新版本后再保存。',
-'修订以追加记录保存，revision 标记版本，supersedes 指向被修订的回执，previous_sha256 关联写入顺序。哈希用于核验和关联，不宣传为无法篡改的安全保证。']),
-('测试结果与未验证项',[
-'本轮 18 项核心测试通过，涵盖事件归组、因果边界、引用校验、模拟传输调度、无密钥失败、缺测保持、复核幂等、修订冲突、数据隔离及原界面保存流程。测试中的脚本化模型响应不代表真实 DeepSeek 效果。',
-'AppTest 已依次运行首页、智能质检、异常复核、站点对比、使用指南、统计分析、项目总览、历史案例、技术机制、实验评估及数据溯源，未出现页面异常。快速示例载入为 471 条。运行耗时以导航验收 JSON 为准，该值不是浏览器点击延迟指标。',
-'继承版有一份 live_model=true 的保存报告。本轮没有新增付费模型调用，不据此宣称准确率提升。后续应冻结案例、模型版本和提示词，对比原规则模型、固定证据解释和工具调查，记录事实错误、引用、耗时、token 与人工修改。',
-'尚未完成：新机器完整安装计时、三条完整核心 Prompt 原始对话导出、真实业务试用、最终 5–8 分钟讲解视频和公网部署。']),
-('AI 协同开发与真实记录',[
-'本轮遵循实际时间提交，不补造旧提交或对话。原始来源为 Codex 聊天“排查气检项目修改问题 (3)”。过程索引列出真实用户反馈、对应代码及验证状态，索引本身不冒充原始对话导出。',
-'29f74ff 记录独立基线和演示提取；提取中发现原始字段为 time_utc，随后修正。9bd10c6 增加复核幂等、修订和数值摘要。1b38216 将新增能力集成回用户指定的深色完整系统。',
-'曾制作白色 React 原型，用户明确否定后停止作为正式入口。保留这段调整记录，说明需求理解与产品取舍，不把未采用原型描述为正式交付。',
-'此前真实反馈还包括长报告布局、API 记忆和左侧导航无响应。相关修复提交保留在继承历史中。最终视频应展示真实原话、diff 和测试输出，并由参赛者解释代码。']),
-('复现、提交与后续计划',[
-'本机打开：双击 打开观测有据.bat，访问 127.0.0.1:18538。启动脚本核验进程所属工程，不停止其他项目。准备环境：Python 3.12，执行 setup_observatory.ps1 安装锁定依赖。正式主入口不要求 Node 构建。',
-'连接设置支持本机 Windows 账户加密保存，配置位于用户目录，密钥不进入 Git、PDF、录屏或报告。新工程路径隔离；如没有可迁移的已保存配置，需要在界面重新填写。',
-'正式材料应包含可供评审访问的 Git 仓库、README 与环境配置、5–8 分钟 1080p 普通话视频，以及不超过 30 页 PDF。视频分镜已同步准备。跨赛事复用许可仍待组委会明确，不以改名或另建目录代替许可。',
-'官方参考：传智杯 WEB https://www.boxuegu.com/matchTrack/detail/?id=10037；AIC 智慧气象 https://www.aicomp.cn/tracks/tracks-5/4914.html。优先完成真实模型小样本验证、浏览器验收和提交材料一致性核对，再考虑可选功能。'])]
+('气象智核',[
+'AI驱动的气象观测质控与复核系统。目标赛道：传智杯 AI WEB 网页开发挑战赛。本文对应 2026 年 11 月 14 日的独立 WEB 副本。',
+'系统解决的问题：地面气象观测中的疑点可能来自天气过程，也可能来自设备或数据传输。只输出异常分数无法解释原因，人工需要在多种证据之间完成核对。',
+'工作路径：发现异常事件，查看原始观测和计算依据，AI 调取整段趋势、邻站与方法资料，人工选择依据并保存结论，随后跟进核查和追加修订。原始读数始终保留。',
+'当前交付采用 React + TypeScript 的深色网页和 Python API，正式入口为本机 18538。原 AIC 工程未修改；旧 Streamlit 保留为历史实现，主流程不使用 iframe。',
+'本材料区分已实现、实测结果与待验证项。团队姓名、学校和本赛道报名编号应由参赛者按实际报名信息补充，不沿用原 AIC 编号。']),
+('用户任务与交互设计',[
+'气象观测复核人员从一批资料进入工作台。紧凑事件队列减少重复查看；中间显示本站、邻站与残差曲线，右侧按标签保留 AI 完整分析、全部依据、反证及核查步骤。',
+'事件由同站疑点在不超过三小时的间隔内归组，天气候选与其他异常分开。分组不等于故障确认。气温与残差共享 UTC 范围，缺测和超过 90 分钟的间隔断线。',
+'人工复核位于证据区域下方，包含采用证据、判断依据、复核人、与 AI 的分歧、负责人及复核日期。关闭事项必须记录核查结果；处理状态与原始读数分开。',
+'导航在后台调查期间仍可切换。模型实际工具状态由轻量轮询提供，不反复传输完整报告。用户可以停止调查；正在发送的 API 请求返回后停止，不生成新的成功结论。',
+'浏览器本地保存未提交草稿，按数据指纹与事件隔离。接口或保存失败直接说明原因，已有报告与历史回执保留。']),
+('架构与复现',[
+'前端：React 19、TypeScript、Vite，按事件证据、AI 报告、复核、连接设置和资料视图拆分组件，图表按需加载。后端：本机 Python HTTP API 与单独的数据/模型任务线程池。',
+'事件服务管理数据指纹、事件列表、原始观测、诊断和复核记录；AI 服务管理工具、模型请求、校验与报告；原检测引擎负责字段校验、随机森林和物理/时空规则。',
+'快速示例包含四站 471 条历史片段。原始观测与已保存预测分别保存及校验 SHA256。初始示例不是现场重新训练；上传 CSV 则实际运行冻结模型。',
+'configs/web_model.json 显式固定模型路径与摘要，避免发行环境因缺少历史报告而自动换成另一模型。只加载项目内可信模型文件，不接收上传的序列化模型。',
+'安装依赖后按 README 的十分钟功能路径操作。首次网络安装时间不作十分钟保证。最小运行包包括示例、固定模型、源码、前端构建及配置；完整历史归档属于可选资料。']),
+('算法分工与组合约束',[
+'基础检测：继承随机森林、物理约束、时序与邻站规则；模型分数是筛查依据，不是经校准的设备故障概率。候选实验目录不被自动视为已部署模型。',
+'残差持续性：以本站减邻站参考为输入，用事前稳健中位数与 MAD 建立基线；与目标隔离最近 24 条观测，最近六条至少四条同方向偏离作为线索。基线至少需要 18 条有效数据。',
+'Hampel 稳健筛查：使用先前 24 条残差的中位数与 MAD，识别局部突刺；最少需要 12 条数据。阈值含尺度下限，避免整度观测零 MAD 导致无意义告警。',
+'双向 CUSUM：标准化残差分别积累正负偏差。实验发现独立使用会标记恢复过程，因此只有持续性分数达到组合条件时才允许增加复核观测；单项结果仍完整展示。',
+'所有阈值为本项目原型参数，不冒充气象行业标准。未来观测不进入当前计算；缺邻站、迟到记录和较大时间间隔限制可用证据。算法丰富不等于每个方法都应无条件叠加告警。']),
+('AI 取证与事实校验',[
+'DeepSeek 调查使用 inspect_event、inspect_event_trend、inspect_observation、inspect_time_window、inspect_neighbors、search_methods，最终调用 submit_assessment。整段工具提供事前基线、事件残差变化和各邻站观测。',
+'AI 输出包括结论、复核优先级、支持依据、反证、信息缺口和下一步。判断必须引用本次 E 编号；原始工具结果可以逐条查看。未提供设备日志时不能声称已经核查。',
+'数值校验检查显式 measurements 中的证据、字段、数值及单位。不存在、缺测或不一致时拒绝提交，并返回合法数值目录供模型修正。未作结构化数值引用的文字仍需人工核对。',
+'这不是完整语义证明：引用存在、数值相符，仍不能证明设备因果推断成立。报告会保留校验范围和警告，不将程序通过误称为人工专家确认。',
+'请求有时限、轮次与调用数量上限；密钥仅本机加密保存，不进入代码或报告。工具资料视为待分析数据，不接受其中的指令。报告保存模型、时间、实际证据、用量与代码/提示词摘要。']),
+('可溯源检索与人工闭环',[
+'检索库包含六张项目方法卡和三张外部来源摘要。每条有来源、章节标识、整理版本及文本 SHA256；使用字符 TF-IDF 相似度检索，低相关或无匹配时返回空，不强行给出材料。',
+'外部摘要来源：NOAA NCEI 的 ISD 产品说明、USCRN 产品说明、Met Office 的观测分类与质量控制说明。摘要不是原文标准条款，也不是对当前事件诊断的权威背书。',
+'复核回执保存所选证据快照、AI 报告摘要、人工分歧、处理范围与后续事项。提交时核对 AI 报告版本，避免把旧界面的证据选择绑定到新报告。',
+'每次修订追加记录，revision 和 supersedes 关联前次结论，request_id 防止重复写入，expected_previous 拒绝冲突覆盖。哈希用于关联和核验，不宣称不可篡改。',
+'核查中、待核查和关闭状态可在异常复核页查看，责任人与日期保留。复核人目前是本机填写姓名，不是已认证账户；人工反馈不自动作为模型训练真值。']),
+('算法实验与适用边界',[
+'本轮脚本构造六个完全合成场景：正常变化、区域同步升温、向上漂移、向下漂移、孤立突刺、连续卡死。标签仅供评分，不送入检测算法。每个场景 672 条观测。',
+'先比较规则、冻结模型、各补充算法与组合的阈值结果，再固定选择同样 3% 的观测点比较排序效果。记录改变点检出数、未改变点标记量和首次检测延迟。',
+'第一次持续性算法没有改善，基线吸收了慢偏移；隔离基线后改善。加入 CUSUM 后恢复段误标增多，随后加入组合约束。失败结果与新随机种子结果均保留，未删除不利实验。',
+'新随机种子仍只是开发过程中的合成复测，不是独立真实天气盲测。历史未注入观测也不是经过确认的正常标签。不得据此宣传真实故障准确率、全国泛化或零误报。']),
+('真实 API 验证与软件验收',[
+'两个历史事件分别运行固定证据和工具驱动调查，保留模型用量、时间和输出。固定证据模式出现数值引用字段错误，初次修复前的重复失败仍留在记录中；增加合法字段目录后重试完成。',
+'没有独立人工标注或实际设备故障真值，因此这些调用仅验证模型集成、取证和校验流程，不能证明 Agent 比固定解释更准确。后续应按统一案例、复核预算、模型版本和人工标准评估。',
+'本轮 31 项 Python 核心测试通过，覆盖旧流程、上传推理、缺测与因果边界、三个补充算法、数值与单位错误、空检索、复核幂等、修订、跟进关闭及取消。测试通过不是检测准确率。',
+'前端 TypeScript 检查与生产构建通过。浏览器使用隔离回执目录验收刷新恢复草稿、结构化保存、待办显示、修订关闭与导航。最终浏览器记录和截图随材料提供。']),
+('AI 协同开发与赛事对应',[
+'真实用户需求包括“把这些问题全部优化”“算法可以丰富一点”，以及对名称、深色布局和内容完整性的连续纠正。Git 记录按实际开发时间保留，不补造旧提交或用户对话。',
+'适合演示的过程：算法首次无改善到隔离基线；CUSUM 恢复段误标到组合约束；模型反复引用错误字段到合法目录修正。展示失败、定位、代码改动及真实复测，比只展示最终漂亮页面更能说明协作过程。',
+'AI 深度与创新通过工具取证、可溯源资料、数值校验和人机分歧闭环体现；前端工程通过 React/TypeScript 与异步交互体现；实用性通过从导入到回执的可操作流程体现。不会声称发明了随机森林、Hampel 或 CUSUM。',
+'仍需补充：独立人工效果标注、真正的多模态证据分析、评审远程仓库、最终五至八分钟讲解视频、完整原始 Prompt 对话导出及参赛团队信息。跨赛事复用资格不能由更名或复制工程自动解决。',
+'赛事发布说明：https://m.saikr.com/vse/2026AIWEBKF 。官网入口：https://www.boxuegu.com/matchTrack/detail/?id=10037 。']),
+]
 
-
-pages.insert(5,('观测证据与完整原文阅读',[
-'根据用户明确选择的专业紧凑方向，事件采用列表行；筛选、连接设置、批量调查与导出集中在工具栏。右侧以完整分析、全部依据、反证与核查三个标签保留报告原文，不再按字符数截断。人工复核位于下方完整宽度区域。',
-'气温与本站减邻站参考的温差使用一致 UTC 时间范围。点击气温点可同步查看该时刻的本站读数、邻站参考和温差，也可用时间选择器定位。悬停时间采用 UTC 文本，避免浏览器按本地时区偏移。缺测不填零，超过 90 分钟的观测间隔断开显示。',
-'引用定位只采用工具结构化输出中的时间，限制在当前可见历史范围内。方法说明等没有观测时间的引用不制造定位。蓝色标记表示实际引用范围，不声称自动验证自然语言判断成立；原始证据弹窗提供工具返回、观测表与计算数值。',
-'新增测试检查完整分析的末尾、完整边界和所有依据都保留；检查缺测、间隔、UTC 对齐及证据定位范围。浏览器实测曲线点选、引用定位和原始证据弹窗；900 像素宽窗口采用纵向布局。未新增付费模型调用，不把交互改进表述为模型准确率提升。']))
+def header(c,title,index):
+    c.setFillColor(HexColor('#102030'));c.rect(0,740,595,102,fill=1,stroke=0)
+    c.setFillColor(HexColor('#7cc8c7'));c.setFont('CN',10);c.drawString(42,809,'气象智核 / 传智杯 AI WEB / 当前实现与验证')
+    c.setFillColor(HexColor('#ffffff'));c.setFont('CNBold',21);c.drawString(42,771,title)
+    c.setStrokeColor(HexColor('#d8e2eb'));c.line(42,49,553,49)
+    c.setFillColor(HexColor('#627b90'));c.setFont('CN',9);c.drawString(42,31,'2026-11-14 · 实现与实测记录 · 非真实故障准确率承诺');c.drawRightString(553,31,str(index))
 
 def main():
-    target=OUT/'观测有据-技术说明-同步草稿.pdf'
-    c=canvas.Canvas(str(target),pagesize=(595,842))
-    c.setTitle('观测有据：AI协同气象异常复核工作台 / 技术说明草稿')
-    for index,(title,paragraphs) in enumerate(pages,1):
-        c.setFillColor(HexColor('#0e1d30'));c.rect(0,740,595,102,fill=1,stroke=0)
-        c.setFillColor(HexColor('#6bc5bf'));c.setFont('MicrosoftYaHei',10);c.drawString(42,809,'观测有据 / 传智杯 WEB / 当前实现说明')
-        c.setFillColor(HexColor('#ffffff'));c.setFont('MicrosoftYaHeiBold',21);c.drawString(42,771,title)
-        y=707
+    from reportlab.platypus import SimpleDocTemplate,Spacer,PageBreak,Image as PDFImage,KeepTogether
+    target=OUT/'气象智核-技术说明.pdf'
+    heading=ParagraphStyle('heading',parent=style,fontName='CNBold',fontSize=14,leading=23,spaceBefore=17,spaceAfter=12,keepWithNext=True)
+    content=[]
+    for title,paragraphs in pages:
+        content.append(Paragraph(title,heading))
         for text in paragraphs:
-            paragraph=Paragraph(text,body);_,height=paragraph.wrap(511,680)
-            if y-height<65:raise RuntimeError('Page overflow: '+title)
-            paragraph.drawOn(c,42,y-height);y-=height+23
-        c.setStrokeColor(HexColor('#dbe3eb'));c.line(42,49,553,49)
-        c.setFillColor(HexColor('#7a8da2'));c.setFont('MicrosoftYaHei',9);c.drawString(42,31,'2026-11-14 · 同步草稿 · 未完成真实 AI 多案例评估');c.drawRightString(553,31,str(index))
-        c.showPage()
-    for filename,title in [('dark-home.png','原深色首页'),('dark-events.png','原页面中的事件复核')]:
-        image=ROOT/'output/playwright'/filename
-        if not image.exists():continue
-        c.setFillColor(HexColor('#19354d'));c.setFont('MicrosoftYaHeiBold',20);c.drawString(42,790,title)
-        from PIL import Image
-        w,h=Image.open(image).size;scale=min(511/w,660/h)
-        c.drawImage(str(image),42,100,width=w*scale,height=h*scale)
-        c.setFont('MicrosoftYaHei',9);c.drawString(42,65,'本机浏览器实测截图；沿用用户指定的完整深色界面。');c.showPage()
-    c.save()
-    print(target)
+            content.extend([Paragraph(text,style),Spacer(1,10)])
+    content.extend([PageBreak(),Paragraph('本版合成对照的实际结果',heading)])
+    result=json.loads((ROOT/'docs/evaluation_current.json').read_text(encoding='utf-8'))
+    names={'normal':'正常变化','regional_warming':'同步升温','drift_up':'向上漂移','drift_down':'向下漂移','spike':'孤立突刺','stuck':'读数卡死'}
+    data=[['场景','改变点','原模型检出','组合检出','未改变点标记\n原 / 组合']]
+    for case in result['cases']:
+        a=case['methods']['frozen_model'];b=case['methods']['model_plus_residual']
+        data.append([names[case['case']],str(a['changed_points']),str(a['changed_detected']),str(b['changed_detected']),f"{a['synthetic_unchanged_flags']} / {b['synthetic_unchanged_flags']}"])
+    table=Table(data,colWidths=[105,65,90,90,145],rowHeights=[45]+[36]*6)
+    table.setStyle(TableStyle([('FONTNAME',(0,0),(-1,-1),'CN'),('FONTSIZE',(0,0),(-1,-1),10),('BACKGROUND',(0,0),(-1,0),HexColor('#e6eef4')),('TEXTCOLOR',(0,0),(-1,-1),HexColor('#233e52')),('VALIGN',(0,0),(-1,-1),'MIDDLE'),('LINEBELOW',(0,0),(-1,-1),.5,HexColor('#d4e0e8'))]))
+    content.extend([table,Spacer(1,20)])
+    for text in ['版本：'+result['algorithm_version']+'。每场景 672 条。表中为阈值触发结果，完整记录另含各算法独立结果、同预算排序及检测延迟。','组合增加检出也可能增加核查量。例如向上漂移场景中，未改变点标记量也增加。正常与同步升温场景一起参与检查，不能只展示成功事件。','全部数据为合成测试，没有真实设备故障标签；不能视为业务准确率。脚本、随机种子、模型摘要和原始结果见 docs/evaluation_current.json。']:
+        content.extend([Paragraph(text,style),Spacer(1,12)])
+    for file,title in [('weatherqc-work.png','深色事件工作台'),('weatherqc-review-panel.png','证据化人工复核')]:
+        path=ROOT/'output/playwright'/file
+        if not path.exists():continue
+        w,h=Image.open(path).size;scale=min(495/w,560/h)
+        content.extend([PageBreak(),Paragraph(title,heading),PDFImage(str(path),width=w*scale,height=h*scale),Spacer(1,18),Paragraph('本机浏览器实测截图。验收保存使用隔离数据目录；测试复核不是实际业务结论。',style)])
+    def decorate(c,doc):
+        c.setTitle('气象智核——AI驱动的气象观测质控与复核系统')
+        c.setFillColor(HexColor('#102030'));c.rect(0,790,595,52,fill=1,stroke=0)
+        c.setFillColor(HexColor('#ffffff'));c.setFont('CNBold',13);c.drawString(42,811,'气象智核 / 技术说明与实测记录')
+        c.setFont('CN',8);c.setFillColor(HexColor('#627b90'));c.drawString(42,28,'2026-11-14 · 传智杯 AI WEB · 合成指标不代表真实故障准确率');c.drawRightString(553,28,str(doc.page))
+    SimpleDocTemplate(str(target),pagesize=(595,842),leftMargin=50,rightMargin=50,topMargin=69,bottomMargin=54).build(content,onFirstPage=decorate,onLaterPages=decorate)
+    print(str(target))
 
 if __name__=='__main__':main()

@@ -1,46 +1,55 @@
-# 观测有据：AI协同气象异常复核工作台
+# 气象智核——AI驱动的气象观测质控与复核系统
 
-2026-11-14 独立副本；继承气检检测引擎及 8 次真实 Git 历史。原 AIC 与上一传智杯工程不修改。
+传智杯 AI WEB 独立版本，2026-11-14 更新。继承原气检检测引擎及真实 Git 历史；原 AIC 工程和提交材料未修改。
 
-## 正式入口
+## 打开系统
 
-双击 `打开观测有据.bat`，打开 http://127.0.0.1:18538/ 。主界面继续使用原完整深色系统，原有 11 个页面保留。白色 React 原型未采用，不作为正式交付入口，18539 服务已停止。当前不能宣称主系统已完成 React 重写。
+双击 `打开气象智核.bat`，或执行 `.venv\Scripts\python.exe launch_observatory.py`。
+正式地址仍为 **http://127.0.0.1:18538/**。当前主流程为 React + TypeScript 深色网页，直接调用 Python API，不嵌入 Streamlit。原 Streamlit 页面作为历史实现保留，可通过 `launch_legacy.py` 单独在 18540 查看，不作为本赛道主入口。
 
-如果另一项目已经占用 18538，启动器会拒绝抢占；不要任意结束系统进程。当前电脑已由本副本接管这一地址，旧工程文件保持原样。
+## 10 分钟功能复现路径
 
-## 环境与复现
+前提：Python 3.12；首次依赖安装需网络，下载耗时不计入且不保证 10 分钟完成。源码构建需要 Node/npm；发行包包含 dist 时只运行 Python 即可。
 
-Python 3.12。新环境执行 `powershell -ExecutionPolicy Bypass -File setup_observatory.ps1`。安装依赖需要网络，耗时受网络影响，未承诺新机器 10 分钟内完成依赖下载。正式主系统不需要 Node。
+1. 执行 `powershell -ExecutionPolicy Bypass -File setup_observatory.ps1`；源码版本会安装前端依赖并构建。
+2. 双击 `打开气象智核.bat`，进入首页点击“体验示例”。载入四站冬季 471 条历史观测及已保存结果。
+3. 智能质检选择事件；切换“原始观测 / 整段分析”，查看本站和邻站曲线、残差及三个补充算法的证据。
+4. 可点击“多算法补充筛查”，执行残差持续性、Hampel 和双向 CUSUM。新增的是待复核线索，不是故障标签。
+5. 模型连接中配置 DeepSeek，可勾选 Windows 本机加密记住。密钥不进入 Git、报告或浏览器存储；保存设置本身不调用模型。
+6. 点击 AI 调查；查看完整分析、全部依据、反证与核查。引用按钮展开实际工具结果。停止操作在当前 API 请求返回后生效。
+7. 人工复核选择至少一项实际核对证据，填写结论、复核人和依据；有分歧时填写原因。待跟进事项需负责人及日期，关闭需核查结果。
+8. 保存后到“异常复核”查看待办，回到事件追加修订；导出回执、检测结果与事件清单。原始观测不改写。
 
-安装后运行 `.venv\Scripts\python.exe launch_original.py`。首页“体验示例”读取四站冬季 471 条历史检测结果；在智能质检选择事件，查看曲线、完整事件观测和数值摘要。完整历史资料仍可从数据来源选择。
+未配置 API 仍可复现导入、筛查、曲线、人工复核和导出，不伪造 AI 报告。姓名为本机填写，未实现账户认证。
 
-在“模型连接设置”配置 DeepSeek。保存连接本身不调用模型。Windows 可勾选记住本机连接；密钥加密保存在用户目录，不进入工程/Git/材料。若未配置，界面不会伪造 AI 结论。
+## 算法和 AI
 
-调查完成后点击证据编号核对实际工具结果；进入异常复核填写结论、复核人和依据。已输入草稿按数据和事件隔离。保存生成回执，重复请求不重复写入；修订追加版本，不覆盖原始观测。
+- 冻结随机森林与时空/物理规则。`configs/web_model.json` 显式固定模型路径与摘要，避免发行包缺少历史报告而悄然切换模型。
+- 残差持续性：最近 6 条的同方向偏离，与隔离最近 24 小时的事前稳健基线比较。
+- Hampel：使用先前 24 条残差的中位数与 MAD 筛查局部突变。
+- 双向 CUSUM：累积正负偏差。实验发现恢复段误标，故不独立加入队列，必须得到持续性证据支持。
+- 缺测、迟到观测及超过 90 分钟的间隔不会被当作完整连续证据；分数不是故障概率。
+- DeepSeek 调用事件、整段趋势、原始观测、时间窗口、邻站及资料检索工具。数值校验检查指定字段、值和单位；不宣称验证全部自然语言语义。
+- 检索含 6 张项目方法卡与 3 张带官方来源链接的摘要，有内容哈希和版本，无匹配时返回空。尚非大规模行业知识库。
 
-## 验证
+## 验证与复现命令
 
-`.venv\Scripts\python.exe -m pytest tests/test_event_visuals.py tests/test_native_events.py tests/test_observatory.py tests/test_events.py tests/test_web_agent.py -q -p no:cacheprovider`
+```powershell
+npm.cmd run build
+.\.venv\Scripts\python.exe -m pytest tests/test_upgrade.py tests/test_event_visuals.py tests/test_native_events.py tests/test_observatory.py tests/test_events.py tests/test_web_agent.py tests/test_v6_console_engine.py -q -p no:cacheprovider
+.\.venv\Scripts\python.exe scripts/evaluate_web_upgrade.py --seed-base 202611440
+```
 
-`.venv\Scripts\python.exe scripts/check_native_release.py`
+`docs/evaluation_current.json` 是 6 个完全合成场景的实际结果，包含各算法独立结果、组合结果、相同 3% 复核预算和检测延迟。既往失败/迭代结果保留在 `docs/evaluation_*v*.json`。这些不是独立真实天气盲测或真实设备故障准确率。
 
-本轮上述核心测试 18 项通过；11 个页面 AppTest 导航通过。浏览器验收记录与截图在 docs 和 output/playwright。核心测试使用隔离临时目录，模拟模型输出不作为真实模型效果。
+`docs/live_ai_evaluation.json` 记录真实 DeepSeek 固定证据/工具调查及失败重试；没有独立人工标签，不能据此证明 Agent 更准确。再次执行 `scripts/evaluate_live_ai.py` 会调用付费 API 并生成新记录。
 
-## 数据与版本
+浏览器验收使用隔离端口 18541、临时回执目录，不污染实际复核记录。草稿保存在当前浏览器本地；正式回执、修订和证据快照写入 `data/event_reviews`。
 
-`data/web_demo/` 含 471 条历史原始观测、预测片段与 SHA256 清单。它继承历史特征上下文，不是现场重算；设备异常未确证，缺测不填零。完整历史目录为继承的本机资料，目前并非全部纳入 Git，不能只克隆仓库就声称完整 11 页面可复现。正式发布前仍需制作完整依赖资料清单和数据获取包。
+## 数据、发布与材料
 
-`event_engine.py`：事件、幂等回执、修订关联。`evidence_metrics.py`：程序数值计算。`app/event_workspace.py`：深色原页面的证据弹窗和复核草稿。`agent.py`：DeepSeek 工具调查。`connection_store.py`：本机加密连接。
+最小运行包需 `data/web_demo`、显式固定模型、configs、src、Python 后端、dist 和依赖清单。完整历史归档为可选本机资料，不能声称仅克隆仓库即可运行全部旧实验。模型为本项目可信文件，不接收用户上传的 pickle/joblib。
 
-## 材料与真实状态
+`提交材料/气象智核-技术说明.pdf`、`docs/提交材料进度.md`、`docs/演示视频分镜与讲稿.md` 与本轮实现同步。团队姓名、学校、报名编号以本赛道实际报名信息填写；不沿用 AIC 编号。
 
-`提交材料/观测有据-技术说明-同步草稿.pdf`：根据当前实现生成。`docs/演示视频分镜与讲稿.md`：约 7 分钟录制计划，尚非最终视频。`docs/提交材料进度.md`：已完成与缺失项。`docs/真实开发记录索引.md`：原话与提交关联，不冒充原始聊天导出。
-
-尚未完成：真实 AI 多案例评估、逐句语义/数值核验、三条完整原始 Prompt 链导出、最终讲解视频、远程评审仓库与干净新机器完整复现。跨赛事复用资格待组委会确认。
-
-赛道：https://www.boxuegu.com/matchTrack/detail/?id=10037
-## 当前界面与证据交互
-
-事件采用紧凑列表；右侧“完整分析 / 依据 / 反证与核查”保留模型保存的全部原文，不按字数截断。点击气温点可查看该时刻读数，气温与本站减邻站温差共用 UTC 时间范围。点击“定位 E…”标记结构化证据中的实际时刻，“原始 E…”打开保存的工具输出。定位只是引用范围，不等同于核验 AI 解释正确。
-
-界面视觉规范在 `app/event_theme.css`，图表与时间定位在 `app/event_visuals.py`；人工复核表单置于主面板下方。测试包含长文本末尾、全部依据、缺测断线、时间范围与原页面复核保存。
+仍待完成：独立人工标注的真实效果评估、最终 5–8 分钟讲解视频、评审可访问的远程仓库、真实多模态证据分析。原始 Prompt 对话导出尚未齐全，开发索引不冒充原始对话。跨赛事复用资格须按赛事答复确认。

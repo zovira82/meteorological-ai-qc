@@ -1,0 +1,51 @@
+{
+  "date": "2026-11-14",
+  "name": "气象智核——AI驱动的气象观测质控与复核系统",
+  "python_tests": {
+    "passed": 31,
+    "failed": 0
+  },
+  "frontend_build": "tsc and vite passed",
+  "browser": {
+    "isolated_port": 18541,
+    "draft_restored_after_reload": true,
+    "structured_save": true,
+    "revision_2_closed": true,
+    "all_8_claims_rendered": true,
+    "navigation_routes": [
+      "首页",
+      "异常复核",
+      "站点对比",
+      "统计分析",
+      "方法与验证",
+      "智能质检"
+    ],
+    "responsive": [
+      {
+        "viewport": 900,
+        "document_width": 885
+      },
+      {
+        "viewport": 390,
+        "document_width": 375
+      }
+    ],
+    "supplemental_scan_completed": true,
+    "note": "缩放后等待 ResizeObserver 布局完成再检查；即时测量曾报告暂态溢出，稳定布局无水平溢出。",
+    "navigation_driver_roundtrip_ms": [
+      1816,
+      2007,
+      2043,
+      2015,
+      2005,
+      2014
+    ],
+    "navigation_timing_note": "包括 Playwright 驱动等待，不等同于浏览器事件到绘制延迟。"
+  },
+  "limitations": [
+    "无独立人工故障真值",
+    "未实现真正多模态 AI",
+    "最终视频与远程评审仓库仍待完成"
+  ],
+  "technical_pdf_pages": 7
+}

@@ -7,4 +7,3 @@ if not exist ".venv\Scripts\python.exe" (
 )
 ".venv\Scripts\python.exe" launch_observatory.py
 if errorlevel 1 pause
-
