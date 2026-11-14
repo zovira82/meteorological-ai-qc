@@ -1,0 +1,22 @@
+[
+  {
+    "figure": "残差持续性原理",
+    "near_border_labels": []
+  },
+  {
+    "figure": "Hampel稳健筛查原理",
+    "near_border_labels": []
+  },
+  {
+    "figure": "双向CUSUM原理",
+    "near_border_labels": []
+  },
+  {
+    "figure": "AI工具调查与校验回路",
+    "near_border_labels": []
+  },
+  {
+    "figure": "新版系统层级架构",
+    "near_border_labels": []
+  }
+]

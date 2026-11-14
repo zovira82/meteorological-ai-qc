@@ -80,3 +80,12 @@ for filename in ['随机森林','梯度提升树','极端随机树','时空支�
 for f in (ROOT/'tmp/paper_template/original_figures').glob('*'):shutil.copy2(f,OUT/f.name)
 (dest/'历史来源索引.json').write_text(json.dumps({'chat':'气检材料修改','thread_id':'01a18252-329c-7353-9165-9622b7706ef6','reference':'C:/Users/35880/Downloads/模板合集202606277655964928900415000(1).pptx','scripts':manifest,'note':'历史脚本只作溯源参考，包含旧目录写入逻辑，不直接执行。新图使用独立脚本与输出目录。'},ensure_ascii=False,indent=2),encoding='utf8')
 print('Paper figures and historical source copies saved.')
+
+
+reference_copy=dest/'原科研绘图参考模板.pptx'
+if reference_copy.exists():
+    index_path=dest/'历史来源索引.json'
+    source_index=json.loads(index_path.read_text(encoding='utf8'))
+    source_index['reference_copy']=str(reference_copy.relative_to(ROOT)).replace('\\','/')
+    source_index['reference_sha256']=hashlib.sha256(reference_copy.read_bytes()).hexdigest()
+    index_path.write_text(json.dumps(source_index,ensure_ascii=False,indent=2),encoding='utf8')

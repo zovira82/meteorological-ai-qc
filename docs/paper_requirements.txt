@@ -1,0 +1,6 @@
+python-docx
+Pillow
+matplotlib
+latex2mathml
+lxml
+pypdfium2
