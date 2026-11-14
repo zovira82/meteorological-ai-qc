@@ -1,0 +1,6 @@
+气象智核 GitHub 公开评审仓库
+https://github.com/zovira82/meteorological-ai-qc
+
+默认分支：main
+包含源码、真实 Git 历史、README、依赖配置、技术方案与系统操作说明。
+仓库链接不是在线运行地址。
