@@ -110,3 +110,14 @@ def test_numeric_repair_catalog_supports_direct_observation_fields():
     assert {x['unit'] for x in catalog}=={'°C','h','score'}
     claim={'statement':'读数-4.5°C','evidence_ids':['E1'],'measurements':[catalog[0]]}
     assert validate_measurements({'claims':[claim]},evidence)['checked_measurements']
+
+
+def test_supplemental_member_changes_do_not_reuse_old_event_identity():
+    f=observations().iloc[:3].copy()
+    f.loc[[0,2],'lane']='review'
+    old=engine.discover(f,'x')[0]
+    f['original_lane']=f.lane
+    f.loc[1,'lane']='review'
+    new=engine.discover(f,'x')[0]
+    assert new['start']==old['start'] and new['end']==old['end']
+    assert new['id']!=old['id'] and new['count']==3

@@ -15,7 +15,7 @@ TYPES = {'stuck': '连续相同读数', 'drift': '缓慢偏移', 'spike': '瞬�
 
 
 def discover(frame, digest):
-    cols=[c for c in ['station_id','time','row_id','lane','temp_c','priority','suspected_type'] if c in frame]
+    cols=[c for c in ['station_id','time','row_id','lane','original_lane','temp_c','priority','suspected_type'] if c in frame]
     data = frame.loc[frame.lane != 'retain',cols].sort_values(['station_id', 'time'])
     if data.empty:
         return []
@@ -29,6 +29,11 @@ def discover(frame, digest):
     for part in groups:
         first,last=part[0],part[-1]
         identity='|'.join([digest,str(first['station_id']),str(first['time']),str(last['time'])])
+        additions=[str(r['row_id']) for r in part if r.get('original_lane')=='retain']
+        if additions:
+            # Same start/end can contain new members after supplemental screening.
+            # Never attach a previous report or whole-event review to that changed scope.
+            identity+='|supplemental-members:'+','.join(additions)
         counts=Counter(str(r.get('suspected_type','unverified')) for r in part)
         kind=min(counts,key=lambda name:(-counts[name],name))
         hard=any(r['lane']=='hard' for r in part)

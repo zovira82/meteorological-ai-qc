@@ -2,7 +2,7 @@
   "date": "2026-11-14",
   "name": "气象智核——AI驱动的气象观测质控与复核系统",
   "python_tests": {
-    "passed": 31,
+    "passed": 32,
     "failed": 0
   },
   "frontend_build": "tsc and vite passed",
@@ -47,5 +47,6 @@
     "未实现真正多模态 AI",
     "最终视频与远程评审仓库仍待完成"
   ],
-  "technical_pdf_pages": 7
+  "technical_pdf_pages": 7,
+  "event_scope_regression": "补充筛查改变事件成员时生成新身份，不能误用旧 AI 报告或复核"
 }

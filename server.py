@@ -176,10 +176,11 @@ class Handler(SimpleHTTPRequestHandler):
                     try:
                         from temporal_analysis import residual_features, VERSION
                         frame=residual_features(s['frame'])
+                        frame['original_lane']=frame.lane
                         extra=frame.supplemental_candidate & (frame.lane=='retain')
                         frame.loc[extra,'lane']='review'
                         frame.loc[extra,'suspected_type']='drift'
-                        frame.loc[extra & frame.hampel_candidate & ~frame.cusum_candidate,'suspected_type']='spike'
+                        frame.loc[extra & frame.hampel_candidate & ~frame.cusum_corroborated,'suspected_type']='spike'
                         frame.loc[extra,'priority']=frame.loc[extra,'supplemental_score'].clip(upper=8)/8
                         result={'version':VERSION,'added_rows':int(extra.sum()),'candidate_rows':int(frame.supplemental_candidate.sum()),
                             'methods':{name:int(frame[name+'_candidate'].sum()) for name in ('trend','hampel','cusum')},
