@@ -16,7 +16,7 @@ def main():
     subset = frame[times.between('2023-12-18T00:00:00Z', '2023-12-22T23:00:00Z')]
     subset.to_csv(out / 'predictions.csv', index=False)
     observations = pd.read_csv(raw, low_memory=False)
-    times = pd.to_datetime(observations.time, utc=True)
+    times = pd.to_datetime(observations.time_utc, utc=True)
     observations = observations[times.between('2023-12-18T00:00:00Z', '2023-12-22T23:00:00Z')]
     observations.to_csv(out / 'observations.csv', index=False)
     digest = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()

@@ -2,12 +2,14 @@
 import hashlib
 import json
 import math
+import threading
 from collections import Counter
 from pathlib import Path
 from datetime import datetime, timezone
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent
+REVIEW_LOCK = threading.RLock()
 NAMES = {'CHI0000ZBAD': '北京大兴', 'CHI0000ZBTJ': '天津滨海', 'CHI0000ZBSJ': '石家庄正定', 'METAR_ZBAA': '北京首都'}
 TYPES = {'stuck': '连续相同读数', 'drift': '缓慢偏移', 'spike': '瞬时突变', 'unit': '单位或范围异常'}
 
@@ -80,11 +82,23 @@ def event_detail(session, event_id):
         history = history.iloc[sorted(set([0, len(history)-1] + list(range(0, len(history), max(1, len(history)//850)))))]
     columns = [c for c in ['time', 'temp_c', 'neighbor_temp_v2', 'dewpoint_c', 'run_hours', 'neighbor_residual', 'lane'] if c in history]
     report = event_reports(session).get(event_id)
+    members=frame[frame.row_id.isin(event['row_ids'])]
+    fields=[c for c in ['row_id','station_id','time','temp_c','dewpoint_c','wind_ms','neighbor_temp_v2','neighbor_residual','run_hours','model_probability','rule_evidence'] if c in members]
+    from evidence_metrics import event_metrics
     return dict(event=event, history=json.loads(history[columns].to_json(orient='records', date_format='iso')),
+                observations=json.loads(members[fields].to_json(orient='records',date_format='iso')),
+                metrics=event_metrics(members),
                 report=report, reviews=[r for r in reviews(session['digest']) if r['event_id'] == event_id])
 
 
 def save_review(session, payload):
+    with REVIEW_LOCK:
+        return _save_review(session,payload)
+
+
+def _save_review(session, payload):
+    if payload.get('data_sha256',session['digest']) != session['digest']:
+        raise ValueError('数据已经更换，请重新打开事件后复核')
     detail = event_detail(session, payload.get('event_id'))
     reviewer, note = str(payload.get('reviewer', '')).strip(), str(payload.get('note', '')).strip()
     decision = payload.get('decision')
@@ -100,6 +114,19 @@ def save_review(session, payload):
         agrees_with_ai=payload.get('agrees_with_ai') if report and isinstance(payload.get('agrees_with_ai'), bool) else None,
         ai_report_sha256=hashlib.sha256(json.dumps(report, sort_keys=True, ensure_ascii=False).encode()).hexdigest() if report else None)
     prior = reviews(session['digest'])
+    request_id=payload.get('request_id')
+    fingerprint=hashlib.sha256(json.dumps({k:payload.get(k) for k in ['event_id','reviewer','note','decision','agrees_with_ai','data_sha256','expected_previous']},sort_keys=True,ensure_ascii=False).encode()).hexdigest()
+    if request_id:
+        if not isinstance(request_id,str) or len(request_id)>100:raise ValueError('提交标识无效')
+        duplicate=next((r for r in prior if r.get('request_id')==request_id),None)
+        if duplicate:
+            if duplicate.get('request_fingerprint')!=fingerprint:raise ValueError('该提交标识已用于其他内容')
+            return duplicate
+    previous=next((r for r in reversed(prior) if r['event_id']==payload['event_id']),None)
+    if 'expected_previous' in payload and payload['expected_previous'] != (previous['sha256'] if previous else None):
+        raise ValueError('该事件已有新复核，请重新载入后核对再保存；你的草稿仍保留')
+    entry.update(request_id=request_id,request_fingerprint=fingerprint,
+                 revision=(previous.get('revision',1)+1 if previous else 1),supersedes=previous['sha256'] if previous else None)
     entry['previous_sha256'] = prior[-1]['sha256'] if prior else '0' * 64
     entry['sha256'] = hashlib.sha256(json.dumps(entry, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
     folder = ROOT / 'data/event_reviews'

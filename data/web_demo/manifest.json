@@ -1,0 +1,16 @@
+{
+  "kind": "historical_subset",
+  "label": "四站冬季观测片段 · 历史检测结果",
+  "source_predictions": "reports\\continuous_four_station_20261029\\real_background_predictions.csv",
+  "source_predictions_sha256": "b9693287a71cfbcda017963cef540606e5868aa4dff250b0a5b4bf02db7ec667",
+  "source_observations": "data\\continuous_four_station_2023_2026\\observations_hourly.csv",
+  "source_observations_sha256": "a555466fd81c57f31e8ca89dbdf4d255d1548c959f7d36f8ec7484e6748572cd",
+  "predictions_sha256": "a9f945aff9f389c9152e21502cf7ac5a16812df72ccf3546127b1f4f5fb62641",
+  "observations_sha256": "4a99231dbd8b388ec29d9e2cdaf176d9db1b0b62b720d8063cfdf6b83f23bd08",
+  "rows": 471,
+  "observation_rows": 471,
+  "stations": 4,
+  "start": "2023-12-18 00:00:00+00:00",
+  "end": "2023-12-22 23:00:00+00:00",
+  "limitation": "从既有历史检测结果截取；特征继承原历史计算上下文。不是现场重新检测，没有已确认设备故障标签。"
+}

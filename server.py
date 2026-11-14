@@ -1,5 +1,6 @@
 """Local Web API. Uses the copied frozen QC engine; never edits observations."""
 import sys, json, uuid, threading, traceback, argparse, webbrowser
+import hashlib
 from pathlib import Path
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from urllib.parse import urlparse, parse_qs
@@ -11,11 +12,12 @@ sys.path.insert(0,str(ROOT/'src'))
 from qijian.paths import setup_runtime
 setup_runtime()
 import pandas as pd
-from qijian.v6_console_engine import qc_from_source, sample_csv, FROZEN_SNAPSHOTS
+from qijian.v6_console_engine import qc_from_source, sample_csv, FROZEN_SNAPSHOTS, read_saved_snapshot
 from qijian.v2_pipeline import load_bundle
 load_bundle=lru_cache(maxsize=1)(load_bundle)
 from qijian.v2_review_policy import receipt, append_receipt, read_receipts, DECISIONS
 from agent import config, run_agent
+from connection_store import save_connection, load_connection, forget_connection
 from event_engine import discover, event_list, event_detail, save_review, reviews as event_reviews
 POOL=ThreadPoolExecutor(max_workers=1)
 AI_POOL=ThreadPoolExecutor(max_workers=1)
@@ -26,10 +28,16 @@ NAMES={'CHI0000ZBAD':'北京大兴','CHI0000ZBTJ':'天津滨海','CHI0000ZBSJ':'
 FIELDS=['row_id','station_id','time','temp_c','neighbor_temp_v2','neighbor_residual','run_hours','model_probability','stuck_score','drift_score','support_index','lane','suspected_type','priority']
 def records(df):
     return json.loads(df.to_json(orient='records',date_format='iso'))
-def analyze(session, raw=None):
+def analyze(session, raw=None, full=False):
     global DEMO
     try:
-        if raw is None:
+        if raw is None and not full:
+            folder=ROOT/'data/web_demo'
+            metadata=json.loads((folder/'manifest.json').read_text(encoding='utf-8'))
+            for filename,key in [('predictions.csv','predictions_sha256'),('observations.csv','observations_sha256')]:
+                if hashlib.sha256((folder/filename).read_bytes()).hexdigest()!=metadata[key]:raise ValueError('演示数据校验失败')
+            result=(read_saved_snapshot(folder/'predictions.csv',decode_evidence=False),metadata['label'],metadata['observations_sha256'])
+        elif raw is None:
             if DEMO is None: DEMO=qc_from_source(ROOT,next(iter(FROZEN_SNAPSHOTS)),decode_evidence=False)
             result=DEMO
         else: result=qc_from_source(ROOT,'上传CSV · 运行模型',raw,decode_evidence=False)
@@ -49,7 +57,7 @@ class Handler(SimpleHTTPRequestHandler):
     def __init__(self,*args,**kwargs): super().__init__(*args,directory=str(ROOT/'dist'),**kwargs)
     def session(self):
         cookies=SimpleCookie(self.headers.get('Cookie',''))
-        sid=cookies['qijian'].value if 'qijian' in cookies else ''
+        sid=cookies['observatory'].value if 'observatory' in cookies else ''
         with LOCK:
             if sid not in SESSIONS:
                 sid=uuid.uuid4().hex; SESSIONS[sid]={'state':'empty'}
@@ -59,7 +67,7 @@ class Handler(SimpleHTTPRequestHandler):
         body=data if isinstance(data,bytes) else json.dumps(data,ensure_ascii=False,allow_nan=False).encode()
         self.send_response(status);self.send_header('Content-Type',mime);self.send_header('Content-Length',str(len(body)))
         self.send_header('Cache-Control','no-store');self.send_header('X-Content-Type-Options','nosniff')
-        self.send_header('Set-Cookie',f'qijian={self.sid}; HttpOnly; SameSite=Strict; Path=/')
+        self.send_header('Set-Cookie',f'observatory={self.sid}; HttpOnly; SameSite=Strict; Path=/')
         if filename:self.send_header('Content-Disposition',f'attachment; filename="{filename}"')
         self.end_headers();self.wfile.write(body)
     def do_GET(self):
@@ -72,8 +80,12 @@ class Handler(SimpleHTTPRequestHandler):
             return super().do_GET()
         s=self.session();q={k:v[0] for k,v in parse_qs(url.query).items()}
         try:
-            if url.path=='/api/health':return self.send({'application':'qijian-ai-web','instance':str(ROOT)})
-            if url.path=='/api/status':return self.send({**{k:s.get(k) for k in ['state','error']},'ai_configured':bool(s.get('api_key') or config()['DEEPSEEK_API_KEY']),'ai_model':s.get('ai_model') or config()['DEEPSEEK_MODEL'] or 'deepseek-flash'})
+            if url.path=='/api/health':return self.send({'application':'observatory-web','instance':str(ROOT),'version':'0.2.0'})
+            if url.path=='/api/status':return self.send({**{k:s.get(k) for k in ['state','error','digest']},'ai_configured':bool(s.get('api_key') or config()['DEEPSEEK_API_KEY']),'remembered':bool(load_connection(ROOT)),'ai_model':s.get('ai_model') or config()['DEEPSEEK_MODEL'] or 'deepseek-flash'})
+            if url.path=='/api/methods':
+                from agent import METHODS
+                return self.send({'methods':[dict(id=m[0],title=m[1],text=m[2],source='继承的项目方法说明 v1，非外部气象标准') for m in METHODS], 'demo':json.loads((ROOT/'data/web_demo/manifest.json').read_text(encoding='utf-8'))})
+            if url.path=='/api/demo-observations':return self.send((ROOT/'data/web_demo/observations.csv').read_bytes(),mime='text/csv; charset=utf-8',filename='historical_observations.csv')
             if url.path=='/api/agent-jobs':return self.send([j for j in s.get('ai_jobs',[]) if j.get('digest')==s.get('digest')])
             if url.path=='/api/template':return self.send(sample_csv(),mime='text/csv; charset=utf-8',filename='synthetic_format_example.csv')
             if url.path=='/api/reviews':return self.send([r for r in read_receipts() if r['versions']['data_sha256']==s.get('digest')])
@@ -135,7 +147,9 @@ class Handler(SimpleHTTPRequestHandler):
         try:
             if self.path=='/api/event-review':
                 if s.get('state')!='ready':raise ValueError('请先载入观测')
-                with LOCK: saved=save_review(s,json.loads(body))
+                data=json.loads(body)
+                if not data.get('request_id') or 'expected_previous' not in data or data.get('data_sha256')!=s.get('digest'):raise ValueError('资料已更换或提交信息不完整，请重新打开事件')
+                with LOCK: saved=save_review(s,data)
                 return self.send(saved,201)
             if self.path=='/api/event-investigate':
                 if s.get('state')!='ready':raise ValueError('请先载入观测')
@@ -166,9 +180,15 @@ class Handler(SimpleHTTPRequestHandler):
                 return self.send({'cancelled':True})
             if self.path=='/api/ai-config':
                 data=json.loads(body);key=str(data.get('api_key','')).strip();model=str(data.get('model','deepseek-flash')).strip()
+                key=key or s.get('api_key') or config()['DEEPSEEK_API_KEY']
                 if not key or len(key)>500 or not model or len(model)>100:raise ValueError('请填写有效的密钥与模型名称')
+                if data.get('remember'):save_connection(ROOT,key,model)
+                else:forget_connection(ROOT)
                 s.update(api_key=key,ai_model=model)
                 return self.send({'configured':True})
+            if self.path=='/api/forget-connection':
+                forget_connection(ROOT);s.pop('api_key',None);s.pop('ai_model',None)
+                return self.send({'cleared':True})
             if self.path=='/api/investigate':
                 if s.get('state')!='ready':raise ValueError('请先载入数据')
                 if not(s.get('api_key') or config()['DEEPSEEK_API_KEY']):raise ValueError('请先配置 DeepSeek API 密钥')
@@ -185,11 +205,12 @@ class Handler(SimpleHTTPRequestHandler):
                             j['state']='running';run_agent(snapshot,j['row_id'],j)
                         AI_POOL.submit(work)
                 return self.send({'scheduled':len(ids)},202)
-            if self.path in ('/api/demo','/api/analyze'):
+            if self.path in ('/api/demo','/api/analyze','/api/history'):
                 with LOCK:
                     if s.get('state')=='running':return self.send({'error':'当前分析尚未完成'},409)
+                    if any(j['state'] in ('running','queued') for j in s.get('ai_jobs',[])):raise ValueError('请等待当前调查结束后更换资料')
                     s.update(state='running',error=None)
-                    POOL.submit(analyze,s,body if self.path=='/api/analyze' else None)
+                    POOL.submit(analyze,s,body if self.path=='/api/analyze' else None,self.path=='/api/history')
                 return self.send({'state':'running'},202)
             if self.path=='/api/review':
                 if s.get('state')!='ready':return self.send({'error':'请先载入数据'},409)
@@ -205,7 +226,7 @@ class Handler(SimpleHTTPRequestHandler):
             self.send({'error':'接口不存在'},404)
         except (ValueError,KeyError,TypeError) as e:self.send({'error':str(e)},400)
 if __name__=='__main__':
-    parser=argparse.ArgumentParser();parser.add_argument('--port',type=int,default=18537);parser.add_argument('--open',action='store_true');args=parser.parse_args()
+    parser=argparse.ArgumentParser();parser.add_argument('--port',type=int,default=18539);parser.add_argument('--open',action='store_true');args=parser.parse_args()
     server=ThreadingHTTPServer(('127.0.0.1',args.port),Handler)
     (ROOT/'tmp'/'web.pid').write_text(str(__import__('os').getpid()))
     if args.open:webbrowser.open(f'http://127.0.0.1:{args.port}')
