@@ -119,6 +119,15 @@ def report_preview(text, limit=190):
     return text[:cut+1]+'…' if cut>=limit//2 else text[:limit]+'…'
 
 
+def verdict_preview(summary):
+    # Skip a duplicated opening inventory only when an explanation follows it.
+    # The unabridged model text remains available in the complete report.
+    first,separator,rest=str(summary).partition('。')
+    if separator and rest.strip() and first.startswith(('事件含','事件共')):
+        return report_preview(rest.strip(),130)
+    return report_preview(summary,130)
+
+
 @st.dialog('核对原始证据',width='large')
 def evidence_dialog(report,eid):
     item=report['evidence'][eid]
@@ -223,19 +232,20 @@ def render_events(review_only=False):
     detail=event_detail(source,selected);event=detail['event'];report=detail['report']
     jobs=[j for j in current_jobs() if j.get('event_id')==selected];job=jobs[-1] if jobs else None
     with st.container(key='event_canvas'):
-        queue,evidence,verdict=st.columns([.86,1.65,1.08],gap='medium')
+        queue,evidence,verdict=st.columns([.78,1.75,1.05],gap='large')
         with queue,st.container(key='event_queue'):
             st.markdown(f'### 事件队列 <small>{len(visible)} 个</small>',unsafe_allow_html=True)
-            page=min(st.session_state.get('event_page',0),(len(visible)-1)//7)
-            for item in visible[page*7:(page+1)*7]:
+            page_size=5
+            page=min(st.session_state.get('event_page',0),(len(visible)-1)//page_size)
+            for item in visible[page*page_size:(page+1)*page_size]:
                 tag='已处理' if item['review'] else 'AI 已调查' if item['ai'] else '硬约束' if item['hard'] else '待查证'
-                label=f'{item["station"]} · {item["count"]} 条\n{item["title"]}\n{item["start"][:16].replace("T"," ")} · {tag}'
+                label=f'{item["station"]} · {item["count"]} 条\n{item["title"]} · {tag}\n{item["start"][:16].replace("T"," ")}'
                 st.button(label,key='event_pick_'+item['id'],type='primary' if item['id']==selected else 'secondary',
                           width='stretch',on_click=select_event,args=(item['id'],))
             p1,p2,p3=st.columns([1,1.5,1])
             p1.button('‹',disabled=page==0,key='event_prev',on_click=change_event_page,args=(-1,))
-            p2.caption(f'{page+1} / {(len(visible)-1)//7+1}')
-            p3.button('›',disabled=(page+1)*7>=len(visible),key='event_next',on_click=change_event_page,args=(1,))
+            p2.caption(f'{page+1} / {(len(visible)-1)//page_size+1}')
+            p3.button('›',disabled=(page+1)*page_size>=len(visible),key='event_next',on_click=change_event_page,args=(1,))
         with evidence,st.container(key='event_evidence'):
             st.markdown('<div class="event-eyebrow">事件证据 / '+escape(selected[:8].upper())+'</div>',unsafe_allow_html=True)
             st.subheader(event['station']+' · '+event['title'])
@@ -253,13 +263,13 @@ def render_events(review_only=False):
             shade=alt.Chart(window).mark_rect(color='#e0b16e',opacity=.12).encode(x='start:T',x2='end:T')
             plot(shade+curve,270)
             st.caption('阴影为事件时段 · 取证截止事件结束时刻 · 缺测保留为空')
-            st.markdown('**AI 取证进度**')
             @st.fragment(run_every='1s' if running else None)
             def progress():
                 latest=[j for j in current_jobs() if j.get('event_id')==selected]
                 current=latest[-1] if latest else None
                 used={t['tool'] for t in current.get('trace',[])} if current else set()
-                st.markdown('<div class="event-tools">'+''.join(f'<div><i>{"✓" if name in used else f"0{i+1}"}</i><span>{label}</span><small>{"已取证" if name in used else "待调查"}</small></div>' for i,(name,label) in enumerate(TOOL_NAMES.items()))+'</div>',unsafe_allow_html=True)
+                if report:used.update(e['tool'] for e in report['evidence'].values())
+                st.markdown('<div class="event-tool-strip" aria-label="AI 取证进度">'+''.join(f'<span class="{"done" if name in used else "pending"}" title="{"已取证" if name in used else "待调查"}"><i>{"✓" if name in used else "○"}</i>{label}</span>' for name,label in TOOL_NAMES.items())+'</div>',unsafe_allow_html=True)
                 if running and not any(j['state'] in ('running','queued') for j in current_jobs()):st.rerun()
             progress()
             with st.expander('查看事件观测明细'):
@@ -273,23 +283,20 @@ def render_events(review_only=False):
             with st.expander('事件分组依据'):
                 st.write('同一站点的待查证读数，间隔不超过 3 小时，合并为一个事件；天气候选和其他异常分别归组。分组是待调查线索，不代表已确认故障。')
         with verdict,st.container(key='event_verdict'):
-            st.markdown('### AI 研判与处理')
+            st.markdown('### AI 研判')
             if report:
                 result=report['result']
-                st.caption('DeepSeek · '+result['priority']+'复核优先级')
-                st.subheader(result['conclusion'])
-                st.write(report_preview(result['summary']))
-                st.markdown('**判断边界**')
-                st.write(report_preview(result['uncertainty'],120))
-                if result['next_checks']:
-                    st.markdown('**优先核查**')
-                    st.write(report_preview(result['next_checks'][0],120))
-                st.caption(f'以上为摘要；{len(result["claims"])} 条完整依据、反证与引用见下方「完整研判报告」。')
-                if result['claims']:
-                    st.markdown('**核对关键依据**')
-                    st.write(report_preview(result['claims'][0]['statement'],140))
-                    evidence_buttons(report,result['claims'][0],'claim_main_'+selected)
-                st.download_button('下载完整报告',lambda:json.dumps(report,ensure_ascii=False,indent=2),'气检_事件调查.json','application/json',on_click='ignore')
+                st.markdown('<div class="event-verdict-card"><span>DeepSeek <b>'+escape(result['priority'])+'优先级</b></span><h3>'+escape(result['conclusion'])+'</h3><p>'+escape(verdict_preview(result['summary']))+'</p><small>AI 研判供复核参考，最终结论由复核人确认</small></div>',unsafe_allow_html=True)
+                with st.expander('判断边界与下一步核查'):
+                    st.markdown('**判断边界**')
+                    st.write(result['uncertainty'])
+                    for index,check in enumerate(result['next_checks'],1):st.write(f'{index}. {check}')
+                with st.expander(f'关键依据 · {len(result["claims"])} 条'):
+                    for index,claim in enumerate(result['claims'][:2]):
+                        st.write(claim['statement'])
+                        evidence_buttons(report,claim,'claim_main_'+selected+'_'+str(index))
+                    st.caption('全部依据及反证见下方完整研判报告。')
+                st.download_button('导出研判报告',lambda:json.dumps(report,ensure_ascii=False,indent=2),'气检_事件调查.json','application/json',on_click='ignore',width='stretch')
             elif job and job['state'] in ('queued','running'):
                 st.info('已加入队列，等待调查。' if job['state']=='queued' else 'AI 正在调用工具核查这段事件。切换页面不会中断任务。')
             else:
@@ -302,9 +309,8 @@ def render_events(review_only=False):
                 render_review(source,detail)
             else:
                 st.divider()
-                st.markdown('**核对完成后，保存你的判断**')
-                st.caption('进入原异常复核页，处理当前事件并保存证据回执。')
-                if st.button('处理当前事件',icon=':material/fact_check:',width='stretch'):
+                st.caption('核对证据后，填写人工结论并保存回执。')
+                if st.button('处理当前事件',icon=':material/fact_check:',type='primary',width='stretch'):
                     open_event_review()
                 if detail['reviews']:st.success('最近处理：'+detail['reviews'][-1]['decision'])
     if report:
