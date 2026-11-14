@@ -32,50 +32,50 @@
     },
     {
       "number": 6,
-      "caption": "梯度提升树的逐轮更新过程",
-      "source": "docs\\paper_assets\\梯度提升树.png",
-      "width_cm": 14.5
-    },
-    {
-      "number": 7,
-      "caption": "极端随机树的随机候选切分与选择",
-      "source": "docs\\paper_assets\\极端随机树.png",
-      "width_cm": 14.5
-    },
-    {
-      "number": 8,
       "caption": "四类人工注入事件的持续时间",
       "source": "docs\\paper_assets\\image8.png",
       "width_cm": 14.5
     },
     {
-      "number": 9,
+      "number": 7,
       "caption": "事件级与逐点评价：同一事件与其实际改变点",
       "source": "docs\\paper_assets\\image9.png",
       "width_cm": 14.5
     },
     {
-      "number": 10,
+      "number": 8,
       "caption": "邻站一致性、时效、覆盖与历史持续性的组合",
       "source": "docs\\paper_assets\\时空支持.png",
       "width_cm": 14.5
     },
     {
-      "number": 11,
+      "number": 9,
       "caption": "规则约束、模型评分与时空证据的合成关系",
       "source": "docs\\paper_assets\\证据门控.png",
       "width_cm": 14.5
     },
     {
-      "number": 12,
+      "number": 10,
       "caption": "卡死与缓慢漂移的典型曲线示意",
       "source": "docs\\paper_assets\\精度感知分型.png",
       "width_cm": 14.5
     },
     {
+      "number": 11,
+      "caption": "残差持续性：隔离基线、稳健阈值与同向计数（原理示意）",
+      "source": "docs\\paper_assets\\残差持续性原理.png",
+      "width_cm": 14.5
+    },
+    {
+      "number": 12,
+      "caption": "Hampel：历史窗口、局部中心与突变点（原理示意）",
+      "source": "docs\\paper_assets\\Hampel稳健筛查原理.png",
+      "width_cm": 14.5
+    },
+    {
       "number": 13,
-      "caption": "持续性、局部突变与累积偏差的信号示意（非实测观测）",
-      "source": "docs\\paper_assets\\残差算法信号示意.png",
+      "caption": "双向CUSUM：小偏差累积与持续性约束（正向示例，负向对称）",
+      "source": "docs\\paper_assets\\双向CUSUM原理.png",
       "width_cm": 14.5
     },
     {
@@ -92,96 +92,78 @@
     },
     {
       "number": 16,
-      "caption": "当前网页首页与任务入口",
+      "caption": "系统首页：任务入口与演示资料",
       "source": "output\\playwright\\visual-home-final.png",
       "width_cm": 14.5
     },
     {
       "number": 17,
-      "caption": "事件队列、原始曲线与完整AI研判",
+      "caption": "智能质检：事件定位、曲线对照与AI研判",
       "source": "output\\playwright\\weatherqc-work.png",
       "width_cm": 14.5
     },
     {
       "number": 18,
-      "caption": "证据选择、人工结论及后续核查表单",
+      "caption": "整段分析：残差持续性、Hampel和CUSUM的实际输出（界面局部）",
+      "source": "docs\\paper_assets\\系统_算法证据.png",
+      "width_cm": 11.619217081850534
+    },
+    {
+      "number": 19,
+      "caption": "人工复核：选择证据、记录分歧与后续核查",
       "source": "output\\playwright\\weatherqc-review-panel.png",
       "width_cm": 14.5
     },
     {
-      "number": 19,
-      "caption": "2026年9月历史复核候选比例日历",
-      "source": "docs\\paper_assets\\image26.png",
-      "width_cm": 14.5
-    },
-    {
       "number": 20,
-      "caption": "四站全时段UTC小时平均气温",
-      "source": "docs\\paper_assets\\image27.png",
+      "caption": "隔离测试中的已保存状态、回执下载与历史修订（界面局部）",
+      "source": "docs\\paper_assets\\系统_保存回执.png",
       "width_cm": 14.5
     },
     {
       "number": 21,
-      "caption": "2026年9月四站逐时气温与质检标记",
-      "source": "docs\\paper_assets\\image28.png",
+      "caption": "统计分析的时空视角：日期分布与观测变化（界面局部）",
+      "source": "docs\\paper_assets\\系统_时空分析.png",
       "width_cm": 14.5
     },
     {
       "number": 22,
-      "caption": "检测特征的Spearman相关矩阵",
-      "source": "docs\\paper_assets\\image29.png",
-      "width_cm": 12.084291187739463
+      "caption": "特征诊断：完整率、相关性与风险线索（界面局部）",
+      "source": "docs\\paper_assets\\系统_特征分析.png",
+      "width_cm": 13.336585365853658
     },
     {
       "number": 23,
-      "caption": "气象要素完整率与真实空值",
-      "source": "docs\\paper_assets\\image30.png",
-      "width_cm": 14.5
+      "caption": "站点对比：空间位置与多站气温（界面局部）",
+      "source": "docs\\paper_assets\\系统_站点对比.png",
+      "width_cm": 14.239583333333334
     },
     {
       "number": 24,
-      "caption": "模型分数与邻站残差散点",
-      "source": "docs\\paper_assets\\image31.png",
+      "caption": "方法与验证：资料入口、流程说明与合成对照",
+      "source": "output\\playwright\\visual-methods.png",
       "width_cm": 14.5
     },
     {
       "number": 25,
-      "caption": "各状态内部的风险分数分布",
-      "source": "docs\\paper_assets\\image32.png",
-      "width_cm": 14.5
-    },
-    {
-      "number": 26,
-      "caption": "历史逐站质检结构与候选数量",
-      "source": "docs\\paper_assets\\image33.png",
-      "width_cm": 14.5
-    },
-    {
-      "number": 27,
-      "caption": "2026年9月末四站逐小时气温",
-      "source": "docs\\paper_assets\\image34.png",
-      "width_cm": 14.5
-    },
-    {
-      "number": 28,
       "caption": "原项目两期事件检出与未注入记录标记率",
       "source": "docs\\paper_assets\\图39_跨期检出与标记率_紧凑黑字版.png",
       "width_cm": 14.5
     },
     {
-      "number": 29,
+      "number": 26,
       "caption": "四类注入事件在2025年与2026年的检出数",
       "source": "docs\\paper_assets\\图40_四类事件检出数_宋体黑字版.png",
       "width_cm": 14.5
     },
     {
-      "number": 30,
+      "number": 27,
       "caption": "原始观测与2026年人工慢漂移副本",
       "source": "docs\\paper_assets\\image35.png",
       "width_cm": 14.5
     },
     {
-      "number": 31,
+      "number": 28,
       "caption": "新增组合对合成改变点的检出（分子/分母为实际计数）",
       "source": "docs\\paper_assets\\本版合成对照.png",
       "width_cm": 14.5
@@ -205,12 +187,14 @@
     "3.4 AI工具调查与检索校验",
     "3.5 系统总体架构与复核对象",
     "3.6 证据化人工复核",
-    "四、项目实施",
-    "4.1 导入、事件查看与AI分析",
-    "4.2 人工复核与修订",
-    "4.3 时空图谱与特征诊断",
-    "4.4 站点对比与结果导出",
-    "4.5 环境、部署与快速复现",
+    "四、系统功能与操作流程",
+    "4.1 首页与资料接入",
+    "4.2 事件定位与原始曲线",
+    "4.3 新增算法证据与AI调查",
+    "4.4 证据选择与人工复核",
+    "4.5 统计筛选与记录回查",
+    "4.6 站点对照、方法说明与导出",
+    "4.7 部署与十分钟复现",
     "五、应用成效与验证",
     "5.1 历史跨时段注入实验",
     "5.2 新增残差算法的合成对照",

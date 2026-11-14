@@ -34,5 +34,7 @@
       "sha256": "0695c6aba3a24e7c9880dcf21a29b18ded509dcb1fcc3af16194456389fb5f18"
     }
   ],
-  "note": "历史脚本只作溯源参考，包含旧目录写入逻辑，不直接执行。新图使用独立脚本与输出目录。"
+  "note": "历史脚本只作溯源参考，包含旧目录写入逻辑，不直接执行。新图使用独立脚本与输出目录。",
+  "reference_copy": "docs/paper_sources/原科研绘图参考模板.pptx",
+  "reference_sha256": "f4295297a73e0dcd7b6e4eab5222c8904f976940afbe732e11b9da71f7d915a6"
 }

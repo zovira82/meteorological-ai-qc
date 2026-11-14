@@ -17,7 +17,7 @@ def main():
     items.extend((ROOT/'web').glob('*.tsx'));items.extend((ROOT/'web').glob('*.ts'));items.append(ROOT/'web/observatory.css');items.append(ROOT/'web/visual-workspace.css')
     for name in ['test_analytics.py','test_upgrade.py','test_event_visuals.py','test_native_events.py','test_observatory.py','test_events.py','test_web_agent.py','test_v6_console_engine.py']:
         items.append(ROOT/'tests'/name)
-    for name in ['evaluate_web_upgrade.py','evaluate_live_ai.py','serve_acceptance.py','browser_acceptance_final.js','browser_responsive.js','browser_navigation.js','build_submission_draft.py','revise_technical_from_original.py','browser_visuals_final.js','browser_chart_link.js','build_paper_figures.py','build_paper_from_template.py','inspect_paper_template.py']:
+    for name in ['evaluate_web_upgrade.py','evaluate_live_ai.py','serve_acceptance.py','browser_acceptance_final.js','browser_responsive.js','browser_navigation.js','build_submission_draft.py','revise_technical_from_original.py','browser_visuals_final.js','browser_chart_link.js','build_paper_figures.py','build_paper_from_template.py','inspect_paper_template.py','refine_paper_system_figures.py','check_paper_layout.py']:
         items.append(ROOT/'scripts'/name)
     for name in ['绘图来源与排版依据.md','论文版配图索引.json','论文版式验收_20261114.json','提交材料进度.md','核心能力升级真实记录_20261114.md','演示视频分镜与讲稿.md','真实开发记录索引.md','WEB升级验收_20261114.json',
                  '发行包复现验收_20261114.json','原方案修订验收_20261114.json','原方案逐章修订说明_20261114.md','analytics_performance.json','图表恢复与界面验收_20261114.json','传智杯提交清单与AIC改编说明.md','AI工具使用说明_传智杯WEB.md','图表恢复真实记录_20261114.md','evaluation_current.json','evaluation_residual_v1.json','evaluation_residual_v2.json','evaluation_ensemble_v3.json','live_ai_evaluation.json']:
@@ -29,7 +29,7 @@ def main():
     live=json.loads((ROOT/'docs/live_ai_evaluation.json').read_text(encoding='utf-8'))
     for run in live['runs']:
         if run.get('report_file'):items.append(ROOT/run['report_file'])
-    for name in ['visual-home-final.png','weatherqc-work.png','weatherqc-review-panel.png','visual-stats-space.png','visual-stats-features.png','visual-stations.png']:
+    for name in ['visual-home-final.png','weatherqc-work.png','weatherqc-review-panel.png','visual-stats-space.png','visual-stats-features.png','visual-stations.png','visual-methods.png','weatherqc-algorithms.png','weatherqc-review.png']:
         items.append(ROOT/'output/playwright'/name)
     for source in dict.fromkeys(items):
         if not source.is_file():raise RuntimeError('Missing release dependency: '+str(source.relative_to(ROOT)))

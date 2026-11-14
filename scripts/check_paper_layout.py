@@ -21,7 +21,7 @@ else:
 assert len(pdf)<=30,len(pdf)
 alltext='\n'.join(texts)
 assert not any(t in alltext for t in ['错误!','Error! Reference','AIC-2026-22451112'])
-assert len(re.findall(r'图\s*\d+',alltext))>=31
+assert len(re.findall(r'图\s*\d+',alltext))>=len(index['figures'])
 result={'pages':len(pdf),'figures':len(index['figures']),'printed_toc':mapping,'pdf_sha256':hashlib.sha256(path.read_bytes()).hexdigest(),'reference_sha256':index['source_sha256'],'original_package_parts_preserved':index['preserve_only_parts'],'note':'Word源与PDF配套；保留原纸张、字体和图注风格。当前原稿与PDF图片已逐页检查。'}
 (ROOT/'docs/论文版式验收_20261114.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf8')
 print(json.dumps({'pages':len(pdf),'figures':len(index['figures']),'toc':mapping},ensure_ascii=False))
