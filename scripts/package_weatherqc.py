@@ -10,7 +10,7 @@ def main():
     items=[]
     for name in ['server.py','agent.py','event_engine.py','evidence_metrics.py','temporal_analysis.py','assessment_guard.py','knowledge_base.py','connection_store.py',
                  'launch_observatory.py','launch_original.py','launch_legacy.py','setup_observatory.ps1','打开气象智核.bat','README.md',
-                 'requirements-web.txt','requirements-lock.txt','.env.example','.gitignore','package.json','package-lock.json','tsconfig.json','vite.config.js','index.html']:
+                 'requirements-web.txt','requirements-lock.txt','.env.example','.gitignore','.gitattributes','package.json','package-lock.json','tsconfig.json','vite.config.js','index.html']:
         items.append(ROOT/name)
     for folder in ['src','app','configs','dist','data/web_demo','models/v2_innovation/continuous_four_station_20261029']:
         items.extend(p for p in (ROOT/folder).rglob('*') if p.is_file() and '__pycache__' not in p.parts)
@@ -29,6 +29,8 @@ def main():
     live=json.loads((ROOT/'docs/live_ai_evaluation.json').read_text(encoding='utf-8'))
     for run in live['runs']:
         if run.get('report_file'):items.append(ROOT/run['report_file'])
+    for name in ['weatherqc-work.png','weatherqc-review-panel.png']:
+        items.append(ROOT/'output/playwright'/name)
     for source in dict.fromkeys(items):
         if not source.is_file():raise RuntimeError('Missing release dependency: '+str(source.relative_to(ROOT)))
         if source.suffix in ('.py','.ts','.tsx','.json','.md','.ps1','.bat') or source.name=='.env.example':
@@ -37,17 +39,16 @@ def main():
     shutil.copy2(ROOT/'提交材料/气象智核-技术说明.pdf',TARGET/'气象智核-技术说明.pdf')
     history=TARGET/'真实开发历史.bundle'
     subprocess.run(['git','bundle','create',str(history),'--all'],cwd=ROOT,check=True)
-    manifest={str(p.relative_to(TARGET)).replace('\\','/'):hashlib.sha256(p.read_bytes()).hexdigest()
-              for p in TARGET.rglob('*') if p.is_file() and '__pycache__' not in p.parts and p.name!='release_manifest.json' and 'tmp' not in p.relative_to(TARGET).parts}
+    release_paths={TARGET/p.relative_to(ROOT) for p in items}|{TARGET/'气象智核-技术说明.pdf',history}
+    manifest={str(p.relative_to(TARGET)).replace('\\','/'):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(release_paths)}
     (TARGET/'release_manifest.json').write_text(json.dumps({'name':'气象智核——AI驱动的气象观测质控与复核系统',
         'git_head':subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
         'note':'实际工作树源码与真实提交历史分别保留。包含已保存真实模型演示报告；不包含密钥、缓存、人工复核记录或完整历史归档。',
         'files':manifest},ensure_ascii=False,indent=2),encoding='utf-8')
     target=ROOT/'提交材料/气象智核-软件及工程源码.zip'
     with zipfile.ZipFile(target,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=6) as z:
-        for p in TARGET.rglob('*'):
-            if p.is_file() and '__pycache__' not in p.parts and 'tmp' not in p.relative_to(TARGET).parts:
-                z.write(p,str(Path(TARGET.name)/p.relative_to(TARGET)))
+        for p in sorted(release_paths|{TARGET/'release_manifest.json'}):
+            z.write(p,str(Path(TARGET.name)/p.relative_to(TARGET)))
     print(json.dumps({'files':len(manifest),'zip_bytes':target.stat().st_size,'zip_sha256':hashlib.sha256(target.read_bytes()).hexdigest()},ensure_ascii=False))
 
 
