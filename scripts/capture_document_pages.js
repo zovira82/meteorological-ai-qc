@@ -1,0 +1,29 @@
+async page=>{
+ await page.setViewportSize({width:1600,height:1000});
+ await page.getByRole('button',{name:'首页',exact:true}).click();
+ await page.screenshot({path:'output/playwright/visual-home-final.png',fullPage:true});
+ await page.getByRole('button',{name:'智能质检',exact:true}).click();
+ await page.getByRole('heading',{name:'人工复核',exact:true}).waitFor();
+ await page.screenshot({path:'output/playwright/current-work.png',fullPage:true});
+ await page.getByRole('button',{name:'原始观测',exact:true}).click();
+ await page.locator('.evidence-panel').screenshot({path:'output/playwright/current-raw.png'});
+ await page.getByRole('button',{name:'整段分析',exact:true}).click();
+ await page.locator('.evidence-panel').screenshot({path:'output/playwright/current-algorithms.png'});
+ await page.getByRole('button',{name:'异常复核',exact:true}).click();
+ await page.screenshot({path:'output/playwright/current-reviews.png',fullPage:true});
+ await page.getByRole('button',{name:'统计分析',exact:true}).click();
+ await page.getByRole('heading',{name:'逐月气温时次覆盖'}).waitFor();
+ await page.screenshot({path:'output/playwright/current-stats-space.png',fullPage:true});
+ await page.getByRole('tab',{name:'特征诊断',exact:true}).click();
+ await page.screenshot({path:'output/playwright/current-stats-features.png',fullPage:true});
+ await page.getByRole('tab',{name:'异常分布',exact:true}).click();
+ await page.screenshot({path:'output/playwright/current-stats-outcomes.png',fullPage:true});
+ await page.getByRole('button',{name:'站点对比',exact:true}).click();
+ await page.getByRole('heading',{name:'站点空间分布'}).waitFor();
+ await page.screenshot({path:'output/playwright/current-stations.png',fullPage:true});
+ await page.getByRole('button',{name:'方法与验证',exact:true}).click();
+ await page.screenshot({path:'output/playwright/current-methods.png',fullPage:true});
+ await page.getByRole('button',{name:'模型连接',exact:true}).click();
+ await page.getByRole('dialog').screenshot({path:'output/playwright/current-connection.png'});
+ return 'captured';
+}

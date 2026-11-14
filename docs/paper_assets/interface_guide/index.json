@@ -1,0 +1,127 @@
+[
+  {
+    "title": "首页与观测网络",
+    "source": "visual-home-final.png",
+    "crop": null
+  },
+  {
+    "title": "智能质检工作区",
+    "source": "weatherqc-work.png",
+    "crop": null
+  },
+  {
+    "title": "原始观测查询",
+    "source": "current-raw.png",
+    "crop": null
+  },
+  {
+    "title": "整段分析与算法证据",
+    "source": "current-algorithms.png",
+    "crop": null
+  },
+  {
+    "title": "AI完整分析",
+    "source": "current-ai.png",
+    "crop": null
+  },
+  {
+    "title": "反证与后续核查",
+    "source": "current-ai-checks.png",
+    "crop": null
+  },
+  {
+    "title": "人工复核表单",
+    "source": "weatherqc-review-panel.png",
+    "crop": null
+  },
+  {
+    "title": "保存回执与修订",
+    "source": "@系统_保存回执.png",
+    "crop": null
+  },
+  {
+    "title": "异常复核与待办",
+    "source": "current-reviews.png",
+    "crop": [
+      210,
+      70,
+      1580,
+      560
+    ]
+  },
+  {
+    "title": "统计分析时空图谱",
+    "source": "current-stats-space.png",
+    "crop": [
+      210,
+      70,
+      1580,
+      1620
+    ]
+  },
+  {
+    "title": "统计分析特征诊断",
+    "source": "current-stats-features.png",
+    "crop": [
+      210,
+      70,
+      1580,
+      1430
+    ]
+  },
+  {
+    "title": "统计分析异常分布",
+    "source": "current-stats-outcomes.png",
+    "crop": [
+      210,
+      70,
+      1580,
+      1170
+    ]
+  },
+  {
+    "title": "站点位置与多站气温",
+    "source": "current-stations.png",
+    "crop": [
+      210,
+      70,
+      1580,
+      1328
+    ]
+  },
+  {
+    "title": "本站与邻站逐站对照",
+    "source": "current-stations.png",
+    "crop": [
+      210,
+      1340,
+      1580,
+      2010
+    ]
+  },
+  {
+    "title": "方法流程与验证结果",
+    "source": "current-methods.png",
+    "crop": [
+      210,
+      70,
+      1580,
+      1750
+    ]
+  },
+  {
+    "title": "数据说明与方法资料",
+    "source": "current-methods.png",
+    "crop": [
+      210,
+      1760,
+      1580,
+      2390
+    ]
+  },
+  {
+    "title": "模型连接设置",
+    "source": "current-connection.png",
+    "crop": null
+  }
+]

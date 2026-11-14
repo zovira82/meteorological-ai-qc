@@ -122,48 +122,60 @@
     },
     {
       "number": 21,
+      "caption": "异常复核页：待办分类、处理状态及记录入口（当前无已保存记录）",
+      "source": "docs\\paper_assets\\系统_复核待办.png",
+      "width_cm": 14.5
+    },
+    {
+      "number": 22,
       "caption": "统计分析的时空视角：日期分布与观测变化（界面局部）",
       "source": "docs\\paper_assets\\系统_时空分析.png",
       "width_cm": 14.5
     },
     {
-      "number": 22,
+      "number": 23,
       "caption": "特征诊断：完整率、相关性与风险线索（界面局部）",
       "source": "docs\\paper_assets\\系统_特征分析.png",
       "width_cm": 13.336585365853658
     },
     {
-      "number": 23,
+      "number": 24,
+      "caption": "异常分布：站点质检结构、评分分布与逐日候选量",
+      "source": "docs\\paper_assets\\系统_异常分布.png",
+      "width_cm": 14.5
+    },
+    {
+      "number": 25,
       "caption": "站点对比：空间位置与多站气温（界面局部）",
       "source": "docs\\paper_assets\\系统_站点对比.png",
       "width_cm": 14.239583333333334
     },
     {
-      "number": 24,
+      "number": 26,
       "caption": "方法与验证：资料入口、流程说明与合成对照",
       "source": "output\\playwright\\visual-methods.png",
       "width_cm": 14.5
     },
     {
-      "number": 25,
+      "number": 27,
       "caption": "跨时段实验的事件检出率与背景标记率",
       "source": "docs\\paper_assets\\图39_跨期检出与标记率_紧凑黑字版.png",
       "width_cm": 14.5
     },
     {
-      "number": 26,
+      "number": 28,
       "caption": "四类注入事件在2025年与2026年的检出数",
       "source": "docs\\paper_assets\\图40_四类事件检出数_宋体黑字版.png",
       "width_cm": 14.5
     },
     {
-      "number": 27,
+      "number": 29,
       "caption": "原始观测与2026年人工慢漂移副本",
       "source": "docs\\paper_assets\\image35.png",
       "width_cm": 14.5
     },
     {
-      "number": 28,
+      "number": 30,
       "caption": "联合检测方法在合成异常场景中的改变点检出结果",
       "source": "docs\\paper_assets\\本版合成对照.png",
       "width_cm": 14.5
