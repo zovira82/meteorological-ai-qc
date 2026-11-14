@@ -51,6 +51,7 @@ def shell():
     st.set_page_config(page_title='气检 · 气象观测质检', page_icon='◉', layout='wide', initial_sidebar_state='auto')
     alt.theme.register('qijian_dark', enable=True)(chart_theme)
     st.markdown(f'<style>{Path(__file__).with_name("theme.css").read_text(encoding="utf-8")}</style>', unsafe_allow_html=True)
+    st.markdown(f'<style>{Path(__file__).with_name("event_theme.css").read_text(encoding="utf-8")}</style>', unsafe_allow_html=True)
     st.session_state.setdefault('workspace_view', '首页')
     if st.session_state.workspace_view=='AI研判':st.session_state.workspace_view='智能质检'
     if st.session_state.workspace_view in {'实验对比', '漂移实验'}:
@@ -103,6 +104,13 @@ def render_home(root):
     a,b=st.columns([4,1.1],vertical_alignment='center')
     with a:st.markdown('<div class="home-topline">气检 <span>气象观测质量分析软件</span></div>',unsafe_allow_html=True)
     with b:st.toggle('展示模式',key='home_present',help='收起导航，扩展主视觉，适合演示与截图。')
+    if 'qc_data' in st.session_state and not st.session_state.get('home_present'):
+        with st.container(key='home_resume'):
+            context,action=st.columns([3,1],vertical_alignment='center')
+            frame=st.session_state.qc_data
+            context.markdown(f'**继续当前工作**　{len(frame):,} 条观测 · {frame.station_id.nunique()} 个站点')
+            context.caption(f'{pd.to_datetime(frame.time).min():%Y-%m-%d} 至 {pd.to_datetime(frame.time).max():%Y-%m-%d} UTC · 已载入资料')
+            action.button('继续研判',type='primary',key='home_resume_work',width='stretch',on_click=navigate,args=('智能质检',st.session_state.get('qc_mode_loaded')))
     with st.container(key='home_hero'):
         left,right=st.columns([.84,1.35],gap='small',vertical_alignment='center')
         with left:

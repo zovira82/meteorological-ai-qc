@@ -80,7 +80,7 @@ def event_detail(session, event_id):
     # Bound rendering cost, preserving endpoints; event members are retained in the investigation.
     if len(history) > 900:
         history = history.iloc[sorted(set([0, len(history)-1] + list(range(0, len(history), max(1, len(history)//850)))))]
-    columns = [c for c in ['time', 'temp_c', 'neighbor_temp_v2', 'dewpoint_c', 'run_hours', 'neighbor_residual', 'lane'] if c in history]
+    columns = [c for c in ['row_id', 'time', 'temp_c', 'neighbor_temp_v2', 'dewpoint_c', 'wind_ms', 'run_hours', 'neighbor_residual', 'lane', 'rule_evidence'] if c in history]
     report = event_reports(session).get(event_id)
     members=frame[frame.row_id.isin(event['row_ids'])]
     fields=[c for c in ['row_id','station_id','time','temp_c','dewpoint_c','wind_ms','neighbor_temp_v2','neighbor_residual','run_hours','model_probability','rule_evidence'] if c in members]
