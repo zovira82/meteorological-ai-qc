@@ -1,7 +1,18 @@
 import { useEffect, useState } from "react";
-import type { Dataset, Observation } from "./types";
+import type { Dataset } from "./types";
 import { api, number, download } from "./api";
-import { SeriesChart, ObservationTable } from "./EvidencePanel";
+import Analytics from "./Analytics";
+import WorkflowDiagram from "./WorkflowDiagram";
+import {
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  Tooltip,
+  Legend,
+  ResponsiveContainer,
+  CartesianGrid,
+} from "recharts";
 type Method = {
   id: string;
   title: string;
@@ -36,36 +47,22 @@ type Evaluation = {
     }[];
   };
 };
-type Stats = {
-  stations: {
-    station: string;
-    rows: number;
-    flagged: number;
-    temperature_complete: number;
-    min_c: number | null;
-    max_c: number | null;
-  }[];
-  daily: { day: string; count: number }[];
-  lanes: Record<string, number>;
-  rows: number;
-};
 export default function DataViews({
   route,
   data,
   onFull,
   locked,
+  onOpenEvent,
 }: {
   route: string;
   data: Dataset | null;
   onFull: () => void;
   locked: boolean;
+  onOpenEvent: (id: string) => void;
 }) {
   const [methods, setMethods] = useState<Method[]>([]),
     [evaluation, setEvaluation] = useState<Evaluation | null>(null),
-    [series, setSeries] = useState<Record<string, Observation[]>>({}),
-    [stats, setStats] = useState<Stats | null>(null),
-    [error, setError] = useState(""),
-    [station, setStation] = useState("all");
+    [error, setError] = useState("");
   useEffect(() => {
     const c = new AbortController();
     setError("");
@@ -81,30 +78,6 @@ export default function DataViews({
         .catch((e) => {
           if (e.name !== "AbortError") setError(e.message);
         });
-    } else if (data && route === "stations") {
-      Promise.all(
-        data.stations.map(
-          async (s) =>
-            [
-              s.id,
-              await api<Observation[]>(
-                "series?station=" + encodeURIComponent(s.id),
-                undefined,
-                c.signal,
-              ),
-            ] as const,
-        ),
-      )
-        .then((x) => setSeries(Object.fromEntries(x)))
-        .catch((e) => {
-          if (e.name !== "AbortError") setError(e.message);
-        });
-    } else if (data && route === "stats") {
-      api<Stats>("statistics", undefined, c.signal)
-        .then(setStats)
-        .catch((e) => {
-          if (e.name !== "AbortError") setError(e.message);
-        });
     }
     return () => c.abort();
   }, [route, data?.digest, data?.trend_scan]);
@@ -114,6 +87,7 @@ export default function DataViews({
       <>
         <section className="panel materials">
           <h2>方法、数据与验证</h2>
+          <WorkflowDiagram />
           <p>
             冻结模型负责初步筛查，补充筛查使用残差持续性、Hampel 稳健筛查和双向
             CUSUM 累积偏差。AI
@@ -160,6 +134,61 @@ export default function DataViews({
           {evaluation ? (
             <>
               <p className="muted">{evaluation.scope}</p>
+              <div className="evaluation-visual">
+                <ResponsiveContainer width="100%" height={260}>
+                  <BarChart
+                    data={evaluation.cases
+                      ?.filter((c) => c.methods.frozen_model.changed_points > 0)
+                      .map((c) => ({
+                        name:
+                          (
+                            {
+                              drift_up: "向上漂移",
+                              drift_down: "向下漂移",
+                              spike: "孤立突刺",
+                              stuck: "读数卡死",
+                            } as Record<string, string>
+                          )[c.case] || c.case,
+                        original: c.methods.frozen_model.changed_detected,
+                        combined:
+                          c.methods.model_plus_residual.changed_detected,
+                        total: c.methods.frozen_model.changed_points,
+                      }))}
+                    margin={{ left: -12, right: 20 }}
+                  >
+                    <CartesianGrid stroke="#294156" vertical={false} />
+                    <XAxis
+                      dataKey="name"
+                      tick={{ fill: "#9db5c8", fontSize: 12 }}
+                    />
+                    <YAxis tick={{ fill: "#9db5c8", fontSize: 12 }} />
+                    <Tooltip
+                      contentStyle={{
+                        background: "#142a3c",
+                        border: "1px solid #3f5d76",
+                      }}
+                    />
+                    <Legend wrapperStyle={{ fontSize: 12 }} />
+                    <Bar
+                      dataKey="original"
+                      name="原模型检出点"
+                      fill="#759bd3"
+                      radius={[3, 3, 0, 0]}
+                      isAnimationActive={false}
+                    />
+                    <Bar
+                      dataKey="combined"
+                      name="补充后检出点"
+                      fill="#6acabd"
+                      radius={[3, 3, 0, 0]}
+                      isAnimationActive={false}
+                    />
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+              <p className="chart-note">
+                合成改变点的检出数量；完整对照与未改变点标记数见下表。
+              </p>
               <div className="table-scroll">
                 <table>
                   <thead>
@@ -297,7 +326,10 @@ export default function DataViews({
               <article key={m.id}>
                 <span className="tag">{m.id}</span>
                 <h3>{m.title}</h3>
-                <p>{m.text}</p>
+                <details className="method-text">
+                  <summary>阅读方法摘要</summary>
+                  <p>{m.text}</p>
+                </details>
                 <small>
                   {m.source} / {m.section}
                 </small>
@@ -318,100 +350,12 @@ export default function DataViews({
         请先通过“体验示例”或“导入 CSV”载入观测。
       </section>
     );
-  if (route === "stations")
-    return (
-      <>
-        <section className="panel materials">
-          <div className="panel-heading">
-            <h2>多站气温与邻站参考</h2>
-            <select
-              aria-label="筛选站点"
-              value={station}
-              onChange={(e) => setStation(e.target.value)}
-            >
-              <option value="all">全部站点</option>
-              {data.stations.map((s) => (
-                <option key={s.id} value={s.id}>
-                  {s.name}
-                </option>
-              ))}
-            </select>
-          </div>
-          <p className="muted">
-            统一 UTC；各站最多显示最近 720
-            条。可同时对照本站与邻站参考，缺测保持断线。
-          </p>
-        </section>
-        <div className="station-grid">
-          {data.stations
-            .filter((s) => station === "all" || s.id === station)
-            .map((s) => (
-              <section className="panel" key={s.id}>
-                <h2>{s.name}</h2>
-                <SeriesChart observations={series[s.id] || []} />
-                <details>
-                  <summary>查看对应读数</summary>
-                  <ObservationTable rows={series[s.id] || []} />
-                </details>
-              </section>
-            ))}
-        </div>
-      </>
-    );
-  if (!stats) return <div className="loading">正在汇总观测…</div>;
   return (
-    <>
-      <section className="panel">
-        <h2>当前资料完整性与筛查结果</h2>
-        <p className="muted">
-          共 {number(stats.rows)} 条；标记表示需要检查，不代表已确认错误。
-        </p>
-        <div className="table-scroll">
-          <table>
-            <thead>
-              <tr>
-                <th>站点</th>
-                <th>观测数</th>
-                <th>标记数</th>
-                <th>气温完整率</th>
-                <th>气温范围 °C</th>
-              </tr>
-            </thead>
-            <tbody>
-              {stats.stations.map((s) => (
-                <tr key={s.station}>
-                  <td>{s.station}</td>
-                  <td>{number(s.rows)}</td>
-                  <td>{number(s.flagged)}</td>
-                  <td>{s.temperature_complete}%</td>
-                  <td>
-                    {number(s.min_c)} 至 {number(s.max_c)}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-      <section className="panel materials">
-        <h2>标记观测的日期分布</h2>
-        <div className="daily-bars">
-          {stats.daily.map((d) => (
-            <div key={d.day}>
-              <span>{d.day}</span>
-              <meter
-                min={0}
-                max={Math.max(...stats.daily.map((x) => x.count), 1)}
-                value={d.count}
-              />
-              <b>{d.count}</b>
-            </div>
-          ))}
-        </div>
-        <p className="chart-note">
-          此处为观测条数，不是事件数；缺少日期表示当天没有标记记录。
-        </p>
-      </section>
-    </>
+    <Analytics
+      key={data.digest}
+      data={data}
+      mode={route}
+      onOpenEvent={onOpenEvent}
+    />
   );
 }

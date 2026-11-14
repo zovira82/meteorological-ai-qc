@@ -2,6 +2,7 @@ import React from "react";
 import { createRoot } from "react-dom/client";
 import Observatory from "./Observatory";
 import "./observatory.css";
+import "./visual-workspace.css";
 class ErrorBoundary extends React.Component<
   { children: React.ReactNode },
   { error: boolean }

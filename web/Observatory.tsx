@@ -1,4 +1,11 @@
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import {
+  lazy,
+  Suspense,
+  useEffect,
+  useRef,
+  useState,
+  useCallback,
+} from "react";
 import {
   Activity,
   BookOpen,
@@ -81,8 +88,10 @@ export default function Observatory() {
           api<Job[]>("agent-jobs"),
         ]);
         if (!live) return;
-        setStatus(s);
-        setJobs(j);
+        setStatus((old) =>
+          JSON.stringify(old) === JSON.stringify(s) ? old : s,
+        );
+        setJobs((old) => (JSON.stringify(old) === JSON.stringify(j) ? old : j));
         const key =
           s.state +
           "|" +
@@ -200,9 +209,16 @@ export default function Observatory() {
     setRoute(id);
     setError("");
   };
-  const latestReceipts = Object.values(
+  const allLatestReceipts = Object.values(
     Object.fromEntries(receipts.map((r) => [r.event_id, r])),
-  ).filter(
+  );
+  const openChartEvent = useCallback((id: string) => {
+    setSelected(id);
+    setRoute("work");
+    setError("");
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, []);
+  const latestReceipts = allLatestReceipts.filter(
     (r) =>
       ledgerFilter === "all" ||
       (ledgerFilter === "open"
@@ -270,7 +286,7 @@ export default function Observatory() {
                 : "连接 DeepSeek"}
           </button>
         </header>
-        <div className="page">
+        <div className={"page page-" + route}>
           <div className="page-title">
             <div>
               <h1>{nav.find((n) => n.id === route)?.title}</h1>
@@ -587,6 +603,29 @@ export default function Observatory() {
                   导出全部修订
                 </button>
               </div>
+              <div className="review-pipeline">
+                {[
+                  ["待核对", data?.events.filter((e) => !e.review).length || 0],
+                  [
+                    "待跟进",
+                    allLatestReceipts.filter(
+                      (r) => r.followup_status !== "closed",
+                    ).length,
+                  ],
+                  [
+                    "已关闭",
+                    allLatestReceipts.filter(
+                      (r) => r.followup_status === "closed",
+                    ).length,
+                  ],
+                ].map(([label, count]) => (
+                  <div key={String(label)}>
+                    <FileCheck2 size={19} />
+                    <span>{label}</span>
+                    <strong>{count}</strong>
+                  </div>
+                ))}
+              </div>
               <div className="segmented">
                 {[
                   ["all", "全部"],
@@ -654,6 +693,7 @@ export default function Observatory() {
                 route={route}
                 data={data}
                 onFull={() => load(undefined, true)}
+                onOpenEvent={openChartEvent}
                 locked={locked}
               />
             </Suspense>
