@@ -20,7 +20,7 @@ def main():
     for name in ['evaluate_web_upgrade.py','evaluate_live_ai.py','serve_acceptance.py','browser_acceptance_final.js','browser_responsive.js','browser_navigation.js','build_submission_draft.py']:
         items.append(ROOT/'scripts'/name)
     for name in ['提交材料进度.md','核心能力升级真实记录_20261114.md','演示视频分镜与讲稿.md','真实开发记录索引.md','WEB升级验收_20261114.json',
-                 'evaluation_current.json','evaluation_residual_v1.json','evaluation_residual_v2.json','evaluation_ensemble_v3.json','live_ai_evaluation.json']:
+                 '发行包复现验收_20261114.json','evaluation_current.json','evaluation_residual_v1.json','evaluation_residual_v2.json','evaluation_ensemble_v3.json','live_ai_evaluation.json']:
         items.append(ROOT/'docs'/name)
     # These small legacy snapshots are needed by the documented regression checks.
     for name in ['reports/v2_innovation/run_20261016/real_background_predictions.csv','reports/v2_innovation/run_20261016/holdout_predictions.csv',
