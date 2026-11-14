@@ -20,11 +20,11 @@ Python 3.12。新环境执行 `powershell -ExecutionPolicy Bypass -File setup_ob
 
 ## 验证
 
-`.venv\Scripts\python.exe -m pytest tests/test_native_events.py tests/test_observatory.py tests/test_events.py tests/test_web_agent.py -q -p no:cacheprovider`
+`.venv\Scripts\python.exe -m pytest tests/test_event_visuals.py tests/test_native_events.py tests/test_observatory.py tests/test_events.py tests/test_web_agent.py -q -p no:cacheprovider`
 
 `.venv\Scripts\python.exe scripts/check_native_release.py`
 
-本轮上述核心测试 14 项通过；11 个页面 AppTest 导航通过。浏览器验收记录与截图在 docs 和 output/playwright。核心测试使用隔离临时目录，模拟模型输出不作为真实模型效果。
+本轮上述核心测试 18 项通过；11 个页面 AppTest 导航通过。浏览器验收记录与截图在 docs 和 output/playwright。核心测试使用隔离临时目录，模拟模型输出不作为真实模型效果。
 
 ## 数据与版本
 
@@ -39,3 +39,8 @@ Python 3.12。新环境执行 `powershell -ExecutionPolicy Bypass -File setup_ob
 尚未完成：真实 AI 多案例评估、逐句语义/数值核验、三条完整原始 Prompt 链导出、最终讲解视频、远程评审仓库与干净新机器完整复现。跨赛事复用资格待组委会确认。
 
 赛道：https://www.boxuegu.com/matchTrack/detail/?id=10037
+## 当前界面与证据交互
+
+事件采用紧凑列表；右侧“完整分析 / 依据 / 反证与核查”保留模型保存的全部原文，不按字数截断。点击气温点可查看该时刻读数，气温与本站减邻站温差共用 UTC 时间范围。点击“定位 E…”标记结构化证据中的实际时刻，“原始 E…”打开保存的工具输出。定位只是引用范围，不等同于核验 AI 解释正确。
+
+界面视觉规范在 `app/event_theme.css`，图表与时间定位在 `app/event_visuals.py`；人工复核表单置于主面板下方。测试包含长文本末尾、全部依据、缺测断线、时间范围与原页面复核保存。

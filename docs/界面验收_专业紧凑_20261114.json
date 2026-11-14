@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-14",
+  "url": "http://127.0.0.1:18538/",
+  "direction": "专业紧凑",
+  "tests_passed": 18,
+  "browser_checks": [
+    "气温点选后读数更新",
+    "E1 引用定位",
+    "原始证据弹窗",
+    "进入下方人工复核表单",
+    "首页继续研判",
+    "900px 纵向布局无横向溢出",
+    "正式入口 1600px 截图"
+  ],
+  "full_text": "保留保存报告的完整 summary、uncertainty、全部 claims、counter_evidence 和 next_checks",
+  "screenshots": [
+    "output/playwright/dark-events.png",
+    "output/playwright/evidence-source-dialog.png",
+    "output/playwright/review-desk.png",
+    "output/playwright/workbench-900.png"
+  ],
+  "model_calls_during_ui_validation": 0
+}
