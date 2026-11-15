@@ -17,6 +17,7 @@ export type Assessment = {
   counter_evidence: string[];
   uncertainty: string;
   next_checks: string[];
+  document_impacts?: { document_id: string; scope: string; effect: string; finding: string; reasoning: string; next_check: string; if_supported: string; if_not_supported: string; evidence_ids: string[] }[];
 };
 export type Evidence = {
   tool: string;
@@ -74,6 +75,8 @@ export type Event = {
   duration_hours: number;
 };
 export type Detail = {
+  pending_documents?: number;
+  confirmed_documents?: number;
   fusion?: { summary: {selected: string; threshold: number}; rows: {time: string; model_probability: number; fusion_score: number; fusion_candidate: boolean}[] } | null;
   documents_digest?: string;
   documents_changed?: boolean;

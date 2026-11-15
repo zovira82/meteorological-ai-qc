@@ -220,11 +220,11 @@ export default function EvidencePanel({
           <b>{number(metrics.residual_shift_c)} °C</b>
         </div>
       </div>
-      <DocumentPanel key={digest + detail.event.id} digest={digest} eventId={detail.event.id} configured={configured} onChanged={onChanged} />
       <div className="segmented" aria-label="观测视图">
         {[
           ["chart", "曲线对照"],
           ["rows", "原始观测"],
+          ["attachments", "现场资料"],
           ["trend", "整段分析"],
         ].map(([id, label]) => (
           <button key={id} aria-pressed={tab === id} onClick={() => setTab(id)}>
@@ -232,8 +232,16 @@ export default function EvidencePanel({
           </button>
         ))}
       </div>
+      <DocumentPanel key={digest + detail.event.id} digest={digest} eventId={detail.event.id} configured={configured} onChanged={onChanged} open={tab==="attachments"} onOpen={()=>setTab("attachments")} onToggle={()=>setTab(tab==="attachments"?"chart":"attachments")} />
       {tab === "chart" ? (
         <>
+          <div className="signal-ribbon" aria-label="本事件算法触发情况">{Object.entries(detail.diagnostics.algorithms || {}).map(([name,value])=><div key={name}>
+            <span>{{trend:"持续偏移",hampel:"局部突刺",cusum:"累积偏差"}[name] || name}</span>
+            <div className="signal-track"><i style={{width:`${Math.min(100,value.flagged_observations/Math.max(1,Number(metrics.event_observation_count)||0)*100)}%`}}/></div>
+            <b>{value.flagged_observations}<small> 条触发</small></b>
+          </div>)}</div>
+          <p className="signal-scope">条形表示事件时段内全部观测的触发占比，各算法可重复触发。</p>
+          <div className="chart-caption"><strong>本站与邻站温度</strong><span>看异常是否同步发生</span></div>
           <SeriesChart
             observations={detail.history}
             start={detail.event.start}
@@ -258,7 +266,7 @@ export default function EvidencePanel({
             </div>
           )}
         </>
-      ) : tab === "rows" ? (
+      ) : tab === "attachments" ? null : tab === "rows" ? (
         <ObservationTable rows={detail.observations} />
       ) : (
         <>

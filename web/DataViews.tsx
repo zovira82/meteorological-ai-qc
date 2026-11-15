@@ -62,6 +62,7 @@ export default function DataViews({
   onOpenEvent: (id: string) => void;
 }) {
   const [methods, setMethods] = useState<Method[]>([]),
+    [methodTab, setMethodTab] = useState("guide"),
     [evaluation, setEvaluation] = useState<Evaluation | null>(null),
     [error, setError] = useState("");
   useEffect(() => {
@@ -86,8 +87,9 @@ export default function DataViews({
   if (route === "methods")
     return (
       <>
-        <ModelComparison />
-        <section className="panel materials">
+        <div className="method-navigation" aria-label="方法与验证分类">{[["guide","使用与原理","了解处理流程与数据要求"],["models","模型对照","比较检出效果与复核量"],["evaluation","功能验证","查看实测与运行记录"],["sources","资料来源","核对方法及原始出处"]].map(([id,title,note])=><button key={id} aria-pressed={methodTab===id} onClick={()=>setMethodTab(id)}><strong>{title}</strong><small>{note}</small></button>)}</div>
+        {methodTab==="models" && <ModelComparison />}
+        {methodTab==="guide" && <section className="panel materials">
           <h2>方法、数据与验证</h2>
           <WorkflowDiagram />
           <p>
@@ -126,8 +128,8 @@ export default function DataViews({
               事件分组不是故障真值；风险分数不是校准概率。人工反馈不会自动训练或改写检测模型。
             </p>
           </details>
-        </section>
-        <section className="panel materials">
+        </section>}
+        {methodTab==="evaluation" && <section className="panel materials">
           <h2>可复现的当前评估</h2>
           <p>
             以下为脚本实际输出。合成故障用于检验算法行为，不能当作真实故障准确率；无人工标签时不报告真实误报率。API
@@ -317,8 +319,8 @@ export default function DataViews({
           ) : (
             <p>加载评估记录…</p>
           )}
-        </section>
-        <section className="panel">
+        </section>}
+        {methodTab==="sources" && <section className="panel">
           <h2>检索资料</h2>
           <p className="muted">
             小规模资料摘要与项目方法卡。外部链接可查来源，摘要不是原文规范条款。
@@ -343,7 +345,7 @@ export default function DataViews({
               </article>
             ))}
           </div>
-        </section>
+        </section>}
       </>
     );
   if (!data)

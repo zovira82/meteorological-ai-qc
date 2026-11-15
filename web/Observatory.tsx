@@ -27,6 +27,7 @@ import AiPanel from "./AiPanel";
 import ReviewPanel from "./ReviewPanel";
 import Connection from "./Connection";
 import EventQuery from "./EventQuery";
+import ReviewJourney from "./ReviewJourney";
 const EvidencePanel = lazy(() => import("./EvidencePanel"));
 const DataViews = lazy(() => import("./DataViews"));
 const nav = [
@@ -299,7 +300,9 @@ export default function Observatory() {
                     ? "气象智核：AI驱动的气象观测质控与复核系统"
                     : route === "reviews"
                       ? "核对证据、处理待办，并保留每次修订"
-                      : "查看当前资料与方法依据"}
+                      : route === "stations" ? "先看站点空间关系，再对照同一时段的气温变化"
+                        : route === "stats" ? "从时间、站点和要素分布定位值得复核的观测"
+                        : "了解处理流程，比较模型效果，核对资料来源"}
               </p>
             </div>
             <div className="page-actions">
@@ -426,8 +429,8 @@ export default function Observatory() {
                       </div>
                     ))}
                   </div>
-                  <div className="work-toolbar">
-                    <span>发现异常 → 对照证据 → AI 调查 → 人工复核</span>
+                  <details className="work-toolbar advanced-tools">
+                    <summary><Settings2 size={15}/> 补充筛查与数据导出</summary>
                     <div>
                       <button
                         disabled={locked || !!data.trend_scan}
@@ -443,7 +446,7 @@ export default function Observatory() {
                         导出检测结果
                       </a>
                     </div>
-                  </div>
+                  </details>
                   {data.fusion_scan && <p className="scan-note">候选融合模型标记 {data.fusion_scan.candidate_rows} 条。{data.fusion_scan.note}选中事件后可查看分数对照。</p>}
                   {data.trend_scan && (
                     <p className="scan-note">
@@ -452,6 +455,7 @@ export default function Observatory() {
                     </p>
                   )}
                   <EventQuery key={data.digest} digest={data.digest} configured={status.ai_configured} onSelect={id => { setSelected(id); setFilter("all"); setQuery(""); setPage(0); }} />
+                  {detail && <ReviewJourney detail={detail} running={!!activeJob && ["queued","running"].includes(activeJob.state)} onRun={()=>void investigate()}/>}
                   <div className="work-grid">
                     <section className="panel queue">
                       <div className="panel-heading">

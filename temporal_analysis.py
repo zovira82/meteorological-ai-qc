@@ -91,6 +91,7 @@ def event_diagnostics(frame, event):
     parts = [g.iloc[sorted(set([0,len(g)-1]+list(range(0,len(g),max(1,len(g)//120)))))] for _,g in neighbors.groupby('station_id')]
     sample = pd.concat(parts) if parts else neighbors
     metrics = {
+        'event_observation_count':len(during),
         'baseline_count':len(baseline), 'event_valid_pairs':len(observed),
         'baseline_residual_median_c':round(median,4) if median is not None else None,
         'event_residual_median_c':round(float(observed.median()),4) if len(observed) else None,

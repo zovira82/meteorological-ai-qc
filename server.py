@@ -151,6 +151,8 @@ class Handler(SimpleHTTPRequestHandler):
                 detail=event_detail(s,q.get('id'))
                 docs=multimodal.confirmed_evidence(s['digest'],q.get('id'))
                 detail['documents_digest']=multimodal.evidence_digest(docs)
+                detail['confirmed_documents']=len(docs)
+                detail['pending_documents']=sum(r['state'] in ('draft','queued','running') for r in multimodal.records(s['digest'],q.get('id')))
                 detail['documents_changed']=bool(detail['report'] and detail['report'].get('documents_digest',multimodal.evidence_digest([]))!=detail['documents_digest'])
                 return self.send(detail)
             if url.path=='/api/event-export':

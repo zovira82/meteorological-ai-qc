@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { FileImage, Upload, CheckCircle2 } from "lucide-react";
+import { FileImage, Upload, CheckCircle2, ScanEye, FileCheck2, ArrowRight } from "lucide-react";
 import { api } from "./api";
 
 type Fields = Record<string, string>;
@@ -14,13 +14,14 @@ const labels: [string, string][] = [
 ];
 const states: Record<string, string> = { queued: "等待识别", running: "识别中", draft: "待核对", confirmed: "已纳入证据", revoked: "已移出证据", error: "识别失败" };
 
-export default function DocumentPanel({ digest, eventId, configured, onChanged }: {
+export default function DocumentPanel({ digest, eventId, configured, onChanged, open, onOpen, onToggle }: {
   digest: string; eventId: string; configured: boolean; onChanged: () => void;
+  open: boolean; onOpen: () => void; onToggle: () => void;
 }) {
   const [items, setItems] = useState<Document[]>([]), [selected, setSelected] = useState(""),
     [fields, setFields] = useState<Fields>({}), [reviewer, setReviewer] = useState(""),
     [relation, setRelation] = useState(""), [busy, setBusy] = useState(false),
-    [error, setError] = useState(""), [notice, setNotice] = useState(""), [open, setOpen] = useState(false);
+    [error, setError] = useState(""), [notice, setNotice] = useState("");
   const file = useRef<HTMLInputElement>(null);
   const item = items.find(x => x.id === selected);
   const signature = item ? `${item.id}:${item.state}:${item.revision}` : "";
@@ -52,7 +53,7 @@ export default function DocumentPanel({ digest, eventId, configured, onChanged }
   async function upload(raw: File) {
     setError(""); setNotice("");
     if (raw.size > 8 * 1024 * 1024) { setError("图片不得超过 8MB"); return; }
-    setBusy(true); setOpen(true);
+    setBusy(true); onOpen();
     try {
       const encoded = await new Promise<string>((resolve, reject) => {
         const reader = new FileReader(); reader.onload = () => resolve(String(reader.result).split(",")[1]);
@@ -60,6 +61,7 @@ export default function DocumentPanel({ digest, eventId, configured, onChanged }
       });
       const record = await api<Document>("document-upload", { ...base, image_base64: encoded, filename: raw.name });
       setItems(old => [...old, record]); setSelected(record.id);
+      onChanged();
     } catch (e) { setError((e as Error).message); } finally { setBusy(false); }
   }
   async function update(action: string) {
@@ -73,9 +75,11 @@ export default function DocumentPanel({ digest, eventId, configured, onChanged }
     } catch (e) { setError((e as Error).message); } finally { setBusy(false); }
   }
   const imageUrl = item ? `/api/document-image?event_id=${encodeURIComponent(eventId)}&id=${item.id}` : "";
+  const simulated = /模拟|AI生成|非真实/.test(JSON.stringify(fields));
+  const isDocument = fields.image_kind === "文档";
   return <div className="document-panel">
     <div className="document-heading">
-      <button className="document-toggle" aria-expanded={open} onClick={() => setOpen(!open)}><FileImage size={17} /> 现场照片与检测单 <span className="tag">{items.filter(x => x.state === "confirmed").length} 份已确认</span></button>
+      <button className="document-toggle" aria-expanded={open} onClick={onToggle}><FileImage size={17} /> 现场照片与检测单 <span className="tag">{items.filter(x => x.state === "confirmed").length} 份已确认</span></button>
       <button disabled={!configured || busy || running || items.length >= 12} onClick={() => file.current?.click()}><Upload size={15} /> 上传图片</button>
       <input ref={file} hidden type="file" accept="image/png,image/jpeg" onChange={e => { const raw = e.target.files?.[0]; e.target.value = ""; if (raw) void upload(raw); }} />
     </div>
@@ -87,11 +91,20 @@ export default function DocumentPanel({ digest, eventId, configured, onChanged }
         <a href={imageUrl} target="_blank" rel="noreferrer" className="document-preview" title="打开原图核对"><img src={imageUrl} alt={`原始资料：${item.filename}`} /><span>打开原图</span></a>
         <div className="document-fields">
           {["queued", "running"].includes(item.state) ? <p role="status">正在识别记录。可以继续查看观测曲线或切换页面。</p> : item.state === "error" ? <><p className="error">{item.error}</p><button disabled={busy} onClick={() => void update("retry")}>重新识别</button></> : <>
-            {labels.map(([key, label]) => <label key={key}>{label}{["observed_text", "maintenance", "uncertainty", "visible_findings", "possible_impacts", "recommended_checks"].includes(key) ? <textarea rows={2} maxLength={2500} value={fields[key] || ""} onChange={e => setFields(old => ({ ...old, [key]: e.target.value }))} /> : <input maxLength={2500} value={fields[key] || ""} onChange={e => setFields(old => ({ ...old, [key]: e.target.value }))} />}</label>)}
+            <div className="document-stage" role="status"><ScanEye size={16}/><span>已识别</span><ArrowRight size={13}/><FileCheck2 size={16}/><strong>{item.state === "confirmed" ? "已纳入 · 重新调查后生效" : "待核对 · 尚未用于研判"}</strong></div>
+            <div className="document-reading">
+              <div className="document-meta"><span>{fields.image_kind || "图片资料"}</span>{simulated && <span className="simulation-label">模拟示例</span>}<span>{fields.equipment || "设备待核对"}</span></div>
+              <dl><div><dt>站点</dt><dd>{fields.station || "图片未注明"}</dd></div><div><dt>时间</dt><dd>{fields.record_time || "图片未注明"}</dd></div></dl>
+              <h4>{isDocument ? "记录中的关键信息" : "画面中的可见现象"}</h4>
+              <p>{(isDocument ? fields.maintenance || fields.observed_text : fields.visible_findings || fields.observed_text) || "请展开识别内容核对"}</p>
+            </div>
+            <details className="document-edit"><summary>核对或修正完整识别内容</summary>
+              {labels.map(([key, label]) => <label key={key}>{label}<textarea rows={key === "observed_text" ? 4 : 2} maxLength={2500} value={fields[key] || ""} onChange={e => setFields(old => ({ ...old, [key]: e.target.value }))} /></label>)}
+            </details>
             <label>资料与当前事件的关联<textarea rows={2} maxLength={1000} placeholder="核对站点、时段和时区；不一致、时间不明或模拟资料请注明" value={relation} onChange={e => setRelation(e.target.value)} /></label>
             <label>核对人<input maxLength={100} value={reviewer} onChange={e => setReviewer(e.target.value)} /></label>
             <div className="document-actions"><button className="primary" disabled={busy || !reviewer.trim() || relation.trim().length < 5} onClick={() => void update("confirm")}><CheckCircle2 size={15} /> 确认并纳入证据</button>{item.state === "confirmed" && <button disabled={busy} onClick={() => void update("revoke")}>移出证据</button>}</div>
-            <small className="muted">这是事后补充资料；确认可见事实与关联，不代表已验证故障成因。图片与确认版本保存在本机。</small>
+            <small className="muted">核对后纳入，再点击右侧“重新调查”查看资料对判断的作用。原图和修订记录保存在本机。</small>
           </>}
         </div>
       </div>}

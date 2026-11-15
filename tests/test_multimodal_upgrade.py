@@ -73,6 +73,24 @@ def test_document_tool_required_and_cached():
     assert one['documents'][0]['fields']['document_type']=='模拟记录'
 
 
+def test_document_impacts_require_real_refs_scope_and_complete_coverage():
+    from agent import validate_document_impacts
+    docs=[{'document_id':'photo-1','fields':fields()}]
+    evidence={'E1':{'tool':'inspect_observation','result':{}},
+              'E2':{'tool':'inspect_documents','result':{'documents':docs}}}
+    impact=dict(document_id='photo-1',scope='模拟演示',effect='缩小排查范围',finding='记载接线核查',
+                reasoning='在模拟场景中，若记录属实，先查复测差异',next_check='对照参考仪器复测',
+                if_supported='差异持续则检查校准',if_not_supported='差异消失则查间歇问题',evidence_ids=['E1','E2'])
+    assert validate_document_impacts({'document_impacts':[impact]},docs,evidence)==[impact]
+    for changed in ({'scope':'实际复核'},{'document_id':'invented'},{'evidence_ids':['E1']},
+                    {'evidence_ids':['E2']},{'evidence_ids':['E9']},{'next_check':''},{'next_check':'偏差超过1°C即维修'}):
+        with pytest.raises(ValueError):validate_document_impacts({'document_impacts':[{**impact,**changed}]},docs,evidence)
+    with pytest.raises(ValueError):validate_document_impacts({},docs,evidence)
+    with pytest.raises(ValueError):validate_document_impacts({'document_impacts':[impact,impact]},docs,evidence)
+    with pytest.raises(ValueError):validate_document_impacts({'document_impacts':[impact]},[],evidence)
+    assert validate_document_impacts({},[],{})==[]
+
+
 def test_lossless_compaction_and_size():
     rows=[dict(time=f'2026-01-01T{i:02}:00Z',temp_c=i,neighbor_temp_v2=None) for i in range(20)]
     packed=compact(rows)
