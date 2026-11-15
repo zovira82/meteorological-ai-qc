@@ -26,6 +26,7 @@ import HomeGlobe, { homeArchive, homeFeatures } from "./HomeGlobe";
 import AiPanel from "./AiPanel";
 import ReviewPanel from "./ReviewPanel";
 import Connection from "./Connection";
+import EventQuery from "./EventQuery";
 const EvidencePanel = lazy(() => import("./EvidencePanel"));
 const DataViews = lazy(() => import("./DataViews"));
 const nav = [
@@ -448,6 +449,7 @@ export default function Observatory() {
                       {data.trend_scan.note}
                     </p>
                   )}
+                  <EventQuery key={data.digest} digest={data.digest} configured={status.ai_configured} onSelect={id => { setSelected(id); setFilter("all"); setQuery(""); setPage(0); }} />
                   <div className="work-grid">
                     <section className="panel queue">
                       <div className="panel-heading">
@@ -534,6 +536,9 @@ export default function Observatory() {
                             key={detail.event.id}
                             detail={detail}
                             focus={focus}
+                            digest={data.digest}
+                            configured={status.ai_configured}
+                            onChanged={() => void refresh()}
                             onClear={() => setFocus(null)}
                           />
                         </Suspense>

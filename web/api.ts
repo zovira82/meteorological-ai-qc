@@ -21,6 +21,7 @@ export const number = (value: unknown) =>
     ? value.toLocaleString("zh-CN", { maximumFractionDigits: 2 })
     : "—";
 export const toolNames: Record<string, string> = {
+  inspect_documents: "人工核对的图片资料",
   inspect_event_trend: "整段趋势与邻站",
   inspect_event: "事件范围",
   inspect_observation: "观测与规则",

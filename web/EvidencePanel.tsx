@@ -13,6 +13,7 @@ import {
 } from "recharts";
 import type { Detail, Observation } from "./types";
 import { number, time, toolNames } from "./api";
+import DocumentPanel from "./DocumentPanel";
 
 export function ObservationTable({ rows }: { rows: Observation[] }) {
   return (
@@ -174,10 +175,16 @@ export default function EvidencePanel({
   detail,
   focus,
   onClear,
+  digest,
+  configured,
+  onChanged,
 }: {
   detail: Detail;
   focus: string | null;
   onClear: () => void;
+  digest: string;
+  configured: boolean;
+  onChanged: () => void;
 }) {
   const [tab, setTab] = useState("chart"),
     [point, setPoint] = useState<Observation | null>(null);
@@ -308,6 +315,7 @@ export default function EvidencePanel({
           )}
         </>
       )}
+      <DocumentPanel key={digest + detail.event.id} digest={digest} eventId={detail.event.id} configured={configured} onChanged={onChanged} />
       {item && (
         <div className="evidence-focus" aria-live="polite">
           <div className="panel-heading">

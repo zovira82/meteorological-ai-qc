@@ -27,6 +27,7 @@ export default function AiPanel({
           {running ? "调查中" : result ? result.priority + "优先级" : "待调查"}
         </span>
       </div>
+      {detail.documents_changed && <p className="document-stale" role="status">图片资料已更新。当前报告使用的是旧版证据，请重新调查后再核对结论。</p>}
       <div className="segmented" aria-label="AI 报告视图">
         {[
           ["analysis", "完整分析"],
@@ -103,9 +104,10 @@ export default function AiPanel({
         <div className="progress" role="status">
           <p>
             {job?.cancel_requested
-              ? "取消已请求；当前模型请求返回后停止"
+              ? "正在停止模型响应"
               : job?.stage || "等待开始"}{" "}
             · 第 {job?.round || 0} 轮
+            {!!job?.received_chars && <small> · 已接收 {job.received_chars.toLocaleString()} 字符，完成核验后展示结论</small>}
           </p>
           {Object.entries(toolNames).map(([id, name]) => (
             <div key={id}>

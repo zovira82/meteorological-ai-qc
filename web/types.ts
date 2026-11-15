@@ -74,6 +74,8 @@ export type Event = {
   duration_hours: number;
 };
 export type Detail = {
+  documents_digest?: string;
+  documents_changed?: boolean;
   event: Event;
   history: Observation[];
   observations: Observation[];
@@ -120,4 +122,5 @@ export type Job = {
   stage?: string;
   round?: number;
   cancel_requested?: boolean;
+  received_chars?: number;
 };
