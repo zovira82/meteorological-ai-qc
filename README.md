@@ -42,7 +42,7 @@
 
 ```powershell
 npm.cmd run build
-.\.venv\Scripts\python.exe -m pytest tests/test_multimodal_upgrade.py tests/test_analytics.py tests/test_upgrade.py tests/test_event_visuals.py tests/test_native_events.py tests/test_observatory.py tests/test_events.py tests/test_web_agent.py tests/test_v6_console_engine.py -q -p no:cacheprovider
+.\.venv\Scripts\python.exe -m pytest tests/test_fusion_scene.py tests/test_multimodal_upgrade.py tests/test_analytics.py tests/test_upgrade.py tests/test_event_visuals.py tests/test_native_events.py tests/test_observatory.py tests/test_events.py tests/test_web_agent.py tests/test_v6_console_engine.py -q -p no:cacheprovider
 .\.venv\Scripts\python.exe scripts/evaluate_web_upgrade.py --seed-base 202611440
 ```
 
@@ -73,10 +73,21 @@ npm.cmd run build
 
 视频要求以当前WEB赛道发布页为准：5–8分钟、MP4、至少1080p、普通话，包含项目介绍、核心操作和AI技术亮点。三条Prompt链、至少两分钟开发聊天展示不是该页面明确列出的硬性条件。
 
+
+## 候选模型与现场照片（2026-11-15）
+
+智能质检点击“融合模型对照”，使用固定候选模型计算当前观测，并在事件曲线下方查看分数对照。该功能保留原队列、原模型分数和原始观测；旧 AI 报告也不会被重写。方法与验证页展示六种方案的真实实验结果。
+
+新增候选分支使用同一套因果时空特征，对比随机森林、极端随机树、直方图梯度提升、三层 MLP、验证集加权融合和逻辑回归二层融合。2023—2024 年训练，2025 上半年学习融合，后半年选择阈值及方案，再固定评估 2026 年。2026 背景曾用于其他实验，因此不是未见盲测；未注入记录也不是已核验正常真值。当前候选为二层融合，不宣称复杂模型必然更好。
+
+“现场照片与检测单”移到事件曲线上方，按钮为“上传图片”。AI 将现场可见事实、文档记载、可能影响和核查建议分开；站点、时间缺失时保持为空。人工核对后才参与新一轮调查，模拟标记不能删除。支持现场图片不代表已训练专用视觉缺陷检测器。
+
+可复现实验：`python scripts/compare_candidate_models.py` 和 `python scripts/check_fusion_stability.py`。两者需要原始四站归档（不随最小运行包提供）；已有结果不会被覆盖。日常运行及融合推理只需要包内冻结候选模型。实验过程、来源及结果见 `docs/模型升级与视觉取证_20261115.md`。
+
 ## 评审仓库
 
 仓库地址：https://github.com/zovira82/meteorological-ai-qc
 
-主技术文档：[技术方案 PDF](提交材料/气象智核-技术方案.pdf)（29页）；补充操作资料：[系统界面与操作说明](提交材料/气象智核-系统界面与操作说明.pdf)（19页）。完整主流程可在本机运行；127.0.0.1不是公网演示地址。
+主技术文档：[技术方案 PDF](提交材料/气象智核-技术方案.pdf)（30页）。完整主流程可在本机运行；127.0.0.1不是公网演示地址。
 
-本仓库保留原项目真实提交，新增发布提交仅记录当前版本整理。`data/web_demo`及固定模型支持演示和上传分析。完整历史归档不随仓库发布，首页130,359条为已校验归档的历史概况，不代表仓库包含全部原始数据。
+完整历史归档不随仓库发布，首页130,359条为已校验归档的历史概况，不代表仓库包含全部原始数据。新增候选模型推理可直接运行；重新训练须具备README说明的历史归档。
