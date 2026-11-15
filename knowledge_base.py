@@ -1,5 +1,6 @@
 """Small, attributable retrieval corpus; summaries are not verbatim standards."""
 import hashlib
+from functools import lru_cache
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
@@ -29,11 +30,29 @@ def corpus(methods):
     return rows
 
 
-def search(query, methods, limit=4):
+@lru_cache(maxsize=8)
+def index(methods):
     rows=corpus(methods)
     vector=TfidfVectorizer(analyzer='char',ngram_range=(1,3))
     matrix=vector.fit_transform([r['title']+r['text'] for r in rows])
-    scores=cosine_similarity(vector.transform([str(query)[:500]]),matrix)[0]
+    return rows,vector,matrix
+
+
+def search(query, methods, limit=4):
+    rows,vector,matrix=index(tuple(tuple(m) for m in methods))
+    original=str(query)[:500].strip()
+    expansions=[]
+    for aliases,terms in [
+        (('stuck','卡住','不变'),'卡死 连续重复 观测精度'),
+        (('drift','漂移'),'缓慢漂移 残差 时间趋势'),
+        (('neighbor','邻站'),'附近观测 天气形势 站点环境'),
+        (('missing','缺测'),'缺测 有效观测数量 完整性'),
+        (('probability','概率'),'随机森林分数 校准 设备故障概率'),
+        (('maintenance','维护','校准'),'人工复核 设备维护日志 原值保留')]:
+        if any(x in original.lower() for x in aliases):expansions.append(terms)
+    expanded=' '.join([original]+expansions)
+    scores=cosine_similarity(vector.transform([expanded]),matrix)[0]
     selected=[dict(rows[i],relevance=round(float(scores[i]),4)) for i in scores.argsort()[::-1] if scores[i]>=0.08][:limit]
-    return {'source':'可溯源资料摘要与项目方法卡 v2','items':selected,'matched':bool(selected),
+    return {'source':'可溯源资料摘要与项目方法卡 v3','items':selected,'matched':bool(selected),
+            'query':original,'expanded_query':expanded,'retrieval':'cached character TF-IDF with domain synonym expansion',
             'limitation':'仅为小规模资料检索；无匹配时不强行返回文档，未验证语义蕴含。'}

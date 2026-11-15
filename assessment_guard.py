@@ -15,10 +15,10 @@ def measurement_catalog(evidence):
 
 
 def metric_unit(metric):
-    return '°C/h' if metric.endswith('_c_per_hour') else '°C' if metric.endswith('_c') else 'h' if metric.endswith('_hours') else 'score' if metric.endswith('_score') or metric in ('model_probability','support_index') else 'count'
+    return '°C/h' if metric.endswith('_c_per_hour') else '°C' if metric.endswith('_c') else 'h' if metric.endswith('_hours') or metric=='hours' else 'score' if metric.endswith('_score') or metric in ('model_probability','support_index') else 'count'
 
 
-def validate_measurements(result, evidence):
+def validate_measurements(result, evidence, strict=False):
     checked=[]
     for claim in result.get('claims',[]):
         for item in claim.get('measurements',[]):
@@ -38,6 +38,13 @@ def validate_measurements(result, evidence):
     warnings=[]
     for i,claim in enumerate(result.get('claims',[]),1):
         if re.search(r'\d+(?:\.\d+)?\s*(?:°C|℃|小时|条|%)',claim.get('statement','')) and not claim.get('measurements'):
+            if strict:raise ValueError(f'第 {i} 条定量判断缺少 measurements；请引用可核验字段，或改为不含未经核验数字的描述')
             warnings.append(f'第 {i} 条包含数值但未提供可自动核验的结构化测量，需人工核对。')
+        if strict:
+            for raw,unit in re.findall(r'(?<![\dA-Za-z])([-−+]?\d+(?:\.\d+)?)\s*(°C/h|°C|℃|小时|h\b|条)',claim.get('statement','')):
+                normalized={'℃':'°C','小时':'h','条':'count'}.get(unit,unit)
+                value=float(raw.replace('−','-'))
+                if not any(m.get('unit')==normalized and abs(m['value']-value)<=.051 for m in claim.get('measurements',[])):
+                    raise ValueError(f'第 {i} 条文字中的 {raw}{unit} 没有对应的已核验数值，请补充字段或修正表述')
     return {'checked_measurements':checked,'warnings':warnings,'semantic_support':'requires_human_review',
             'scope':'仅核验显式数值字段和单位；不证明自然语言推断、故障原因或全部数值正确。'}

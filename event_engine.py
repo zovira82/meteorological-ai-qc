@@ -124,6 +124,11 @@ def _save_review(session, payload):
         allowed={'OBS','TREND'} | set((report or {}).get('evidence',{}))
         if not isinstance(refs,list) or not refs or not all(isinstance(x,str) and x in allowed for x in refs):
             raise ValueError('请至少选择一项本次实际核对的有效证据')
+        if report and any(x in report.get('evidence',{}) for x in refs):
+            from multimodal import confirmed_evidence,evidence_digest
+            current=evidence_digest(confirmed_evidence(session['digest'],payload['event_id']))
+            if report.get('documents_digest',evidence_digest([]))!=current:
+                raise ValueError('图片资料已变更，请重新调查后引用 AI 证据，或仅依据原始观测进行人工复核')
         disagreement=str(payload.get('disagreement_reason','')).strip()
         if payload.get('agrees_with_ai') is False and len(disagreement)<5:raise ValueError('请说明与 AI 存在分歧的具体原因')
         state=payload.get('followup_status','open')

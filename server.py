@@ -21,6 +21,7 @@ from connection_store import save_connection, load_connection, forget_connection
 from event_engine import discover, event_list, event_detail, save_review, reviews as event_reviews
 POOL=ThreadPoolExecutor(max_workers=1)
 AI_POOL=ThreadPoolExecutor(max_workers=1)
+VISION_POOL=ThreadPoolExecutor(max_workers=1)
 SESSIONS={}
 LOCK=threading.RLock()
 DEMO=None
@@ -60,7 +61,8 @@ class Handler(SimpleHTTPRequestHandler):
     def __init__(self,*args,**kwargs): super().__init__(*args,directory=str(ROOT/'dist'),**kwargs)
     def session(self):
         cookies=SimpleCookie(self.headers.get('Cookie',''))
-        sid=cookies['observatory'].value if 'observatory' in cookies else ''
+        self.cookie_name='observatory_'+str(self.server.server_port)
+        sid=cookies[self.cookie_name].value if self.cookie_name in cookies else ''
         with LOCK:
             if sid not in SESSIONS:
                 sid=uuid.uuid4().hex; SESSIONS[sid]={'state':'empty'}
@@ -70,7 +72,7 @@ class Handler(SimpleHTTPRequestHandler):
         body=data if isinstance(data,bytes) else json.dumps(data,ensure_ascii=False,allow_nan=False).encode()
         self.send_response(status);self.send_header('Content-Type',mime);self.send_header('Content-Length',str(len(body)))
         self.send_header('Cache-Control','no-store');self.send_header('X-Content-Type-Options','nosniff')
-        self.send_header('Set-Cookie',f'observatory={self.sid}; HttpOnly; SameSite=Strict; Path=/')
+        self.send_header('Set-Cookie',f'{self.cookie_name}={self.sid}; HttpOnly; SameSite=Strict; Path=/')
         if filename:self.send_header('Content-Disposition',f'attachment; filename="{filename}"')
         self.end_headers();self.wfile.write(body)
     def do_GET(self):
@@ -97,13 +99,21 @@ class Handler(SimpleHTTPRequestHandler):
                 return self.send(result)
             if url.path=='/api/demo-observations':return self.send((ROOT/'data/web_demo/observations.csv').read_bytes(),mime='text/csv; charset=utf-8',filename='historical_observations.csv')
             if url.path=='/api/agent-jobs':return self.send([
-                {**{k:j.get(k) for k in ('id','event_id','state','error','stage','round','cancel_requested')},
+                {**{k:j.get(k) for k in ('id','event_id','state','error','stage','round','cancel_requested','received_chars')},
                  'trace':[{'tool':t['tool'],'arguments':{},'result':{}} for t in j.get('trace',[])]}
                 for j in s.get('ai_jobs',[]) if j.get('digest')==s.get('digest')])
             if url.path=='/api/template':return self.send(sample_csv(),mime='text/csv; charset=utf-8',filename='synthetic_format_example.csv')
             if url.path=='/api/reviews':return self.send([r for r in read_receipts() if r['versions']['data_sha256']==s.get('digest')])
             if s.get('state')!='ready':return self.send({'error':'请先载入数据。'},409)
             df=s['frame'];view=df
+            if url.path in ('/api/documents','/api/document-image'):
+                import multimodal
+                eid=q.get('event_id','')
+                if not any(e['id']==eid for e in s['events']):raise ValueError('事件不存在')
+                if url.path=='/api/documents':
+                    return self.send(multimodal.records(s['digest'],eid))
+                record=multimodal.get(s['digest'],eid,q.get('id',''))
+                return self.send(multimodal.image_path(record).read_bytes(),mime=record['mime'])
             if url.path=='/api/analytics':
                 from analytics import visual_summary
                 key=(s.get('digest'),str(s.get('trend_scan')),tuple(sorted(q.items())))
@@ -133,7 +143,13 @@ class Handler(SimpleHTTPRequestHandler):
                     'label':s['label'],'trend_scan':s.get('trend_scan'),'start':df.time.min().isoformat(),'end':df.time.max().isoformat(),
                     'stations':[{'id':x,'name':NAMES.get(x,x)} for x in df.station_id.unique()],
                     'feedback':{'reviews':len(feedback),'compared':len(opinions),'disagreements':sum(not r['agrees_with_ai'] for r in opinions)}})
-            if url.path=='/api/event':return self.send(event_detail(s,q.get('id')))
+            if url.path=='/api/event':
+                import multimodal
+                detail=event_detail(s,q.get('id'))
+                docs=multimodal.confirmed_evidence(s['digest'],q.get('id'))
+                detail['documents_digest']=multimodal.evidence_digest(docs)
+                detail['documents_changed']=bool(detail['report'] and detail['report'].get('documents_digest',multimodal.evidence_digest([]))!=detail['documents_digest'])
+                return self.send(detail)
             if url.path=='/api/event-export':
                 items=event_list(s)
                 export=[{'event_id':e['id'],'station':e['station'],'start_utc':e['start'],'end_utc':e['end'],
@@ -180,6 +196,54 @@ class Handler(SimpleHTTPRequestHandler):
         if length>20*1024*1024:return self.send({'error':'文件不得超过20MB'},413)
         body=self.rfile.read(length)
         try:
+            if self.path=='/api/event-query':
+                if s.get('state')!='ready':raise ValueError('请先载入观测')
+                data=json.loads(body)
+                if data.get('digest')!=s['digest']:raise ValueError('资料已变更，请重新查询')
+                cfg=config();key=s.get('api_key') or cfg['DEEPSEEK_API_KEY']
+                if not key:raise ValueError('请先在模型连接中配置 DeepSeek')
+                with LOCK:
+                    if s.get('query_running'):raise ValueError('上一条查询正在解析，请稍候')
+                    s['query_running']=True
+                    source=s['frame'];digest=s['digest']
+                    row_ids={e['id']:e['row_ids'] for e in s['events']}
+                    events=[dict(e,row_ids=row_ids[e['id']]) for e in event_list(s)]
+                try:
+                    from event_query import ask
+                    answer=ask(data.get('query'),events,source,key,s.get('ai_model') or cfg['DEEPSEEK_MODEL'] or 'deepseek-flash')
+                    answer['digest']=digest
+                    return self.send(answer)
+                finally:s['query_running']=False
+            if self.path in ('/api/document-upload','/api/document-confirm','/api/document-revoke','/api/document-retry'):
+                import multimodal
+                if s.get('state')!='ready':raise ValueError('请先载入观测')
+                data=json.loads(body)
+                if data.get('digest')!=s['digest']:raise ValueError('数据已更换，请重新打开事件')
+                event=next((e for e in s['events'] if e['id']==data.get('event_id')),None)
+                if not event:raise ValueError('事件不存在')
+                cfg=config();key=s.get('api_key') or cfg['DEEPSEEK_API_KEY'];model=s.get('ai_model') or cfg['DEEPSEEK_MODEL'] or 'deepseek-flash'
+                if self.path in ('/api/document-upload','/api/document-retry'):
+                    if not key:raise ValueError('请先连接支持图片输入的 DeepSeek 模型')
+                    with LOCK:
+                        if any(r['state'] in ('queued','running') for r in multimodal.records(s['digest'],event['id'])):raise ValueError('当前事件已有图片正在识别')
+                        if self.path=='/api/document-upload':
+                            record=multimodal.prepare_upload(data.get('image_base64'),s['digest'],event['id'],data.get('filename','图片'))
+                        else:
+                            record=multimodal.get(s['digest'],event['id'],data.get('id'))
+                            if record['state']!='error':raise ValueError('仅失败的识别可重试')
+                            record.update(state='queued',error=None);multimodal.save(record)
+                        VISION_POOL.submit(multimodal.extract,record,key,model)
+                    return self.send(record,202)
+                with LOCK:
+                    if any(j['state'] in ('running','queued') for j in s.get('ai_jobs',[])):raise ValueError('请等待或停止当前 AI 调查，再修改资料证据')
+                    record=multimodal.get(s['digest'],event['id'],data.get('id'))
+                    if data.get('revision')!=record['revision']:raise ValueError('资料已更新，请刷新后核对')
+                    if self.path=='/api/document-confirm':
+                        record=multimodal.confirm(record,data.get('fields'),data.get('reviewer'),data.get('relation_note'),event)
+                    else:
+                        if record['state']!='confirmed':raise ValueError('此资料尚未纳入证据')
+                        record.update(state='revoked',revision=record['revision']+1,revoked_at=multimodal.now());multimodal.save(record)
+                return self.send(record)
             if self.path=='/api/trend-scan':
                 if s.get('state')!='ready':raise ValueError('请先载入观测')
                 if any(j['state'] in ('running','queued') for j in s.get('ai_jobs',[])):raise ValueError('请等待或取消调查后再执行补充筛查')
@@ -224,6 +288,8 @@ class Handler(SimpleHTTPRequestHandler):
                         job=dict(id=uuid.uuid4().hex,event_id=eid,row_id=event['representative'],digest=s['digest'],state='queued',trace=[])
                         jobs.append(job)
                         snapshot={k:s.get(k) for k in ('frame','digest','api_key','ai_model')};snapshot['event']=event
+                        from multimodal import confirmed_evidence
+                        snapshot['documents']=confirmed_evidence(s['digest'],eid)
                         def work(j=job,source=snapshot):
                             with LOCK:
                                 if j['state']=='cancelled':return
@@ -292,6 +358,8 @@ class Handler(SimpleHTTPRequestHandler):
             self.send({'error':'接口不存在'},404)
         except (ValueError,KeyError,TypeError) as e:self.send({'error':str(e)},400)
 if __name__=='__main__':
+    from multimodal import recover_interrupted
+    recover_interrupted()
     parser=argparse.ArgumentParser();parser.add_argument('--port',type=int,default=18539);parser.add_argument('--open',action='store_true');args=parser.parse_args()
     server=ThreadingHTTPServer(('127.0.0.1',args.port),Handler)
     (ROOT/'tmp'/'web.pid').write_text(str(__import__('os').getpid()))
