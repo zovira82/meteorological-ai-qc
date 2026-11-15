@@ -1,6 +1,6 @@
 {
   "pages": 29,
-  "figures": 30,
+  "figures": 31,
   "printed_toc": {
     "摘要": 3,
     "一、研究背景与系统定位": 3,
@@ -32,7 +32,7 @@
     "七、参考文献": 28,
     "八、AI协同开发过程": 29
   },
-  "pdf_sha256": "28feccecd305ecd2990a1eb5729f6bcebf32ad8cec84bffc0716684026ebfa8e",
+  "pdf_sha256": "4586c77f7aa93a14493bae3257d4b5f4ce6b31928ac6508ee0fb2e55f8e4f092",
   "reference_sha256": "f622dfe4d993138a9646beccd23b32d4038ba0c93f927fc33b7cdbf8ae4a4368",
   "original_package_parts_preserved": 56,
   "note": "Word源与PDF配套；保留原纸张、字体和图注风格。当前原稿与PDF图片已逐页检查。"

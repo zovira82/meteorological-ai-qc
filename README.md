@@ -16,7 +16,7 @@
 3. 智能质检选择事件；切换“原始观测 / 整段分析”，查看本站和邻站曲线、残差及三个补充算法的证据。
 4. 可点击“多算法补充筛查”，执行残差持续性、Hampel 和双向 CUSUM。新增的是待复核线索，不是故障标签。
 5. 模型连接中配置 DeepSeek，可勾选 Windows 本机加密记住。密钥不进入 Git、报告或浏览器存储；保存设置本身不调用模型。
-6. 点击 AI 调查；查看完整分析、全部依据、反证与核查。引用按钮展开实际工具结果。停止操作在当前 API 请求返回后生效。
+6. 点击 AI 调查；查看完整分析、全部依据、反证与核查。引用按钮展开实际工具结果。响应以流式接收，收到下一段响应时检查停止请求；网络阻塞受读取超时约束。
 7. 人工复核选择至少一项实际核对证据，填写结论、复核人和依据；有分歧时填写原因。待跟进事项需负责人及日期，关闭需核查结果。
 8. 保存后到“异常复核”查看待办，回到事件追加修订；导出回执、检测结果与事件清单。原始观测不改写。
 
@@ -42,7 +42,7 @@
 
 ```powershell
 npm.cmd run build
-.\.venv\Scripts\python.exe -m pytest tests/test_analytics.py tests/test_upgrade.py tests/test_event_visuals.py tests/test_native_events.py tests/test_observatory.py tests/test_events.py tests/test_web_agent.py tests/test_v6_console_engine.py -q -p no:cacheprovider
+.\.venv\Scripts\python.exe -m pytest tests/test_multimodal_upgrade.py tests/test_analytics.py tests/test_upgrade.py tests/test_event_visuals.py tests/test_native_events.py tests/test_observatory.py tests/test_events.py tests/test_web_agent.py tests/test_v6_console_engine.py -q -p no:cacheprovider
 .\.venv\Scripts\python.exe scripts/evaluate_web_upgrade.py --seed-base 202611440
 ```
 
@@ -56,15 +56,27 @@ npm.cmd run build
 
 最小运行包需 `data/web_demo`、显式固定模型、configs、src、Python 后端、dist 和依赖清单。完整历史归档为可选本机资料，不能声称仅克隆仓库即可运行全部旧实验。模型为本项目可信文件，不接收用户上传的 pickle/joblib。
 
-`提交材料/气象智核-技术方案.docx` 与同名 PDF 为按原 Word 论文风格修订的29页版本，含30幅图；`气象智核-技术说明.pdf` 同步为同一PDF。可直接编辑Word，正文见 `气象智核-论文版正文.md`。旧编辑JSON仅作为此前整理稿及部分段落输入，不能单独重建当前版式。绘图代码、历史来源与模板依据见 `docs/绘图来源与排版依据.md`；自动重排脚本需要该索引记载的原Word只读模板。团队姓名、学校、报名编号以本赛道实际报名信息填写；不沿用 AIC 编号。
+`提交材料/气象智核-技术方案.docx` 与同名 PDF 为按原 Word 论文风格修订的不超过30页版本，含31幅图；`气象智核-技术说明.pdf` 同步为同一PDF。可直接编辑Word，正文见 `气象智核-论文版正文.md`。旧编辑JSON仅作为此前整理稿及部分段落输入，不能单独重建当前版式。绘图代码、历史来源与模板依据见 `docs/绘图来源与排版依据.md`；自动重排脚本需要该索引记载的原Word只读模板。团队姓名、学校、报名编号以本赛道实际报名信息填写；不沿用 AIC 编号。
 
-仍待完成：独立人工标注的真实效果评估、最终 5–8 分钟讲解视频、真实多模态证据分析。原始 Prompt 对话导出尚未齐全，开发索引不冒充原始对话。跨赛事复用资格须按赛事答复确认。
+公开仓库：https://github.com/zovira82/meteorological-ai-qc 。仍待完成：独立人工标注的真实效果评估、最终 5–8 分钟讲解视频、真实维护资料的业务验证。原始 Prompt 对话导出尚未齐全，开发索引不冒充原始对话。跨赛事复用资格须按赛事答复确认。
 
+
+## 2026-11-15 查询与取证升级
+
+- 智能质检展开“用自然语言查找事件”，例如“北京大兴跨度超过6小时、平均低于邻站3摄氏度的事件”。模型只解析白名单条件，本机计算结果；界面显示实际条件和统计口径。
+- 事件曲线下方的“图片资料取证”为可选入口。PNG/JPEG 最大8MB；上传图片将发送至已配置的 DeepSeek 模型。使用支持图片输入的 deepseek-flash。
+- 识别结果是草稿；对照原图核对站点、时间、时区和内容，填写关联说明与核对人，确认后才纳入调查。资料是事后复核证据；模拟标记须保留。
+- 原图、识别结果和确认修订保存于本机 data/multimodal，Git及发行包均排除。支持移出证据；资料变更会提示旧报告过期，并阻止继续引用旧AI证据提交复核。
+- 观测工具结果采用无损列式编码；重复调用复用本轮证据，方法检索使用缓存与同义词扩展。报告仍保留完整原结构。
+- 模型响应流式接收，展示接收进度；最终报告完成数值检查后呈现。输出截断时提高预算重试一次，不保存半份报告。
+- docs/multimodal_live_attempts.json 保存本轮真实调用失败与修复验证；图片明确是模拟资料。docs/multimodal_live_check.json 为最近一次运行。重新运行 scripts/verify_multimodal_live.py 会调用付费API。
+
+视频要求以当前WEB赛道发布页为准：5–8分钟、MP4、至少1080p、普通话，包含项目介绍、核心操作和AI技术亮点。三条Prompt链、至少两分钟开发聊天展示不是该页面明确列出的硬性条件。
 
 ## 评审仓库
 
 仓库地址：https://github.com/zovira82/meteorological-ai-qc
 
-主技术文档：[技术方案 PDF](提交材料/气象智核-技术方案.pdf)（29页）；补充操作资料：[系统界面与操作说明](提交材料/气象智核-系统界面与操作说明.pdf)（17页）。完整主流程可在本机运行；127.0.0.1不是公网演示地址。
+主技术文档：[技术方案 PDF](提交材料/气象智核-技术方案.pdf)（29页）；补充操作资料：[系统界面与操作说明](提交材料/气象智核-系统界面与操作说明.pdf)（19页）。完整主流程可在本机运行；127.0.0.1不是公网演示地址。
 
-本仓库保留原项目真实提交，新增发布提交仅记录当前版本整理，不补造历史。`data/web_demo`及固定模型支持演示和上传分析。完整历史归档不随仓库发布，首页130,359条为已校验归档的历史概况，不代表仓库包含全部原始数据。
+本仓库保留原项目真实提交，新增发布提交仅记录当前版本整理。`data/web_demo`及固定模型支持演示和上传分析。完整历史归档不随仓库发布，首页130,359条为已校验归档的历史概况，不代表仓库包含全部原始数据。

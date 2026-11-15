@@ -1,0 +1,77 @@
+[
+  {
+    "attempt": 1,
+    "time": "2026-11-15T03:43:32.554363+00:00",
+    "state": "error",
+    "error": "Unterminated string starting at: line 1 column 4009 (char 4008)",
+    "validation_errors": [],
+    "report_file": null
+  },
+  {
+    "attempt": 2,
+    "time": "2026-11-15T03:45:51.329155+00:00",
+    "state": "done",
+    "error": null,
+    "validation_errors": [
+      {
+        "tool": "submit_assessment",
+        "error": "数值引用 E4.neighbor_temp_v2 不存在或为空；请从 valid_measurements 中选取，缺测不得补造"
+      },
+      {
+        "tool": "submit_assessment",
+        "error": "数值必须引用同一判断中列出的证据"
+      }
+    ],
+    "report_file": "attempt-2-report.json"
+  },
+  {
+    "attempt": 3,
+    "time": "2026-11-15T03:57:54.945586+00:00",
+    "state": "error",
+    "error": "模型未在规定轮次内完成有效的证据化判断，请重试。",
+    "validation_errors": [
+      {
+        "tool": "submit_assessment",
+        "error": "需1至8条证据化判断"
+      },
+      {
+        "tool": "submit_assessment",
+        "error": "第 2 条文字中的 48小时 没有对应的已核验数值，请补充字段或修正表述"
+      },
+      {
+        "tool": "submit_assessment",
+        "error": "第 3 条文字中的 -2.5°C 没有对应的已核验数值，请补充字段或修正表述"
+      },
+      {
+        "tool": "submit_assessment",
+        "error": "第 4 条文字中的 -1.5°C 没有对应的已核验数值，请补充字段或修正表述"
+      },
+      {
+        "tool": "submit_assessment",
+        "error": "第 4 条文字中的 -1.5°C 没有对应的已核验数值，请补充字段或修正表述"
+      },
+      {
+        "tool": "submit_assessment",
+        "error": "第 4 条文字中的 -9.5°C 没有对应的已核验数值，请补充字段或修正表述"
+      }
+    ],
+    "report_file": null
+  },
+  {
+    "attempt": 4,
+    "time": "2026-11-15T04:01:16.155455+00:00",
+    "state": "done",
+    "error": null,
+    "validation_errors": [
+      {
+        "tool": "submit_assessment",
+        "error": "数值引用 E6.neighbor_temp_v2 不存在或为空；请从 valid_measurements 中选取，缺测不得补造"
+      },
+      {
+        "tool": "submit_assessment",
+        "error": "第 3 条 1.5°C 在引用证据中无对应数值；第 5 条 8.50°C 在引用证据中无对应数值。请一次修正这些值，或删除无来源的数字；保留完整定性分析。"
+      }
+    ],
+    "report_file": "attempt-4-report.json"
+  }
+]

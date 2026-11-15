@@ -10,6 +10,21 @@
     "crop": null
   },
   {
+    "title": "自然语言事件查询",
+    "source": "current-natural-query.png",
+    "crop": [
+      210,
+      320,
+      1580,
+      780
+    ]
+  },
+  {
+    "title": "可选图片资料取证",
+    "source": "current-document-evidence.png",
+    "crop": null
+  },
+  {
     "title": "原始观测查询",
     "source": "current-raw.png",
     "crop": null
