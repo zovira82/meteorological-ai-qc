@@ -64,6 +64,7 @@ class Investigator:
         elif name=='inspect_event_trend' and self.event:
             from temporal_analysis import event_diagnostics
             value=event_diagnostics(self.frame,self.event)
+            value['baseline_window_hours']=48
         elif name=='inspect_event' and self.event:
             from evidence_metrics import event_metrics
             members=self.frame[self.frame.row_id.isin(self.event['row_ids'])].sort_values('time')
@@ -177,7 +178,7 @@ def run_agent(session,row_id,job,transport=None):
                         report['request_context_sha256']=hashlib.sha256(json.dumps(messages[:3] if session.get('event') else messages[:2],ensure_ascii=False,sort_keys=True).encode()).hexdigest()
                         report['provider_model']=data.get('model',model)
                         from assessment_guard import validate_measurements
-                        report['validation']=validate_measurements(result,inv.evidence)
+                        report['validation']=validate_measurements(result,inv.evidence,strict=True)
                         from multimodal import evidence_digest
                         report['documents_digest']=evidence_digest(inv.documents)
                         report['assessment_version']='event-documents-stream-guard-v3'
