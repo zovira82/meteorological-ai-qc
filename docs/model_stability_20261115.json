@@ -1,0 +1,5511 @@
+{
+  "scope": "2026已查看背景上的三组独立注入；固定模型、阈值和权重；不用于再次选优，非跨站盲测。",
+  "selected": "stacked",
+  "runs": [
+    {
+      "seed": 20261118,
+      "models": {
+        "rf": {
+          "rows": 26103,
+          "changed_points": 599,
+          "changed_detected": 136,
+          "uninjected_flags": 130,
+          "uninjected_flag_rate": 0.00509723964868256,
+          "proxy_precision": 0.5112781954887218,
+          "recall": 0.2270450751252087,
+          "proxy_f1": 0.31445086705202313,
+          "average_precision": 0.2647016089262024,
+          "events": 48,
+          "events_detected": 31,
+          "events_detail": [
+            {
+              "id": "test-CHI0000ZBAD-Q1-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q1-spike",
+              "kind": "spike",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q1-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 6.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q1-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q2-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q2-spike",
+              "kind": "spike",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q2-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 3.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q2-unit",
+              "kind": "unit",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q3-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q3-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q3-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 3.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q3-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q1-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q1-spike",
+              "kind": "spike",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q1-stuck",
+              "kind": "stuck",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q1-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q2-drift",
+              "kind": "drift",
+              "detected": true,
+              "delay_hours": 11.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q2-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q2-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 7.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q2-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q3-drift",
+              "kind": "drift",
+              "detected": true,
+              "delay_hours": 21.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q3-spike",
+              "kind": "spike",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q3-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 7.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q3-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q1-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q1-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q1-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 4.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q1-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q2-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q2-spike",
+              "kind": "spike",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q2-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 5.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q2-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q3-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q3-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q3-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 13.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q3-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q1-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-METAR_ZBAA-Q1-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q1-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 6.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q1-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q2-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-METAR_ZBAA-Q2-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q2-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 11.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q2-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q3-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-METAR_ZBAA-Q3-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q3-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 6.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q3-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            }
+          ],
+          "recall_at_3pct_budget": 0.2871452420701169,
+          "threshold": 0.38
+        },
+        "extra_trees": {
+          "rows": 26103,
+          "changed_points": 599,
+          "changed_detected": 96,
+          "uninjected_flags": 40,
+          "uninjected_flag_rate": 0.0015683814303638645,
+          "proxy_precision": 0.7058823529411765,
+          "recall": 0.16026711185308848,
+          "proxy_f1": 0.2612244897959184,
+          "average_precision": 0.24740134429488672,
+          "events": 48,
+          "events_detected": 28,
+          "events_detail": [
+            {
+              "id": "test-CHI0000ZBAD-Q1-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q1-spike",
+              "kind": "spike",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q1-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 11.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q1-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q2-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q2-spike",
+              "kind": "spike",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q2-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 4.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q2-unit",
+              "kind": "unit",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q3-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q3-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q3-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 5.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q3-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q1-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q1-spike",
+              "kind": "spike",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q1-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 15.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q1-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q2-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q2-spike",
+              "kind": "spike",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q2-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 15.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q2-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q3-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q3-spike",
+              "kind": "spike",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q3-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 9.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q3-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q1-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q1-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q1-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 5.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q1-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q2-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q2-spike",
+              "kind": "spike",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q2-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 5.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q2-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q3-drift",
+              "kind": "drift",
+              "detected": true,
+              "delay_hours": 23.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q3-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q3-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 12.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q3-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q1-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-METAR_ZBAA-Q1-spike",
+              "kind": "spike",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-METAR_ZBAA-Q1-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 13.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q1-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q2-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-METAR_ZBAA-Q2-spike",
+              "kind": "spike",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-METAR_ZBAA-Q2-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 16.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q2-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q3-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-METAR_ZBAA-Q3-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q3-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 6.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q3-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            }
+          ],
+          "recall_at_3pct_budget": 0.2871452420701169,
+          "threshold": 0.48000000000000004
+        },
+        "hist_gb": {
+          "rows": 26103,
+          "changed_points": 599,
+          "changed_detected": 147,
+          "uninjected_flags": 118,
+          "uninjected_flag_rate": 0.0046267252195734,
+          "proxy_precision": 0.5547169811320755,
+          "recall": 0.24540901502504173,
+          "proxy_f1": 0.3402777777777778,
+          "average_precision": 0.30192670432187607,
+          "events": 48,
+          "events_detected": 33,
+          "events_detail": [
+            {
+              "id": "test-CHI0000ZBAD-Q1-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q1-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q1-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 6.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q1-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q2-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q2-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q2-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 5.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q2-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q3-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q3-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q3-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 2.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q3-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q1-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q1-spike",
+              "kind": "spike",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q1-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 4.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q1-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q2-drift",
+              "kind": "drift",
+              "detected": true,
+              "delay_hours": 11.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q2-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q2-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 12.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q2-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q3-drift",
+              "kind": "drift",
+              "detected": true,
+              "delay_hours": 22.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q3-spike",
+              "kind": "spike",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q3-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 5.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q3-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q1-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q1-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q1-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 5.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q1-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q2-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q2-spike",
+              "kind": "spike",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q2-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 7.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q2-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q3-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q3-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q3-stuck",
+              "kind": "stuck",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q3-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q1-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-METAR_ZBAA-Q1-spike",
+              "kind": "spike",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-METAR_ZBAA-Q1-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 5.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q1-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q2-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-METAR_ZBAA-Q2-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q2-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 11.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q2-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q3-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-METAR_ZBAA-Q3-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q3-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 8.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q3-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            }
+          ],
+          "recall_at_3pct_budget": 0.31552587646076796,
+          "threshold": 0.86
+        },
+        "mlp": {
+          "rows": 26103,
+          "changed_points": 599,
+          "changed_detected": 121,
+          "uninjected_flags": 97,
+          "uninjected_flag_rate": 0.003803324968632371,
+          "proxy_precision": 0.555045871559633,
+          "recall": 0.2020033388981636,
+          "proxy_f1": 0.2962056303549572,
+          "average_precision": 0.2720858656834751,
+          "events": 48,
+          "events_detected": 32,
+          "events_detail": [
+            {
+              "id": "test-CHI0000ZBAD-Q1-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q1-spike",
+              "kind": "spike",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q1-stuck",
+              "kind": "stuck",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q1-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q2-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q2-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q2-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 4.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q2-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 1.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q3-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q3-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q3-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q3-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q1-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q1-spike",
+              "kind": "spike",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q1-stuck",
+              "kind": "stuck",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q1-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q2-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q2-spike",
+              "kind": "spike",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q2-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 16.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q2-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q3-drift",
+              "kind": "drift",
+              "detected": true,
+              "delay_hours": 25.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q3-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q3-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 1.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q3-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q1-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q1-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q1-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 5.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q1-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q2-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q2-spike",
+              "kind": "spike",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q2-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 4.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q2-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q3-drift",
+              "kind": "drift",
+              "detected": true,
+              "delay_hours": 30.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q3-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q3-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 14.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q3-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q1-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-METAR_ZBAA-Q1-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q1-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 4.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q1-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q2-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-METAR_ZBAA-Q2-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q2-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 12.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q2-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q3-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-METAR_ZBAA-Q3-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q3-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 5.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q3-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            }
+          ],
+          "recall_at_3pct_budget": 0.2988313856427379,
+          "threshold": 0.98
+        },
+        "weighted": {
+          "rows": 26103,
+          "changed_points": 599,
+          "changed_detected": 158,
+          "uninjected_flags": 167,
+          "uninjected_flag_rate": 0.006547992471769134,
+          "proxy_precision": 0.48615384615384616,
+          "recall": 0.2637729549248748,
+          "proxy_f1": 0.341991341991342,
+          "average_precision": 0.2937758827645601,
+          "events": 48,
+          "events_detected": 35,
+          "events_detail": [
+            {
+              "id": "test-CHI0000ZBAD-Q1-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q1-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q1-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 6.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q1-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q2-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q2-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q2-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 3.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q2-unit",
+              "kind": "unit",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q3-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q3-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q3-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 3.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q3-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q1-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q1-spike",
+              "kind": "spike",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q1-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 7.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q1-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q2-drift",
+              "kind": "drift",
+              "detected": true,
+              "delay_hours": 11.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q2-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q2-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 8.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q2-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q3-drift",
+              "kind": "drift",
+              "detected": true,
+              "delay_hours": 21.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q3-spike",
+              "kind": "spike",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q3-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 5.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q3-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q1-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q1-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q1-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 4.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q1-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q2-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q2-spike",
+              "kind": "spike",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q2-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 5.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q2-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q3-drift",
+              "kind": "drift",
+              "detected": true,
+              "delay_hours": 23.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q3-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q3-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 11.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q3-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q1-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-METAR_ZBAA-Q1-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q1-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 6.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q1-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q2-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-METAR_ZBAA-Q2-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q2-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 11.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q2-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q3-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-METAR_ZBAA-Q3-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q3-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 6.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q3-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            }
+          ],
+          "recall_at_3pct_budget": 0.31719532554257096,
+          "threshold": 0.45
+        },
+        "stacked": {
+          "rows": 26103,
+          "changed_points": 599,
+          "changed_detected": 175,
+          "uninjected_flags": 182,
+          "uninjected_flag_rate": 0.007136135508155584,
+          "proxy_precision": 0.49019607843137253,
+          "recall": 0.2921535893155259,
+          "proxy_f1": 0.36610878661087864,
+          "average_precision": 0.3176588140918998,
+          "events": 48,
+          "events_detected": 37,
+          "events_detail": [
+            {
+              "id": "test-CHI0000ZBAD-Q1-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q1-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q1-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 6.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q1-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q2-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q2-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q2-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 3.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q2-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 1.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q3-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q3-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q3-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q3-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q1-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q1-spike",
+              "kind": "spike",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q1-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 7.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q1-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q2-drift",
+              "kind": "drift",
+              "detected": true,
+              "delay_hours": 11.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q2-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q2-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 8.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q2-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q3-drift",
+              "kind": "drift",
+              "detected": true,
+              "delay_hours": 21.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q3-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q3-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q3-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q1-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q1-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q1-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 4.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q1-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q2-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q2-spike",
+              "kind": "spike",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q2-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 4.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q2-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q3-drift",
+              "kind": "drift",
+              "detected": true,
+              "delay_hours": 22.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q3-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q3-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 13.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q3-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q1-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-METAR_ZBAA-Q1-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q1-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 4.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q1-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q2-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-METAR_ZBAA-Q2-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q2-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 11.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q2-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q3-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-METAR_ZBAA-Q3-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q3-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 4.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q3-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            }
+          ],
+          "recall_at_3pct_budget": 0.330550918196995,
+          "threshold": 0.92
+        }
+      }
+    },
+    {
+      "seed": 20261119,
+      "models": {
+        "rf": {
+          "rows": 26103,
+          "changed_points": 602,
+          "changed_detected": 170,
+          "uninjected_flags": 124,
+          "uninjected_flag_rate": 0.004862554409630995,
+          "proxy_precision": 0.5782312925170068,
+          "recall": 0.2823920265780731,
+          "proxy_f1": 0.3794642857142857,
+          "average_precision": 0.3232727631795733,
+          "events": 48,
+          "events_detected": 34,
+          "events_detail": [
+            {
+              "id": "test-CHI0000ZBAD-Q1-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q1-spike",
+              "kind": "spike",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q1-stuck",
+              "kind": "stuck",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q1-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q2-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q2-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q2-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 7.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q2-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q3-drift",
+              "kind": "drift",
+              "detected": true,
+              "delay_hours": 9.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q3-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q3-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 7.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q3-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q1-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q1-spike",
+              "kind": "spike",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q1-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 7.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q1-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q2-drift",
+              "kind": "drift",
+              "detected": true,
+              "delay_hours": 14.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q2-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q2-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 6.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q2-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q3-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q3-spike",
+              "kind": "spike",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q3-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 7.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q3-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q1-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q1-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q1-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 3.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q1-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q2-drift",
+              "kind": "drift",
+              "detected": true,
+              "delay_hours": 17.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q2-spike",
+              "kind": "spike",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q2-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 4.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q2-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q3-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q3-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q3-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 5.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q3-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q1-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-METAR_ZBAA-Q1-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q1-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 5.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q1-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q2-drift",
+              "kind": "drift",
+              "detected": true,
+              "delay_hours": 3.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q2-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q2-stuck",
+              "kind": "stuck",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-METAR_ZBAA-Q2-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q3-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-METAR_ZBAA-Q3-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q3-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 2.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q3-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            }
+          ],
+          "recall_at_3pct_budget": 0.37209302325581395,
+          "threshold": 0.38
+        },
+        "extra_trees": {
+          "rows": 26103,
+          "changed_points": 602,
+          "changed_detected": 135,
+          "uninjected_flags": 46,
+          "uninjected_flag_rate": 0.00180385082937924,
+          "proxy_precision": 0.7458563535911602,
+          "recall": 0.22425249169435216,
+          "proxy_f1": 0.3448275862068966,
+          "average_precision": 0.2915480954958402,
+          "events": 48,
+          "events_detected": 31,
+          "events_detail": [
+            {
+              "id": "test-CHI0000ZBAD-Q1-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q1-spike",
+              "kind": "spike",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q1-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 14.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q1-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q2-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q2-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q2-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 8.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q2-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q3-drift",
+              "kind": "drift",
+              "detected": true,
+              "delay_hours": 13.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q3-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q3-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 8.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q3-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q1-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q1-spike",
+              "kind": "spike",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q1-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 11.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q1-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q2-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q2-spike",
+              "kind": "spike",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q2-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 13.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q2-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q3-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q3-spike",
+              "kind": "spike",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q3-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 9.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q3-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q1-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q1-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q1-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 9.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q1-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q2-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q2-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q2-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 6.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q2-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q3-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q3-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q3-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 7.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q3-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q1-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-METAR_ZBAA-Q1-spike",
+              "kind": "spike",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-METAR_ZBAA-Q1-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 5.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q1-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q2-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-METAR_ZBAA-Q2-spike",
+              "kind": "spike",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-METAR_ZBAA-Q2-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 14.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q2-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q3-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-METAR_ZBAA-Q3-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q3-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 2.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q3-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            }
+          ],
+          "recall_at_3pct_budget": 0.313953488372093,
+          "threshold": 0.48000000000000004
+        },
+        "hist_gb": {
+          "rows": 26103,
+          "changed_points": 602,
+          "changed_detected": 175,
+          "uninjected_flags": 108,
+          "uninjected_flag_rate": 0.004235128034194738,
+          "proxy_precision": 0.6183745583038869,
+          "recall": 0.29069767441860467,
+          "proxy_f1": 0.3954802259887006,
+          "average_precision": 0.3461183468779386,
+          "events": 48,
+          "events_detected": 34,
+          "events_detail": [
+            {
+              "id": "test-CHI0000ZBAD-Q1-drift",
+              "kind": "drift",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q1-spike",
+              "kind": "spike",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q1-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 11.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q1-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q2-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q2-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q2-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 7.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q2-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q3-drift",
+              "kind": "drift",
+              "detected": true,
+              "delay_hours": 13.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q3-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q3-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 8.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q3-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q1-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q1-spike",
+              "kind": "spike",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q1-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 7.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q1-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q2-drift",
+              "kind": "drift",
+              "detected": true,
+              "delay_hours": 14.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q2-spike",
+              "kind": "spike",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q2-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 7.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q2-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q3-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q3-spike",
+              "kind": "spike",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q3-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 6.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q3-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q1-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q1-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q1-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 3.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q1-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q2-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q2-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q2-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 6.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q2-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q3-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q3-spike",
+              "kind": "spike",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q3-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 7.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q3-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q1-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-METAR_ZBAA-Q1-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q1-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 8.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q1-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q2-drift",
+              "kind": "drift",
+              "detected": true,
+              "delay_hours": 2.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q2-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q2-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 14.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q2-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q3-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-METAR_ZBAA-Q3-spike",
+              "kind": "spike",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-METAR_ZBAA-Q3-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 2.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q3-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            }
+          ],
+          "recall_at_3pct_budget": 0.3754152823920266,
+          "threshold": 0.86
+        },
+        "mlp": {
+          "rows": 26103,
+          "changed_points": 602,
+          "changed_detected": 146,
+          "uninjected_flags": 104,
+          "uninjected_flag_rate": 0.004078271440335673,
+          "proxy_precision": 0.584,
+          "recall": 0.2425249169435216,
+          "proxy_f1": 0.3427230046948357,
+          "average_precision": 0.30228339928367126,
+          "events": 48,
+          "events_detected": 35,
+          "events_detail": [
+            {
+              "id": "test-CHI0000ZBAD-Q1-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q1-spike",
+              "kind": "spike",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q1-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 9.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q1-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q2-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q2-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q2-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 8.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q2-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q3-drift",
+              "kind": "drift",
+              "detected": true,
+              "delay_hours": 15.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q3-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q3-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 7.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q3-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q1-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q1-spike",
+              "kind": "spike",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q1-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 2.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q1-unit",
+              "kind": "unit",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q2-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q2-spike",
+              "kind": "spike",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q2-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 13.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q2-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q3-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q3-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q3-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 9.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q3-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q1-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q1-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q1-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q1-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q2-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q2-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q2-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 7.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q2-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q3-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q3-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q3-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 13.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q3-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q1-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-METAR_ZBAA-Q1-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q1-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 7.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q1-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q2-drift",
+              "kind": "drift",
+              "detected": true,
+              "delay_hours": 13.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q2-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q2-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 12.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q2-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q3-drift",
+              "kind": "drift",
+              "detected": true,
+              "delay_hours": 5.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q3-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q3-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 3.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q3-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            }
+          ],
+          "recall_at_3pct_budget": 0.33056478405315615,
+          "threshold": 0.98
+        },
+        "weighted": {
+          "rows": 26103,
+          "changed_points": 602,
+          "changed_detected": 196,
+          "uninjected_flags": 157,
+          "uninjected_flag_rate": 0.006156621308968276,
+          "proxy_precision": 0.5552407932011332,
+          "recall": 0.32558139534883723,
+          "proxy_f1": 0.41047120418848165,
+          "average_precision": 0.35338389153749816,
+          "events": 48,
+          "events_detected": 38,
+          "events_detail": [
+            {
+              "id": "test-CHI0000ZBAD-Q1-drift",
+              "kind": "drift",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q1-spike",
+              "kind": "spike",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q1-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 13.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q1-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q2-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q2-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q2-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 7.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q2-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q3-drift",
+              "kind": "drift",
+              "detected": true,
+              "delay_hours": 9.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q3-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q3-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 7.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q3-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q1-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q1-spike",
+              "kind": "spike",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q1-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 6.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q1-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q2-drift",
+              "kind": "drift",
+              "detected": true,
+              "delay_hours": 14.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q2-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q2-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 6.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q2-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q3-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q3-spike",
+              "kind": "spike",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q3-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 6.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q3-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q1-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q1-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q1-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 3.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q1-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q2-drift",
+              "kind": "drift",
+              "detected": true,
+              "delay_hours": 21.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q2-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q2-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 4.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q2-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q3-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q3-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q3-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 5.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q3-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q1-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-METAR_ZBAA-Q1-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q1-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 6.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q1-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q2-drift",
+              "kind": "drift",
+              "detected": true,
+              "delay_hours": 2.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q2-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q2-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 13.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q2-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q3-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-METAR_ZBAA-Q3-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q3-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 2.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q3-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            }
+          ],
+          "recall_at_3pct_budget": 0.38205980066445183,
+          "threshold": 0.45
+        },
+        "stacked": {
+          "rows": 26103,
+          "changed_points": 602,
+          "changed_detected": 214,
+          "uninjected_flags": 182,
+          "uninjected_flag_rate": 0.007136975020587428,
+          "proxy_precision": 0.5404040404040404,
+          "recall": 0.3554817275747508,
+          "proxy_f1": 0.4288577154308617,
+          "average_precision": 0.3711291594129384,
+          "events": 48,
+          "events_detected": 40,
+          "events_detail": [
+            {
+              "id": "test-CHI0000ZBAD-Q1-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q1-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q1-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 9.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q1-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q2-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q2-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q2-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 7.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q2-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q3-drift",
+              "kind": "drift",
+              "detected": true,
+              "delay_hours": 9.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q3-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q3-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 7.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q3-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q1-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q1-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q1-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 2.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q1-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q2-drift",
+              "kind": "drift",
+              "detected": true,
+              "delay_hours": 14.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q2-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q2-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 6.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q2-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q3-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q3-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q3-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 6.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q3-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q1-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q1-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q1-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q1-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q2-drift",
+              "kind": "drift",
+              "detected": true,
+              "delay_hours": 21.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q2-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q2-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 3.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q2-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q3-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q3-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q3-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 7.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q3-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q1-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-METAR_ZBAA-Q1-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q1-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 6.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q1-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q2-drift",
+              "kind": "drift",
+              "detected": true,
+              "delay_hours": 2.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q2-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q2-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 8.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q2-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q3-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-METAR_ZBAA-Q3-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q3-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 2.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q3-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            }
+          ],
+          "recall_at_3pct_budget": 0.39867109634551495,
+          "threshold": 0.92
+        }
+      }
+    },
+    {
+      "seed": 20261120,
+      "models": {
+        "rf": {
+          "rows": 26103,
+          "changed_points": 594,
+          "changed_detected": 164,
+          "uninjected_flags": 124,
+          "uninjected_flag_rate": 0.004861029440589595,
+          "proxy_precision": 0.5694444444444444,
+          "recall": 0.2760942760942761,
+          "proxy_f1": 0.37188208616780044,
+          "average_precision": 0.3463181621446979,
+          "events": 48,
+          "events_detected": 36,
+          "events_detail": [
+            {
+              "id": "test-CHI0000ZBAD-Q1-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q1-spike",
+              "kind": "spike",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q1-stuck",
+              "kind": "stuck",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q1-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q2-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q2-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q2-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 5.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q2-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q3-drift",
+              "kind": "drift",
+              "detected": true,
+              "delay_hours": 12.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q3-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q3-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 3.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q3-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q1-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q1-spike",
+              "kind": "spike",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q1-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 3.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q1-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q2-drift",
+              "kind": "drift",
+              "detected": true,
+              "delay_hours": 17.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q2-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q2-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 8.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q2-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q3-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q3-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q3-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 8.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q3-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q1-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q1-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q1-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 4.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q1-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q2-drift",
+              "kind": "drift",
+              "detected": true,
+              "delay_hours": 12.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q2-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q2-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 2.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q2-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q3-drift",
+              "kind": "drift",
+              "detected": true,
+              "delay_hours": 5.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q3-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q3-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 6.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q3-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q1-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-METAR_ZBAA-Q1-spike",
+              "kind": "spike",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-METAR_ZBAA-Q1-stuck",
+              "kind": "stuck",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-METAR_ZBAA-Q1-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q2-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-METAR_ZBAA-Q2-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q2-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 4.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q2-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q3-drift",
+              "kind": "drift",
+              "detected": true,
+              "delay_hours": 18.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q3-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q3-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 6.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q3-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            }
+          ],
+          "recall_at_3pct_budget": 0.38552188552188554,
+          "threshold": 0.38
+        },
+        "extra_trees": {
+          "rows": 26103,
+          "changed_points": 594,
+          "changed_detected": 132,
+          "uninjected_flags": 47,
+          "uninjected_flag_rate": 0.0018424869653847662,
+          "proxy_precision": 0.7374301675977654,
+          "recall": 0.2222222222222222,
+          "proxy_f1": 0.34152652005174644,
+          "average_precision": 0.32989291640644886,
+          "events": 48,
+          "events_detected": 33,
+          "events_detail": [
+            {
+              "id": "test-CHI0000ZBAD-Q1-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q1-spike",
+              "kind": "spike",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q1-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 15.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q1-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q2-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q2-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q2-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 6.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q2-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q3-drift",
+              "kind": "drift",
+              "detected": true,
+              "delay_hours": 12.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q3-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q3-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 4.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q3-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q1-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q1-spike",
+              "kind": "spike",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q1-stuck",
+              "kind": "stuck",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q1-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q2-drift",
+              "kind": "drift",
+              "detected": true,
+              "delay_hours": 19.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q2-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q2-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 10.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q2-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q3-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q3-spike",
+              "kind": "spike",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q3-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 11.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q3-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q1-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q1-spike",
+              "kind": "spike",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q1-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 5.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q1-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q2-drift",
+              "kind": "drift",
+              "detected": true,
+              "delay_hours": 12.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q2-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q2-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 2.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q2-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q3-drift",
+              "kind": "drift",
+              "detected": true,
+              "delay_hours": 5.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q3-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q3-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 6.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q3-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q1-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-METAR_ZBAA-Q1-spike",
+              "kind": "spike",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-METAR_ZBAA-Q1-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 8.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q1-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q2-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-METAR_ZBAA-Q2-spike",
+              "kind": "spike",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-METAR_ZBAA-Q2-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 7.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q2-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q3-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-METAR_ZBAA-Q3-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q3-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 8.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q3-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            }
+          ],
+          "recall_at_3pct_budget": 0.3653198653198653,
+          "threshold": 0.48000000000000004
+        },
+        "hist_gb": {
+          "rows": 26103,
+          "changed_points": 594,
+          "changed_detected": 153,
+          "uninjected_flags": 107,
+          "uninjected_flag_rate": 0.004194597985024893,
+          "proxy_precision": 0.5884615384615385,
+          "recall": 0.25757575757575757,
+          "proxy_f1": 0.3583138173302108,
+          "average_precision": 0.36991449446315705,
+          "events": 48,
+          "events_detected": 32,
+          "events_detail": [
+            {
+              "id": "test-CHI0000ZBAD-Q1-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q1-spike",
+              "kind": "spike",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q1-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 11.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q1-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q2-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q2-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q2-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 5.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q2-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q3-drift",
+              "kind": "drift",
+              "detected": true,
+              "delay_hours": 4.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q3-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q3-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 3.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q3-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q1-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q1-spike",
+              "kind": "spike",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q1-stuck",
+              "kind": "stuck",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q1-unit",
+              "kind": "unit",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q2-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q2-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q2-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 7.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q2-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q3-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q3-spike",
+              "kind": "spike",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q3-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 7.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q3-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q1-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q1-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q1-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 3.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q1-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q2-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q2-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q2-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 3.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q2-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q3-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q3-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q3-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 5.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q3-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q1-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-METAR_ZBAA-Q1-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q1-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 7.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q1-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q2-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-METAR_ZBAA-Q2-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q2-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 4.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q2-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q3-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-METAR_ZBAA-Q3-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q3-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 8.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q3-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            }
+          ],
+          "recall_at_3pct_budget": 0.39730639730639733,
+          "threshold": 0.86
+        },
+        "mlp": {
+          "rows": 26103,
+          "changed_points": 594,
+          "changed_detected": 121,
+          "uninjected_flags": 92,
+          "uninjected_flag_rate": 0.0036065702301148615,
+          "proxy_precision": 0.568075117370892,
+          "recall": 0.2037037037037037,
+          "proxy_f1": 0.29987608426270135,
+          "average_precision": 0.2995805176986943,
+          "events": 48,
+          "events_detected": 36,
+          "events_detail": [
+            {
+              "id": "test-CHI0000ZBAD-Q1-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q1-spike",
+              "kind": "spike",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q1-stuck",
+              "kind": "stuck",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q1-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q2-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q2-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q2-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 16.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q2-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q3-drift",
+              "kind": "drift",
+              "detected": true,
+              "delay_hours": 9.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q3-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q3-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 1.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q3-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q1-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q1-spike",
+              "kind": "spike",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q1-stuck",
+              "kind": "stuck",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q1-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q2-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q2-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q2-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 15.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q2-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q3-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q3-spike",
+              "kind": "spike",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q3-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 11.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q3-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q1-drift",
+              "kind": "drift",
+              "detected": true,
+              "delay_hours": 30.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q1-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q1-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 9.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q1-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q2-drift",
+              "kind": "drift",
+              "detected": true,
+              "delay_hours": 5.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q2-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q2-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 2.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q2-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q3-drift",
+              "kind": "drift",
+              "detected": true,
+              "delay_hours": 8.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q3-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q3-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 7.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q3-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q1-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-METAR_ZBAA-Q1-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q1-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 8.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q1-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q2-drift",
+              "kind": "drift",
+              "detected": true,
+              "delay_hours": 22.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q2-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q2-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 4.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q2-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q3-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-METAR_ZBAA-Q3-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q3-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 5.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q3-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            }
+          ],
+          "recall_at_3pct_budget": 0.3367003367003367,
+          "threshold": 0.98
+        },
+        "weighted": {
+          "rows": 26103,
+          "changed_points": 594,
+          "changed_detected": 171,
+          "uninjected_flags": 157,
+          "uninjected_flag_rate": 0.006154690501391666,
+          "proxy_precision": 0.5213414634146342,
+          "recall": 0.2878787878787879,
+          "proxy_f1": 0.37093275488069416,
+          "average_precision": 0.3773206842614108,
+          "events": 48,
+          "events_detected": 36,
+          "events_detail": [
+            {
+              "id": "test-CHI0000ZBAD-Q1-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q1-spike",
+              "kind": "spike",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q1-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 13.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q1-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q2-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q2-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q2-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 5.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q2-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q3-drift",
+              "kind": "drift",
+              "detected": true,
+              "delay_hours": 9.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q3-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q3-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 3.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q3-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q1-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q1-spike",
+              "kind": "spike",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q1-stuck",
+              "kind": "stuck",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q1-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q2-drift",
+              "kind": "drift",
+              "detected": true,
+              "delay_hours": 11.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q2-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q2-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 8.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q2-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q3-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q3-spike",
+              "kind": "spike",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q3-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 6.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q3-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q1-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q1-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q1-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 4.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q1-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q2-drift",
+              "kind": "drift",
+              "detected": true,
+              "delay_hours": 12.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q2-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q2-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 2.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q2-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q3-drift",
+              "kind": "drift",
+              "detected": true,
+              "delay_hours": 5.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q3-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q3-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 5.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q3-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q1-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-METAR_ZBAA-Q1-spike",
+              "kind": "spike",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-METAR_ZBAA-Q1-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 6.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q1-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q2-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-METAR_ZBAA-Q2-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q2-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 4.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q2-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q3-drift",
+              "kind": "drift",
+              "detected": true,
+              "delay_hours": 18.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q3-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q3-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 6.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q3-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            }
+          ],
+          "recall_at_3pct_budget": 0.4158249158249158,
+          "threshold": 0.45
+        },
+        "stacked": {
+          "rows": 26103,
+          "changed_points": 594,
+          "changed_detected": 186,
+          "uninjected_flags": 175,
+          "uninjected_flag_rate": 0.006860323807283704,
+          "proxy_precision": 0.5152354570637119,
+          "recall": 0.31313131313131315,
+          "proxy_f1": 0.38952879581151834,
+          "average_precision": 0.3872305931453907,
+          "events": 48,
+          "events_detected": 39,
+          "events_detail": [
+            {
+              "id": "test-CHI0000ZBAD-Q1-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q1-spike",
+              "kind": "spike",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q1-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 14.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q1-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q2-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q2-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q2-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 5.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q2-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q3-drift",
+              "kind": "drift",
+              "detected": true,
+              "delay_hours": 9.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q3-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q3-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 1.0
+            },
+            {
+              "id": "test-CHI0000ZBAD-Q3-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q1-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q1-spike",
+              "kind": "spike",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q1-stuck",
+              "kind": "stuck",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q1-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q2-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q2-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q2-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 8.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q2-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q3-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q3-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q3-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 5.0
+            },
+            {
+              "id": "test-CHI0000ZBSJ-Q3-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q1-drift",
+              "kind": "drift",
+              "detected": true,
+              "delay_hours": 30.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q1-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q1-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 4.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q1-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q2-drift",
+              "kind": "drift",
+              "detected": true,
+              "delay_hours": 12.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q2-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q2-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 2.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q2-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q3-drift",
+              "kind": "drift",
+              "detected": true,
+              "delay_hours": 5.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q3-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q3-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 6.0
+            },
+            {
+              "id": "test-CHI0000ZBTJ-Q3-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q1-drift",
+              "kind": "drift",
+              "detected": false,
+              "delay_hours": null
+            },
+            {
+              "id": "test-METAR_ZBAA-Q1-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q1-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 5.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q1-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q2-drift",
+              "kind": "drift",
+              "detected": true,
+              "delay_hours": 19.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q2-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q2-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 3.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q2-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q3-drift",
+              "kind": "drift",
+              "detected": true,
+              "delay_hours": 18.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q3-spike",
+              "kind": "spike",
+              "detected": true,
+              "delay_hours": 0.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q3-stuck",
+              "kind": "stuck",
+              "detected": true,
+              "delay_hours": 5.0
+            },
+            {
+              "id": "test-METAR_ZBAA-Q3-unit",
+              "kind": "unit",
+              "detected": true,
+              "delay_hours": 0.0
+            }
+          ],
+          "recall_at_3pct_budget": 0.41245791245791247,
+          "threshold": 0.92
+        }
+      }
+    }
+  ]
+}

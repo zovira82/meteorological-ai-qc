@@ -1,0 +1,17 @@
+{
+  "selected": "stacked",
+  "weights": [
+    0.5,
+    0.25,
+    0.25
+  ],
+  "thresholds": {
+    "rf": 0.38,
+    "extra_trees": 0.48000000000000004,
+    "hist_gb": 0.86,
+    "mlp": 0.98,
+    "weighted": 0.45,
+    "stacked": 0.92
+  },
+  "selected_at": "2026-11-15T10:16:04.239261+00:00"
+}

@@ -220,6 +220,7 @@ export default function EvidencePanel({
           <b>{number(metrics.residual_shift_c)} °C</b>
         </div>
       </div>
+      <DocumentPanel key={digest + detail.event.id} digest={digest} eventId={detail.event.id} configured={configured} onChanged={onChanged} />
       <div className="segmented" aria-label="观测视图">
         {[
           ["chart", "曲线对照"],
@@ -315,7 +316,10 @@ export default function EvidencePanel({
           )}
         </>
       )}
-      <DocumentPanel key={digest + detail.event.id} digest={digest} eventId={detail.event.id} configured={configured} onChanged={onChanged} />
+      {detail.fusion && <details className="method-text"><summary>融合模型对照 · 本事件 {detail.fusion.rows.filter(r => r.fusion_candidate).length} 条触发</summary>
+        <p className="chart-note">二层融合阈值 {detail.fusion.summary.threshold.toFixed(2)}。与旧模型分数口径不同，均不是已校准故障概率；本次对照不更改事件队列。</p>
+        <div className="table-scroll"><table><thead><tr><th>UTC 时间</th><th>原模型分数</th><th>融合分数</th><th>融合线索</th></tr></thead><tbody>{detail.fusion.rows.map(r => <tr key={r.time}><td>{time(r.time)}</td><td>{r.model_probability.toFixed(3)}</td><td>{r.fusion_score.toFixed(3)}</td><td>{r.fusion_candidate ? "待核查" : "未触发"}</td></tr>)}</tbody></table></div>
+      </details>}
       {item && (
         <div className="evidence-focus" aria-live="polite">
           <div className="panel-heading">

@@ -1,0 +1,21 @@
+{
+  "selected": "stacked",
+  "weights": [
+    0.5,
+    0.25,
+    0.25
+  ],
+  "thresholds": {
+    "rf": 0.38,
+    "extra_trees": 0.48000000000000004,
+    "hist_gb": 0.86,
+    "mlp": 0.98,
+    "weighted": 0.45,
+    "stacked": 0.92
+  },
+  "selected_at": "2026-11-15T10:16:04.239261+00:00",
+  "sha256": "91119b9ae338f961d41ac304b34bfcbabbd17f98b6f91ed008f8e48344a76e0d",
+  "version": "causal-tabular-fusion-v1",
+  "status": "experimental",
+  "scope": "真实历史背景加人工注入；未注入不等于正常真值；2026曾被查看，不是盲测。RF此处按同一新特征重新训练，不冒充冻结旧系统。"
+}

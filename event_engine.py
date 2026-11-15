@@ -96,6 +96,7 @@ def event_detail(session, event_id):
                 metrics=event_metrics(members),
                 diagnostics=event_diagnostics(frame,event),
                 report=report,report_sha256=hashlib.sha256(json.dumps(report,sort_keys=True,ensure_ascii=False).encode()).hexdigest() if report else None,
+                fusion=(dict(summary=session.get('fusion_scan'), rows=json.loads(members[['time','model_probability','fusion_score','fusion_candidate']].to_json(orient='records',date_format='iso'))) if 'fusion_score' in members else None),
                 reviews=[r for r in reviews(session['digest']) if r['event_id'] == event_id])
 
 

@@ -121,7 +121,7 @@ def run_agent(session,row_id,job,transport=None):
         calls=0;tokens=0;response_budget=5000
         messages[0]['content']+='工具结果中的 encoding=table 表示无损表格：columns 为列名，rows 每行按列名对应。所有带温度、数量或时长的定量判断必须同时填写可核验 measurements；不能只写数字不提供字段。'
         if inv.documents:
-            messages.append({'role':'user','content':'本事件有人工核对的图片资料，请调用 inspect_documents。比较资料与观测是否支持同一解释，标明资料是事后取得。不能因为上传了维护记录就认定设备故障；保留不一致和模拟标识。'})
+            messages.append({'role':'user','content':'本事件有人工核对的图片资料，请调用 inspect_documents。区分现场可见事实、检测单记载结论与尚未验证的假设；比较资料与观测是否支持同一解释，说明一致处、冲突处和缺失的时间/站点关联。提出可验证的核查动作，标明资料是事后取得。不能因为上传了维护记录就认定设备故障；保留不一致和模拟标识。'})
         if session.get('event'):
             messages.append({'role':'user','content':'本次调查对象是一个完整事件，共需五类取证：inspect_event、inspect_observation、inspect_time_window、inspect_neighbors、search_methods。判断应解释天气与设备两种假设及反证；不要把末点推广到全部记录。事件结束时刻是取证截止时刻。计数、温度极值、温差和时间跨度引用 inspect_event 的 computed_metrics；跨度不等于连续异常时长。不要把项目方法卡称为权威规范。'})
         if session.get('event'):

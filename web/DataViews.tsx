@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import type { Dataset } from "./types";
 import { api, number, download } from "./api";
 import Analytics from "./Analytics";
+import ModelComparison from "./ModelComparison";
 import WorkflowDiagram from "./WorkflowDiagram";
 import {
   BarChart,
@@ -85,6 +86,7 @@ export default function DataViews({
   if (route === "methods")
     return (
       <>
+        <ModelComparison />
         <section className="panel materials">
           <h2>方法、数据与验证</h2>
           <WorkflowDiagram />

@@ -47,7 +47,7 @@ def analyze(session, raw=None, full=False):
         else: result=qc_from_source(ROOT,'上传CSV · 运行模型',raw,decode_evidence=False)
         frame,label,digest=result
         events=discover(frame,digest)
-        with LOCK: session.update(frame=frame,label=label,digest=digest,events=events,state='ready',error=None,trend_scan=None)
+        with LOCK: session.update(frame=frame,label=label,digest=digest,events=events,state='ready',error=None,trend_scan=None,fusion_scan=None)
         existing={j['id'] for j in session.get('ai_jobs',[])}
         for path in (ROOT/'data'/'ai_investigations').glob('*.json'):
             if path.stem in existing:continue
@@ -91,6 +91,9 @@ class Handler(SimpleHTTPRequestHandler):
                 from agent import METHODS
                 from knowledge_base import corpus
                 return self.send({'methods':[dict(m,source=m['publisher']) for m in corpus(METHODS)], 'demo':json.loads((ROOT/'data/web_demo/manifest.json').read_text(encoding='utf-8'))})
+            if url.path=='/api/model-comparison':
+                path=ROOT/'docs/model_comparison_20261115.json'
+                return self.send(json.loads(path.read_text(encoding='utf8')) if path.exists() else {'status':'not_run'})
             if url.path=='/api/evaluation':
                 path=ROOT/'docs'/'evaluation_current.json'
                 result=json.loads(path.read_text(encoding='utf-8')) if path.exists() else {'status':'not_run','message':'本版评估尚未完成'}
@@ -140,7 +143,7 @@ class Handler(SimpleHTTPRequestHandler):
                 items=event_list(s);feedback=event_reviews(s['digest'])
                 opinions=[r for r in feedback if r.get('agrees_with_ai') is not None]
                 return self.send({'events':items,'rows':len(df),'pending_rows':sum(e['count'] for e in items),'digest':s['digest'],
-                    'label':s['label'],'trend_scan':s.get('trend_scan'),'start':df.time.min().isoformat(),'end':df.time.max().isoformat(),
+                    'label':s['label'],'trend_scan':s.get('trend_scan'),'fusion_scan':s.get('fusion_scan'),'start':df.time.min().isoformat(),'end':df.time.max().isoformat(),
                     'stations':[{'id':x,'name':NAMES.get(x,x)} for x in df.station_id.unique()],
                     'feedback':{'reviews':len(feedback),'compared':len(opinions),'disagreements':sum(not r['agrees_with_ai'] for r in opinions)}})
             if url.path=='/api/event':
@@ -244,6 +247,20 @@ class Handler(SimpleHTTPRequestHandler):
                         if record['state']!='confirmed':raise ValueError('此资料尚未纳入证据')
                         record.update(state='revoked',revision=record['revision']+1,revoked_at=multimodal.now());multimodal.save(record)
                 return self.send(record)
+            if self.path=='/api/fusion-scan':
+                if s.get('state')!='ready':raise ValueError('请先载入观测')
+                if any(j['state'] in ('running','queued') for j in s.get('ai_jobs',[])):raise ValueError('请等待或停止当前调查')
+                if s.get('fusion_scan'):return self.send(s['fusion_scan'])
+                def compare():
+                    try:
+                        from fusion_model import compare_frame
+                        frame,result=compare_frame(s['frame'],ROOT)
+                        with LOCK:s.update(frame=frame,fusion_scan=result,state='ready')
+                    except Exception:
+                        traceback.print_exc()
+                        with LOCK:s.update(state='ready',error='模型对照失败，原检测结果仍可用')
+                with LOCK:s['state']='running';POOL.submit(compare)
+                return self.send({'state':'running'},202)
             if self.path=='/api/trend-scan':
                 if s.get('state')!='ready':raise ValueError('请先载入观测')
                 if any(j['state'] in ('running','queued') for j in s.get('ai_jobs',[])):raise ValueError('请等待或取消调查后再执行补充筛查')

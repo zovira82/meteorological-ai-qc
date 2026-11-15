@@ -178,10 +178,10 @@ export default function Observatory() {
       setBusy(false);
     }
   }
-  async function trendScan() {
+  async function trendScan(endpoint = "trend-scan") {
     setBusy(true);
     try {
-      await api("trend-scan", {});
+      await api(endpoint, {});
       signature.current = "";
       setStatus((s) => ({ ...s, state: "running" }));
     } catch (e) {
@@ -435,6 +435,7 @@ export default function Observatory() {
                       >
                         {data.trend_scan ? "补充筛查已完成" : "多算法补充筛查"}
                       </button>
+                      <button disabled={locked || !!data.fusion_scan} onClick={() => void trendScan("fusion-scan")}>{data.fusion_scan ? "融合对照已完成" : "融合模型对照"}</button>
                       <a className="button" href="/api/event-export">
                         导出事件
                       </a>
@@ -443,6 +444,7 @@ export default function Observatory() {
                       </a>
                     </div>
                   </div>
+                  {data.fusion_scan && <p className="scan-note">候选融合模型标记 {data.fusion_scan.candidate_rows} 条。{data.fusion_scan.note}选中事件后可查看分数对照。</p>}
                   {data.trend_scan && (
                     <p className="scan-note">
                       补充 {data.trend_scan.added_rows} 条待核查观测。

@@ -74,6 +74,7 @@ export type Event = {
   duration_hours: number;
 };
 export type Detail = {
+  fusion?: { summary: {selected: string; threshold: number}; rows: {time: string; model_probability: number; fusion_score: number; fusion_candidate: boolean}[] } | null;
   documents_digest?: string;
   documents_changed?: boolean;
   event: Event;
@@ -103,6 +104,7 @@ export type Dataset = {
   start: string;
   end: string;
   stations: { id: string; name: string }[];
+  fusion_scan?: { selected: string; candidate_rows: number; note: string };
   trend_scan?: { added_rows: number; candidate_rows: number; note: string };
 };
 export type Status = {

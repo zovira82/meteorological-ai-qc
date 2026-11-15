@@ -1,0 +1,19 @@
+{
+  "version": "causal-tabular-fusion-v1",
+  "seed": 20261115,
+  "fit": "2023-2024",
+  "blend_fit": "2025 H1",
+  "selection": "2025 H2",
+  "evaluation": "2026 Jan-Sep",
+  "candidates": [
+    "rf",
+    "extra_trees",
+    "hist_gb",
+    "mlp",
+    "weighted",
+    "stacked"
+  ],
+  "selection_rule": "max validation proxy F1 subject to uninjected flag rate <= 2%; no test tuning",
+  "limitation": "真实历史背景加人工注入；未注入不等于正常真值；2026曾被查看，不是盲测。RF此处按同一新特征重新训练，不冒充冻结旧系统。",
+  "data_sha256": "a555466fd81c57f31e8ca89dbdf4d255d1548c959f7d36f8ec7484e6748572cd"
+}
