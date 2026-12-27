@@ -16,9 +16,9 @@ export default function EventQuery({digest,configured,onSelect}:{digest:string;c
     catch(e){if((e as Error).name!=="AbortError")setError((e as Error).message);}
     finally{setBusy(false);}
   }
-  return <details className="event-query"><summary><Search size={16}/> 用自然语言查找事件 <span>例如：北京大兴跨度超过 6 小时、平均低于邻站 3°C 的事件</span></summary>
+  return <details className="event-query"><summary><Search size={16}/> 按描述查找事件 <span>例如：北京大兴跨度超过 6 小时、平均低于邻站 3°C 的事件</span></summary>
     <form onSubmit={e=>{e.preventDefault();void run();}}><input aria-label="自然语言事件查询" maxLength={600} value={query} onChange={e=>setQuery(e.target.value)} placeholder="描述站点、时间、温差或复核状态"/><button className="primary" disabled={busy||!configured||query.trim().length<2}>{busy?"正在解析条件…":"查找事件"}</button></form>
-    {!configured&&<p className="chart-note">连接模型后可用；原有事件搜索仍可直接使用。</p>}
+    {!configured&&<p className="chart-note">连接模型后可按描述查找。也可以直接搜索站点和日期。</p>}
     {error&&<p role="alert" className="error">{error}</p>}
     {result&&<div className="query-results"><p>{result.unsupported?"请调整查询条件":`本机计算匹配 ${result.total} 个事件`}</p><div className="query-conditions">{Object.entries(result.filters).filter(([,v])=>v!==null&&v!==undefined).map(([k,v])=><span key={k}>{labels[k]||k}：{Array.isArray(v)?v.join("、")||"不限":values[String(v)]||String(v)}</span>)}</div>
       <p className="chart-note">{result.scope} 请核对上方实际执行条件，模糊表述可能由模型转换为具体阈值。</p>

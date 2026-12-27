@@ -1,2 +1,11 @@
--r requirements-lock.txt
+# Runtime dependencies for the Web application.
+numpy==2.2.6
+pandas==2.3.3
+scipy==1.18.1
+scikit-learn==1.9.1
+joblib==1.6.0
+pillow==12.3.0
+requests==2.34.2
 psutil==7.2.2
+reportlab==4.4.9
+pypdf==6.18.0

@@ -5,3 +5,8 @@
 *.mp4 binary
 *.zip binary
 *.bundle binary
+*.bin binary
+*.webp binary
+# Demo integrity checks use the exact bytes in manifest.json.
+data/web_demo/*.csv -text -diff
+*.dem binary

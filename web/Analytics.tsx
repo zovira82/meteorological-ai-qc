@@ -1,4 +1,25 @@
-import { memo } from "react";
+import {NeighborView} from "./NeighborView";
+import {StationPhoto} from "./StationPhoto";
+import {Calendar,Heat,Coverage,Completeness,Structure,Frequency} from "./Readings"
+import {ChevronDown,ChevronRight,Maximize2,Minimize2} from 'lucide-react'
+import {ChartFact} from "./ChartFact"
+import {Distribution} from "./Distribution"
+import {PanelLeftClose,PanelLeftOpen,LineChart as Trend,Map as MapIcon,CalendarRange,Table2,BarChart3,ScatterChart as ScatterIcon,LayoutGrid,Clock,Download,ChartNoAxesCombined,ChartPie,ClipboardCheck,ChartColumnIncreasing,Grid3X3,ChartSpline} from "lucide-react"
+import {WeatherBoard,Replay,HourMatrix} from './WeatherBoard'
+const sheets:Record<string,string[]>={
+ overview:['气温与质检','逐日待查','各站温差'],
+ space:['站网回放','温度轨迹','异常日历','小时均温','逐月覆盖','气温分布'],
+ features:['交叉特征','相关矩阵','完整率','风险分布'],
+ outcomes:['待查矩阵','质检结构','按小时','按日期']
+}
+const chartIcons:Record<string,typeof Activity[]>={
+ overview:[ChartNoAxesCombined,ClipboardCheck,ChartSpline],space:[MapIcon,Trend,CalendarRange,Clock,Table2,Thermometer],
+ features:[ScatterIcon,Grid3X3,ClipboardCheck,ChartColumnIncreasing],outcomes:[LayoutGrid,ChartPie,Clock,BarChart3]
+}
+const groups:Record<string,string>={overview:'概览',space:'时空图谱',features:'特征诊断',outcomes:'异常分布'}
+import {Synoptic,DayOverview,type ComparisonCursor} from "./Explorers";
+import type { ScopeProps } from "./WorkspaceTools";
+import { memo, useRef } from "react";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import {
   ResponsiveContainer,
@@ -9,15 +30,12 @@ import {
   Tooltip,
   CartesianGrid,
   Legend,
-  BarChart,
-  Bar,
   ScatterChart,
   Scatter,
   Brush,
   ReferenceLine,
   ComposedChart,
   Area,
-  LabelList,
 } from "recharts";
 import {
   Activity,
@@ -27,24 +45,18 @@ import {
   Thermometer,
   MapPin,
 } from "lucide-react";
+import { networks } from "./networks";
+import { coord } from "./regionData";
 import { api, number, download } from "./api";
 import type { Dataset } from "./types";
 
-export const colors = ["#66c9bf", "#7da9ee", "#d9b37e", "#b59fe8", "#e88f9b"];
-function stationColor(id: string) {
-  const known: Record<string, string> = {
-    CHI0000ZBAD: colors[0],
-    CHI0000ZBSJ: colors[1],
-    CHI0000ZBTJ: colors[2],
-    METAR_ZBAA: colors[3],
-  };
-  return (
-    known[id] ||
-    colors[[...id].reduce((a, c) => a + c.charCodeAt(0), 0) % colors.length]
-  );
+export const colors = ["var(--series-a)","var(--series-b)","var(--series-c)","var(--series-d)","var(--series-e)"];
+const stationColors = new Map(networks.flatMap(r=>r.stations.map((s,i)=>[s.id,colors[i]] as const)));
+function stationColor(id:string) {
+  return stationColors.get(id)??colors[[...id].reduce((a,c)=>a+c.charCodeAt(0),0)%colors.length];
 }
-function mix(a: number[], b: number[], t: number) {
-  return `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * Math.max(0, Math.min(1, t)))).join(",")})`;
+function blend(from:string,to:string,ratio:number){
+  return "color-mix(in srgb, "+to+" "+100*Math.max(0,Math.min(1,ratio))+"%, "+from+")";
 }
 const lanes: Record<string, string> = {
   retain: "常规保留",
@@ -53,10 +65,10 @@ const lanes: Record<string, string> = {
   hard: "硬约束",
 };
 const laneColors: Record<string, string> = {
-  retain: "#6399ce",
-  candidate: "#b39be1",
-  review: "#e3b375",
-  hard: "#ef8b99",
+  retain: "var(--series-a)",
+  candidate: "var(--series-c)",
+  review: "var(--caution)",
+  hard: "var(--risk)",
 };
 type Station = {
   id: string;
@@ -132,13 +144,13 @@ export type VisualData = {
   sampled: boolean;
 };
 const tip = {
-  background: "#152b3e",
-  border: "1px solid #436077",
+  background: "var(--surface)",
+  border: "1px solid var(--rule)",
   borderRadius: 7,
-  color: "#e5edf5",
+  color: "var(--ink)",
   fontSize: 12,
 };
-const axis = { fill: "#9bb3c5", fontSize: 11 };
+const axis = { fill: "var(--dim)", fontSize: 12 };
 export function PlotPanel({
   title,
   note,
@@ -255,9 +267,10 @@ export function Trajectory({
       <Frame height={compact ? 205 : 300}>
         <ComposedChart
           data={points}
+          syncId="station-comparison" syncMethod="value"
           margin={{ left: -15, right: 12, top: 12, bottom: 0 }}
         >
-          <CartesianGrid stroke="#243c50" vertical={false} />
+          <CartesianGrid stroke="var(--rule)" vertical={false} />
           <XAxis
             dataKey="time"
             type="number"
@@ -265,7 +278,7 @@ export function Trajectory({
             ticks={ticks}
             tick={axis}
             tickFormatter={(v) =>
-              new Date(v).toISOString().slice(5, 16).replace("T", " ")
+              new Date(v).toISOString().slice(last-first>31536000000 ? 0 : 5, last-first>604800000 ? 10 : 16).replace("T", " ")
             }
             minTickGap={65}
           />
@@ -284,10 +297,10 @@ export function Trajectory({
             dataKey="range"
             name="站点温度范围"
             stroke="none"
-            fill="#567ba5"
+            fill="var(--series-b)"
             fillOpacity={hidden.length ? 0 : 0.13}
             tooltipType="none"
-            isAnimationActive={false}
+            animationDuration={380} isAnimationActive={!window.matchMedia("(prefers-reduced-motion: reduce)").matches}
           />
           {data.stations.map((s, i) => (
             <Line
@@ -299,15 +312,15 @@ export function Trajectory({
               strokeWidth={1.8}
               dot={false}
               connectNulls={false}
-              isAnimationActive={false}
+              animationDuration={380} isAnimationActive={!window.matchMedia("(prefers-reduced-motion: reduce)").matches}
             />
           ))}
           {!compact && points.length > 12 && (
             <Brush
               dataKey="time"
               height={22}
-              stroke="#426078"
-              fill="#102232"
+              stroke="var(--series-b)"
+              fill="var(--surface)"
               travellerWidth={8}
               tickFormatter={(v) => new Date(v).toISOString().slice(5, 10)}
             />
@@ -317,82 +330,11 @@ export function Trajectory({
     </>
   );
 }
-function TemperatureRanges({ data }: { data: VisualData }) {
-  const valid = data.stations.filter((s) => s.min !== null && s.max !== null);
-  if (!valid.length) return <p className="muted">当前没有有效气温。</p>;
-  const low = Math.floor(Math.min(...valid.map((s) => s.min!)) / 5) * 5,
-    high = Math.ceil(Math.max(...valid.map((s) => s.max!)) / 5) * 5;
-  const x = (n: number) => 105 + ((n - low) / Math.max(1, high - low)) * 385;
-  return (
-    <div className="temperature-ranges">
-      <svg
-        viewBox={`0 0 550 ${75 + valid.length * 44}`}
-        role="img"
-        aria-label="各站气温范围与四分位数"
-      >
-        {Array.from({ length: 5 }, (_, i) => low + ((high - low) * i) / 4).map(
-          (n, i) => (
-            <g key={i}>
-              <path
-                d={`M${x(n)} 20v${valid.length * 44}`}
-                stroke="#294356"
-                strokeDasharray="2 4"
-              />
-              <text
-                x={x(n)}
-                y={52 + valid.length * 44}
-                textAnchor="middle"
-                fill="#92b0c5"
-                fontSize="11"
-              >
-                {n.toFixed(0)}°
-              </text>
-            </g>
-          ),
-        )}
-        {valid.map((s, i) => (
-          <g key={s.id}>
-            <title>
-              {s.name} · 最低 {s.min}°C · Q1 {s.q1}°C · 中位数 {s.median}°C · Q3{" "}
-              {s.q3}°C · 最高 {s.max}°C
-            </title>
-            <text x="2" y={39 + i * 44} fill="#bcd0df" fontSize="12">
-              {s.name}
-            </text>
-            <path
-              d={`M${x(s.min!)} ${35 + i * 44}H${x(s.max!)}`}
-              stroke={stationColor(s.id)}
-              strokeWidth="2"
-            />
-            <path
-              d={`M${x(s.min!)} ${28 + i * 44}v14M${x(s.max!)} ${28 + i * 44}v14`}
-              stroke={stationColor(s.id)}
-            />
-            <rect
-              x={x(s.q1!)}
-              y={24 + i * 44}
-              width={Math.max(2, x(s.q3!) - x(s.q1!))}
-              height="22"
-              rx="3"
-              fill={stationColor(s.id)}
-              fillOpacity=".5"
-              stroke={stationColor(s.id)}
-            />
-            <path
-              d={`M${x(s.median!)} ${23 + i * 44}v24`}
-              stroke="#edf6fb"
-              strokeWidth="2"
-            />
-          </g>
-        ))}
-      </svg>
-    </div>
-  );
-}
 export function StationMap({
   data,
-  onStation,
+  onStation, selected,replay,
 }: {
+  selected?:string;replay?:boolean;
   data: VisualData;
   onStation?: (id: string) => void;
 }) {
@@ -406,12 +348,12 @@ export function StationMap({
   const minY = Math.min(...valid.map((s) => s.latitude!)),
     maxY = Math.max(...valid.map((s) => s.latitude!));
   const sx = (v: number) =>
-    75 + ((v - minX) / Math.max(0.5, maxX - minX)) * 300;
+    maxX===minX?230:75 + ((v - minX) / Math.max(0.5, maxX - minX)) * 300;
   const sy = (v: number) =>
-    220 - ((v - minY) / Math.max(0.5, maxY - minY)) * 155;
+    maxY===minY?140:220 - ((v - minY) / Math.max(0.5, maxY - minY)) * 155;
   return (
     <div className="station-map">
-      <svg viewBox="0 0 460 285" role="img" aria-label="观测站经纬度分布">
+      <svg viewBox="0 0 460 285" role="group" aria-label="观测站经纬度分布">
         <defs>
           <pattern
             id="map-grid"
@@ -422,13 +364,13 @@ export function StationMap({
             <path
               d="M40 0H0V40"
               fill="none"
-              stroke="#294153"
+              stroke="var(--rule)"
               strokeWidth=".6"
             />
           </pattern>
         </defs>
         <rect width="460" height="285" fill="url(#map-grid)" />
-        <text x="418" y="30" fill="#8ca7bb" fontSize="11">
+        <text x="418" y="30" fill="var(--dim)" fontSize="11">
           北 ↑
         </text>
         {[0, 0.5, 1].map((f) => (
@@ -437,21 +379,24 @@ export function StationMap({
             x={75 + 300 * f}
             y="275"
             textAnchor="middle"
-            fill="#6f91a9"
+            fill="var(--dim)"
             fontSize="10"
           >
-            {(minX + (maxX - minX) * f).toFixed(2)}°E
+            {coord(minX+(maxX-minX)*f)}
           </text>
         ))}
+        {selected && valid.filter(s=>s.id===selected).map(a=><g key={a.id} pointerEvents="none">
+          {valid.filter(b=>b.id!==selected).map(b=><line key={b.id} x1={sx(a.longitude!)} x2={sx(b.longitude!)} y1={sy(a.latitude!)} y2={sy(b.latitude!)} stroke="var(--sky)" strokeOpacity=".6" strokeDasharray="4 5"/>)}
+        </g>)}
         {valid.map((s, i) => (
           <g
             key={s.id}
             role={onStation ? "button" : undefined}
             tabIndex={onStation ? 0 : undefined}
-            aria-label={s.name}
+            aria-label={s.name} aria-pressed={selected===s.id}
             onClick={() => onStation?.(s.id)}
             onKeyDown={(e) => {
-              if (e.key === "Enter") onStation?.(s.id);
+              if (e.key === "Enter" || e.key === " ") {e.preventDefault();onStation?.(s.id)}
             }}
             className={onStation ? "map-point interactive" : "map-point"}
           >
@@ -484,7 +429,7 @@ export function StationMap({
               x={sx(s.longitude!) + (i % 2 ? -16 : 16)}
               y={sy(s.latitude!) - 13}
               textAnchor={i % 2 ? "end" : "start"}
-              fill="#d5e7f1"
+              fill="var(--ink)"
               fontSize="12"
             >
               {s.name}
@@ -493,10 +438,10 @@ export function StationMap({
               x={sx(s.longitude!) + (i % 2 ? -16 : 16)}
               y={sy(s.latitude!) + 3}
               textAnchor={i % 2 ? "end" : "start"}
-              fill="#8ca7bb"
+              fill="var(--dim)"
               fontSize="10"
             >
-              {s.flagged} / {s.rows} 待查
+              {replay?(s.mean==null?"缺测":s.mean.toFixed(1)+" °C"):s.flagged+" / "+s.rows+" 待查"}
             </text>
           </g>
         ))}
@@ -524,7 +469,7 @@ function HeatCells({
   return (
     <div className="heat-scroll">
       <div
-        className="heat-matrix"
+        className="heat-matrix" data-columns={xs.length}
         style={{
           gridTemplateColumns: `80px repeat(${xs.length}, minmax(${xs.length === 24 ? 14 : 28}px,1fr))`,
         }}
@@ -549,7 +494,7 @@ function HeatCells({
                   tabIndex={0}
                   className="heat-cell"
                   style={{
-                    background: c.value === null ? "#1b2b3a" : color(c.value),
+                    background: c.value === null ? "var(--well)" : color(c.value),
                   }}
                   aria-label={c.tip}
                 >
@@ -566,12 +511,7 @@ function HeatCells({
     </div>
   );
 }
-const thermal = (v: number) =>
-  `hsl(${210 - Math.max(0, Math.min(1, (v + 25) / 60)) * 180} 45% ${27 + Math.max(0, Math.min(1, (v + 25) / 60)) * 24}%)`;
-const intensity = (v: number) => mix([25, 43, 62], [119, 172, 226], v / 100);
-const alertIntensity = (v: number) =>
-  mix([35, 43, 53], [215, 152, 88], v / 100);
-export function StatusStrip({ data }: { data: VisualData }) {
+export function StatusStrip({data,go}:{data:VisualData;go:(tab:string)=>void}) {
   return (
     <div className="visual-metrics">
       {[
@@ -579,10 +519,10 @@ export function StatusStrip({ data }: { data: VisualData }) {
         [Activity, "待核查观测", number(data.flagged), "条"],
         [MapPin, "覆盖站点", data.stations.length, "站"],
         [CalendarDays, "观测日期", data.days, "天"],
-      ].map(([Icon, label, value, unit]) => {
+      ].map(([Icon, label, value, unit],i) => {
         const I = Icon as typeof Activity;
         return (
-          <div key={String(label)}>
+          <button key={String(label)} title={["查看时空图谱","查看异常分布","查看站点排行","查看逐日分布"][i]} onClick={()=>go(["space","outcomes","overview","space"][i])}>
             <I size={19} />
             <span>
               {String(label)}
@@ -590,7 +530,7 @@ export function StatusStrip({ data }: { data: VisualData }) {
                 {String(value)} <small>{String(unit)}</small>
               </strong>
             </span>
-          </div>
+          </button>
         );
       })}
     </div>
@@ -599,30 +539,58 @@ export function StatusStrip({ data }: { data: VisualData }) {
 function Analytics({
   data,
   mode = "stats",
-  onOpenEvent,
-}: {
+  onOpenEvent, scope, updateScope,
+}: ScopeProps & {
   data: Dataset;
   mode?: string;
-  onOpenEvent: (id: string) => void;
+  onOpenEvent: (id: string, ids?:string[]) => void;
 }) {
-  const [station, setStation] = useState(""),
-    [lane, setLane] = useState(""),
-    [start, setStart] = useState(""),
-    [end, setEnd] = useState(""),
-    [tab, setTab] = useState("space"),
-    [feature, setFeature] = useState("neighbor_residual");
+  const [stationTab,setStationTab]=useState("live");
+  const [large,enlarge]=useState(false)
+  useEffect(()=>{
+    if(!large)return
+    const key=(e:KeyboardEvent)=>{if(e.key==='Escape')enlarge(false)}
+    window.addEventListener('keydown',key)
+    return ()=>window.removeEventListener('keydown',key)
+  },[large])
+  const [filters,expand]=useState(false);
+  const {station,lane,start,end,tab,chart} = scope;
+  const [catalog,browse]=useState(false),[compact,collapse]=useState(false)
+  const go=(tab:string,chart=0)=>{browse(false);updateScope({tab,chart})}
+  const zoom=(start:string,end:string)=>updateScope({start,end})
+  const setStation = (station:string)=>updateScope({station});
+  const cursorRef=useRef<ComparisonCursor>(null);
+  const [retry, retryNetwork]=useState(0);
+  const networkKey=JSON.stringify([data.digest,data.trend_scan,data.fusion_scan,lane,start,end,retry]);
+  const [network, setNetwork]=useState<{key:string; data:VisualData|null}>();
+  const replay=mode==="stats" && tab==="space" && chart===0;
+  const compare = (mode==="stations" && stationTab!=="neighbor") || (replay && !!station);
+  const needsNetwork = !!station && (compare || (mode==="stats" && chart===0 && tab==="overview"));
+  useEffect(()=>{
+    if(!needsNetwork)return;
+    const controller=new AbortController();
+    const params=new URLSearchParams();
+    if(lane)params.set("lane",lane);
+    if(start)params.set("start",start);
+    if(end)params.set("end",end);
+
+    const complete=(data:VisualData|null)=>{
+      if(!controller.signal.aborted)setNetwork({key:networkKey,data});
+    };
+    api<VisualData>("analytics?"+params,undefined,controller.signal).then(complete,()=>complete(null));
+    return ()=>controller.abort();
+  },[needsNetwork,networkKey,lane,start,end]);
+  const [feature, setFeature] = useState("neighbor_residual");
+  const first = data.start.slice(0,10), last = data.end.slice(0,10);
+  const span = 1 + (Date.parse(last)-Date.parse(first))/86400000;
+  const days = [1,3,7,30,90,180].filter(n=>n<span);
+  const since = (n:number) => new Date(Date.parse(last)-(n-1)*86400000).toISOString().slice(0,10);
   const [v, setV] = useState<VisualData | null>(null),
     [error, setError] = useState(""),
     [busy, setBusy] = useState(false),
     [selectedPoint, setSelectedPoint] = useState<
       VisualData["points"][number] | null
     >(null);
-  useEffect(() => {
-    setStation("");
-    setLane("");
-    setStart("");
-    setEnd("");
-  }, [data.digest]);
   useEffect(() => {
     const c = new AbortController();
     setBusy(true);
@@ -634,7 +602,7 @@ function Analytics({
     if (start) q.set("start", start);
     if (end) q.set("end", end);
     api<VisualData>("analytics?" + q, undefined, c.signal)
-      .then(setV)
+      .then(result => { if (!c.signal.aborted) setV(result); })
       .catch((e) => {
         if (e.name !== "AbortError") setError(e.message);
       })
@@ -642,9 +610,21 @@ function Analytics({
         if (!c.signal.aborted) setBusy(false);
       });
     return () => c.abort();
-  }, [data.digest, data.trend_scan, station, lane, start, end]);
+  }, [data.digest, data.trend_scan, data.fusion_scan, station, lane, start, end]);
   const filter = (
-    <div className="analysis-filters">
+    <>
+    <div className="scope-range" data-inline={mode==="stats"&&days.length<=3&&!filters&&!station&&!lane}>
+      <button className="filter-switch" aria-expanded={filters} onClick={()=>expand(!filters)}>筛选{lane?" · "+lanes[lane]:""} {filters?"−":"＋"}</button>
+      <span><CalendarDays size={16}/>观测时段</span>
+      <div className="period">
+        {days.map(n=><button key={n} aria-pressed={start===since(n) && end===last}
+          onClick={()=>updateScope({start:since(n),end:last})}>{n===1?"最后一天":"最后 "+n+" 天"}</button>)}
+        <button aria-pressed={!start && !end} onClick={()=>updateScope({start:"",end:""})}>全时段</button>
+      </div>
+      <span className="current-period">{start||first} — {end||last} UTC</span>
+      {(start||end||station||lane)&&<button onClick={()=>updateScope({start:"",end:"",station:"",lane:""})}>清除筛选 ×</button>}
+    </div>
+    {filters&&<div className="analysis-filters">
       <label>
         站点
         <select
@@ -665,7 +645,7 @@ function Analytics({
         <select
           aria-label="分析状态"
           value={lane}
-          onChange={(e) => setLane(e.target.value)}
+          onChange={(e) => updateScope({lane:e.target.value})}
         >
           <option value="">全部状态</option>
           {Object.entries(lanes).map(([k, n]) => (
@@ -683,7 +663,7 @@ function Analytics({
           value={start}
           min={data.start.slice(0, 10)}
           max={end || data.end.slice(0, 10)}
-          onChange={(e) => setStart(e.target.value)}
+          onChange={(e) => updateScope({start:e.target.value})}
         />
       </label>
       <label>
@@ -694,21 +674,19 @@ function Analytics({
           value={end}
           min={start || data.start.slice(0, 10)}
           max={data.end.slice(0, 10)}
-          onChange={(e) => setEnd(e.target.value)}
+          onChange={(e) => updateScope({end:e.target.value})}
         />
       </label>
       <button
         onClick={() => {
-          setStation("");
-          setLane("");
-          setStart("");
-          setEnd("");
+          updateScope({station:"",lane:"",start:"",end:""});
         }}
       >
         重置
       </button>
       <span role="status">{busy ? "更新图表…" : "UTC / 同一批观测"}</span>
-    </div>
+    </div>}
+    </>
   );
   if (!v || error)
     return (
@@ -726,18 +704,28 @@ function Analytics({
         </div>
       </>
     );
+  const ids = new Set(v.points.map(p=>p.event_id).filter(Boolean));
+  const linked = data.events.filter(e=>lane?ids.has(e.id):(!station||e.station_id===station)&&e.start.slice(0,10)<=v.end.slice(0,10)&&e.end.slice(0,10)>=v.start.slice(0,10));
+  const matchingNetwork=needsNetwork && network?.key===networkKey ? network : undefined;
+  const reference=matchingNetwork?.data ?? v;
+  const networkPending=needsNetwork && !matchingNetwork;
+  const networkFailed=matchingNetwork?.data===null;
+  const caption=compare?reference:v;
+  function exportComparison(){
+    if(busy || networkPending || networkFailed)return;
+    const comparison={
+      view:replay?"replay":stationTab, selected_station:station||null, lane:lane||null,
+      timezone:"UTC", temperature_unit:"°C", time_unit:"unix_ms",
+      start_date:start||first, end_date:end||last,
+      ...(!replay && stationTab==="live"?cursorRef.current:null)
+    };
+    download({...reference,comparison},"气象智核_站点对比.json");
+  }
   const names = Object.fromEntries(v.stations.map((s) => [s.id, s.name]));
-  const temperatures = v.heat.flatMap((c) =>
-    c.value === null ? [] : [c.value],
-  );
-  const tempLow = Math.min(...temperatures),
-    tempHigh = Math.max(...temperatures);
-  const temperatureColor = (n: number) =>
-    mix(
-      [64, 107, 168],
-      [222, 183, 124],
-      (n - tempLow) / Math.max(0.1, tempHigh - tempLow),
-    );
+  const reader={v,events:linked,open:onOpenEvent,color:stationColor,station,lane,
+    from:start&&start>first?start+'T00:00:00Z':data.start,
+    to:end&&end<last?end+'T23:00:00Z':data.end,
+    day:(date:string)=>updateScope({tab:'outcomes',chart:0,start:date,end:date})}
   const trajectory = (
     <PlotPanel
       title="温度轨迹与时间探索"
@@ -748,21 +736,20 @@ function Analytics({
     </PlotPanel>
   );
   return (
-    <div className="analytics-page">
+    <div className={"analytics-page "+(mode==="stats"?"stats-live":"station-live")}>
       {filter}
-      <div className="analytics-scope">
-        <span>
-          {v.start.slice(0, 10)} 至 {v.end.slice(0, 10)} · {data.label}
-        </span>
-        <button onClick={() => download(v, "气象智核_图表数据.json")}>
-          下载图表数据
-        </button>
-      </div>
-      <StatusStrip data={v} />
+      <section className="analysis-output" data-large={large&&mode==="stats"} aria-busy={busy} inert={busy}>
+      {station&&<button className="scope-clear" onClick={()=>setStation("")}>{names[station]||station}　× 返回全网</button>}
+      {mode==="stats"&&<StatusStrip data={v} go={t=>go(t,t==="overview"?1:t==="space"?2:0)}/>}
+      {mode==="stations"&&<div className="switch-station">
+        {[["live","同步对比"],["map","站点分布"],["neighbor","邻站分析"]].map(([k,t])=><button key={k} aria-pressed={stationTab===k} onClick={()=>setStationTab(k)}>{t}</button>)}
+      </div>}
       {mode !== "stations" && (
-        <div className="analysis-tabs" role="tablist" aria-label="分析图表分组">
+        <div className="study-head">
+          <button className="fold-nav" aria-label={compact?"展开图表侧栏":"收起图表侧栏"} aria-expanded={!compact} onClick={()=>collapse(!compact)}>{compact?<PanelLeftOpen size={18}/>:<PanelLeftClose size={18}/>}</button>
+          <div className="analysis-tabs"  role="tablist" aria-label="分析图表分组">
           {[
-            ["space", "时空图谱", CalendarDays],
+            ["overview","概览",Activity],["space", "时空图谱", CalendarDays],
             ["features", "特征诊断", ChartScatter],
             ["outcomes", "异常分布", Activity],
           ].map(([id, label, Icon]) => {
@@ -772,34 +759,56 @@ function Analytics({
                 role="tab"
                 aria-selected={tab === id}
                 key={String(id)}
-                onClick={() => setTab(String(id))}
+                onClick={() => go(String(id))}
               >
                 <I size={16} />
                 {String(label)}
               </button>
             );
           })}
-          <span>标记 ≠ 已确认故障</span>
+
+        </div>
+        <select className="quick-chart" aria-label="切换统计图表" value={tab+"-"+chart} onChange={e=>{
+          const [group,index]=e.target.value.split("-");go(group,Number(index))
+        }}>
+          {Object.entries(sheets).map(([group,labels])=><optgroup key={group} label={groups[group]}>
+            {labels.map((label,i)=><option key={label} value={group+"-"+i}>{groups[group]} · {label}</option>)}
+          </optgroup>)}
+        </select>
+        <button className="expand-plot" aria-pressed={large} onClick={()=>enlarge(!large)}>{large?<Minimize2 size={16}/>:<Maximize2 size={16}/>}{large?'退出大图':'大图'}</button>
+        <button className="all-charts" aria-expanded={catalog} onClick={()=>browse(!catalog)}><Layers3 size={16}/> {catalog?'返回图表':'全部图表'} <small>17</small></button>
         </div>
       )}
-      <div className="analytics-grid" key={mode + tab} aria-busy={busy}>
+      <div className={mode==="stats"?"study-layout":"compare-layout"} data-compact={compact} data-catalog={catalog}>
+      {mode==="stats"&&!catalog&&<nav className="chart-menu" aria-label={groups[tab]}>
+        <div className="dawn-tree"><div>分析视图 <small>17</small></div>{Object.keys(groups).map((key,i)=>{const Icon=[LayoutGrid,MapIcon,ChartScatter,ChartPie][i];return <div key={key}><button aria-expanded={tab===key} onClick={()=>go(key,tab===key?chart:0)}><Icon size={18}/>{groups[key]}{key===tab?<ChevronDown size={15}/>:<ChevronRight size={15}/>}</button>{key===tab&&<div className="tree-leaves">{sheets[key].map((label,k)=><button key={label} aria-pressed={chart===k} onClick={()=>go(key,k)}>{label}</button>)}</div>}</div>})}</div>
+       {sheets[tab].map((n,i)=>{const Icon=chartIcons[tab][i];return <button key={n} aria-label={n} title={n} aria-pressed={chart===i} onClick={()=>go(tab,i)}><Icon size={18}/><span>{n}</span></button>})}{tab==="outcomes"&&chart===1?<div className="network-stamp"><b>{station?names[station]:"当前站网"}</b><small>{v.stations.length} 个观测站 · UTC</small></div>:<ChartFact v={v} tab={tab} chart={chart} feature={feature}/>}</nav>}
+      <div className="figure-stack" key={mode==='stats'?tab+chart+catalog:stationTab}>
+      {mode==="stats"&&catalog?<div className="catalog-live">{Object.entries(sheets).map(([t,list])=><section key={t}><h3>{groups[t]}</h3>{list.map((n,i)=><button key={n} onClick={()=>go(t,i)}>{n} ↗</button>)}</section>)}</div>:<>
+      {mode==="stats"&&tab==="overview"&&chart===0&&<WeatherBoard key={v.start+v.end+station+lane} v={v} network={reference} events={linked} open={onOpenEvent} zoom={zoom} station={station} select={setStation}/>}
+      {mode==="stats"&&tab==="space"&&chart===0&&<Replay key={v.start+v.end+lane} v={reference} station={station} select={setStation} map={d=><StationMap replay data={d} selected={station} onStation={id=>setStation(id===station?"":id)}/>}/>}
+      {mode==="stats"&&tab==="outcomes"&&chart===0&&<section className="panel hour-board"><h2>待核查记录 · 日期与小时</h2><HourMatrix key={v.start+v.end+station+lane} v={v} zoom={zoom}/></section>}
+      {mode==="stations"&&stationTab==="live"&&<Synoptic cursorRef={cursorRef} events={linked} open={onOpenEvent} data={reference} station={station} color={stationColor} select={setStation}/>}
+      {mode==="stats"&&tab==="overview"&&chart>0&&<DayOverview initial={chart===2?2:0} events={linked} open={onOpenEvent} key={chart+v.start+v.end+station+lane} data={v} station={station} color={stationColor} select={setStation} zoom={(start,end)=>updateScope({start,end})}/>}
+      <div className="analytics-grid" key={[mode,tab,chart,...(tab==="space"&&chart===5?[]:[v.start,v.end,station,lane])].join("/")} aria-busy={busy}>
         {mode === "stations" ? (
           <>
+            {stationTab==="map"&&<>
             <PlotPanel
               title="站点空间分布"
-              note="坐标来自原始观测，点击圆点切换站点"
+              note="点击站点聚焦，再次点击返回全网。虚线表示空间位置关系。"
             >
-              <StationMap data={v} onStation={setStation} />
+              <StationMap data={reference} selected={station} onStation={id=>setStation(id===station?"":id)} />
             </PlotPanel>
             <PlotPanel
-              title="站点观测概况"
-              note="平均温度、观测范围与待核查占比"
+              title="全网观测概况"
+              note="同一时段和质检状态下的均温、范围与待核查占比"
             >
               <div className="station-summaries">
-                {v.stations.map((s, i) => (
-                  <button key={s.id} onClick={() => setStation(s.id)}>
+                {reference.stations.map((s, i) => (
+                  <button key={s.id} aria-pressed={s.id===station} onClick={() => setStation(s.id===station?"":s.id)}>
                     <span>
-                      <i style={{ background: stationColor(s.id) }} />
+                      <StationPhoto mini id={s.id}/><i style={{ background: stationColor(s.id) }} />
                       {s.name}
                       <small>{s.rows} 条观测</small>
                     </span>
@@ -823,6 +832,8 @@ function Analytics({
                 ))}
               </div>
             </PlotPanel>
+            </>}
+            {stationTab==="neighbor"&&<NeighborView v={v} events={linked} open={onOpenEvent}>
             {trajectory}
             {v.stations.map((s, i) => (
               <PlotPanel
@@ -833,10 +844,10 @@ function Analytics({
                 <Frame height={220}>
                   <LineChart
                     data={v.series.filter((r) => r.station === s.id)}
-                    syncId="station-comparison"
+                    syncId="station-comparison" syncMethod="value"
                     margin={{ left: -15, right: 12 }}
                   >
-                    <CartesianGrid stroke="#243c50" vertical={false} />
+                    <CartesianGrid stroke="var(--rule)" vertical={false} />
                     <XAxis
                       dataKey="time"
                       tick={axis}
@@ -866,143 +877,38 @@ function Analytics({
                       strokeWidth={1.7}
                       dot={false}
                       connectNulls={false}
-                      isAnimationActive={false}
+                      animationDuration={380} isAnimationActive={!window.matchMedia("(prefers-reduced-motion: reduce)").matches}
                     />
                     <Line
                       dataKey="reference"
                       name="邻站参考"
-                      stroke="#9baec6"
+                      stroke="var(--dim)"
                       strokeDasharray="4 3"
                       dot={false}
                       connectNulls={false}
-                      isAnimationActive={false}
+                      animationDuration={380} isAnimationActive={!window.matchMedia("(prefers-reduced-motion: reduce)").matches}
                     />
                   </LineChart>
                 </Frame>
               </PlotPanel>
-            ))}
+            ))}</NeighborView>}
           </>
         ) : (
           <>
             {tab === "space" && (
               <>
-                {trajectory}
-                <PlotPanel
-                  title="异常密度日历"
-                  note="每格一天；颜色表示待核查占比，无记录的日期保持空白"
-                >
-                  <div className="calendar-grid">
-                    {v.daily.map((d) => (
-                      <button
-                        key={d.day}
-                        style={{
-                          background:
-                            d.rate === null
-                              ? "#142333"
-                              : alertIntensity(d.rate),
-                        }}
-                        title={`${d.day} · ${d.flagged}/${d.total} 条待查 · ${d.rate ?? "无数据"}%`}
-                        onClick={() => {
-                          setStart(d.day);
-                          setEnd(d.day);
-                        }}
-                      >
-                        <small>{d.day.slice(5)}</small>
-                        <b>{d.rate === null ? "—" : d.rate + "%"}</b>
-                      </button>
-                    ))}
-                  </div>
-                  <div className="heat-scale">
-                    <span>0%</span>
-                    <span />
-                    <span>100% 待核查</span>
-                  </div>
-                  {v.daily.length <= 14 && (
-                    <Frame height={140}>
-                      <BarChart
-                        data={v.daily}
-                        margin={{ left: -25, right: 8, top: 18 }}
-                      >
-                        <XAxis
-                          dataKey="day"
-                          tick={axis}
-                          tickFormatter={(v) => v.slice(5)}
-                        />
-                        <YAxis tick={axis} />
-                        <Tooltip contentStyle={tip} />
-                        <Bar
-                          dataKey="flagged"
-                          name="待核查条数"
-                          fill="#70aaa9"
-                          barSize={24}
-                          isAnimationActive={false}
-                        />
-                      </BarChart>
-                    </Frame>
-                  )}
-                </PlotPanel>
-                <PlotPanel
-                  title="小时温度热力图"
-                  note="UTC 小时均温；色阶对应当前范围，悬停查看有效样本数"
-                >
-                  <HeatCells
-                    xs={Array.from({ length: 24 }, (_, i) => String(i))}
-                    ys={v.stations.map((s) => s.name)}
-                    get={(x, y) => {
-                      const c = v.heat.find(
-                        (c) => names[c.station_id] === y && c.hour === +x,
-                      );
-                      return {
-                        value: c?.value ?? null,
-                        tip: `${y} ${x}:00 UTC · ${c?.value?.toFixed(2) ?? "缺测"} °C · ${c?.count ?? 0} 条有效观测`,
-                      };
-                    }}
-                    color={temperatureColor}
-                  />
-                  <div className="heat-scale temperature">
-                    <span>
-                      {Number.isFinite(tempLow) ? tempLow.toFixed(1) : "—"}°C
-                    </span>
-                    <span />
-                    <span>
-                      {Number.isFinite(tempHigh) ? tempHigh.toFixed(1) : "—"}°C
-                    </span>
-                  </div>
-                </PlotPanel>
-                <PlotPanel
-                  title="逐月气温时次覆盖"
-                  note="唯一有效气温小时 / 当前资料与所选日期交集的应有小时"
-                  wide={v.monthly.length / v.stations.length > 12}
-                >
-                  <HeatCells
-                    xs={[...new Set(v.monthly.map((x) => x.month))]}
-                    ys={v.stations.map((s) => s.name)}
-                    get={(x, y) => {
-                      const c = v.monthly.find(
-                        (c) => c.month === x && names[c.station] === y,
-                      );
-                      return {
-                        value: c?.value ?? null,
-                        tip: `${y} ${x} · ${c?.observed ?? 0}/${c?.expected ?? 0} 小时 · ${c?.value ?? "缺测"}%`,
-                      };
-                    }}
-                    color={intensity}
-                    format={(n) => n.toFixed(0) + "%"}
-                  />
-                </PlotPanel>
-                <PlotPanel
-                  title="各站气温分布"
-                  note="横线为最小至最大值，箱体为中间 50%，白线为中位数"
-                >
-                  <TemperatureRanges data={v} />
-                </PlotPanel>
+                {chart===1&&trajectory}
+                {chart===2&&<Calendar {...reader}/>}
+                {chart===3&&<Heat {...reader}/>}
+                {chart===4&&<Coverage {...reader}/>}
+                {chart===5&&<Distribution data={v} events={linked} open={onOpenEvent} color={stationColor}/>}
               </>
             )}
             {tab === "features" && (
               <>
-                <PlotPanel
+                {chart===1&&<PlotPanel
                   title="Spearman 特征相关性"
-                  note="成对有效样本至少 6 条；常量或不足样本显示空缺，相关不等于因果"
+                  note="每对指标至少需要 6 条有效样本。常量和样本不足的格子留空。"
                 >
                   <HeatCells
                     xs={Object.values(v.features)}
@@ -1016,64 +922,12 @@ function Analytics({
                         tip: `${x} / ${y} · ρ ${c?.value?.toFixed(3) ?? "不可计算"} · n=${c?.n ?? 0}`,
                       };
                     }}
-                    color={(n) =>
-                      mix(
-                        [27, 43, 60],
-                        n >= 0 ? [103, 176, 190] : [219, 137, 133],
-                        Math.abs(n),
-                      )
-                    }
+                    color={(n)=>blend("var(--cell-base)",n>=0?"var(--cell-high)":"var(--cell-low)",Math.abs(n))}
                     format={(n) => (Math.abs(n) < 0.05 ? 0 : n).toFixed(1)}
                   />
-                </PlotPanel>
-                <PlotPanel
-                  title="气象要素与特征完整率"
-                  note="分母为当前筛选的观测行数；缺测值未补零"
-                >
-                  <Frame height={400}>
-                    <BarChart
-                      data={v.completeness}
-                      layout="vertical"
-                      margin={{ left: 20, right: 45 }}
-                    >
-                      <CartesianGrid stroke="#243c50" horizontal={false} />
-                      <XAxis
-                        type="number"
-                        domain={[0, 100]}
-                        tick={axis}
-                        unit="%"
-                      />
-                      <YAxis
-                        type="category"
-                        dataKey="name"
-                        tick={axis}
-                        width={72}
-                      />
-                      <Tooltip
-                        contentStyle={tip}
-                        formatter={(v) => (typeof v === "number" ? v + "%" : v)}
-                      />
-                      <Bar
-                        name="完整率"
-                        dataKey="value"
-                        fill="#7cabc9"
-                        barSize={10}
-                        radius={[0, 3, 3, 0]}
-                        background={{ fill: "#1b3448" }}
-                        isAnimationActive={false}
-                      >
-                        <LabelList
-                          dataKey="value"
-                          position="right"
-                          formatter={(v: unknown) => String(v) + "%"}
-                          fill="#b7cfdf"
-                          fontSize={10}
-                        />
-                      </Bar>
-                    </BarChart>
-                  </Frame>
-                </PlotPanel>
-                <PlotPanel
+                </PlotPanel>}
+                {chart===2&&<Completeness {...reader}/>}
+                {chart===0&&<PlotPanel
                   title="交叉特征与异常点"
                   note={`${v.sampled ? "按状态确定性抽样" : "全部观测"} · ${v.points.length} 条（缺坐标的点不绘制）`}
                   extra={
@@ -1090,7 +944,7 @@ function Analytics({
                 >
                   <Frame height={280}>
                     <ScatterChart margin={{ left: -12, right: 14, bottom: 12 }}>
-                      <CartesianGrid stroke="#243c50" />
+                      <CartesianGrid stroke="var(--rule)" />
                       <XAxis
                         dataKey="model_probability"
                         type="number"
@@ -1106,7 +960,7 @@ function Analytics({
                       />
                       <Tooltip
                         contentStyle={tip}
-                        cursor={{ stroke: "#8ca7bb" }}
+                        cursor={{ stroke: "var(--dim)" }}
                         content={({ active, payload }) => {
                           const p = payload?.[0]?.payload;
                           return active && p ? (
@@ -1142,7 +996,7 @@ function Analytics({
                               entry.payload as VisualData["points"][number],
                             )
                           }
-                          isAnimationActive={false}
+                          animationDuration={380} isAnimationActive={!window.matchMedia("(prefers-reduced-motion: reduce)").matches}
                         />
                       ))}
                       <Legend wrapperStyle={{ fontSize: 11 }} />
@@ -1193,7 +1047,7 @@ function Analytics({
                       </div>
                       {selectedPoint.event_id ? (
                         <button
-                          onClick={() => onOpenEvent(selectedPoint.event_id!)}
+                          onClick={() => onOpenEvent(selectedPoint.event_id!,linked.map(x=>x.id))}
                         >
                           进入对应事件复核
                         </button>
@@ -1202,17 +1056,17 @@ function Analytics({
                       )}
                     </div>
                   )}
-                </PlotPanel>
-                <PlotPanel
+                </PlotPanel>}
+                {chart===3&&<PlotPanel
                   title="风险分数分布"
-                  note="0.1 分一组，每个状态内部占比；模型分数不是设备故障概率"
+                  note="每 0.1 分一组，按质检状态分别计算组内占比。"
                 >
                   <Frame height={280}>
                     <LineChart
                       data={v.scores}
                       margin={{ left: -12, right: 14 }}
                     >
-                      <CartesianGrid stroke="#243c50" vertical={false} />
+                      <CartesianGrid stroke="var(--rule)" vertical={false} />
                       <XAxis dataKey="bin" tick={axis} interval={1} />
                       <YAxis tick={axis} unit="%" />
                       <Tooltip contentStyle={tip} />
@@ -1227,104 +1081,43 @@ function Analytics({
                             stroke={laneColors[k]}
                             strokeWidth={2}
                             dot={{ r: 3 }}
-                            isAnimationActive={false}
+                            animationDuration={380} isAnimationActive={!window.matchMedia("(prefers-reduced-motion: reduce)").matches}
                           />
                         ))}
                     </LineChart>
                   </Frame>
-                </PlotPanel>
+                </PlotPanel>}
               </>
             )}
             {tab === "outcomes" && (
               <>
-                <PlotPanel
-                  title="质检状态结构"
-                  note="各站观测条数，颜色在所有图表中保持一致"
-                >
-                  <Frame>
-                    <BarChart
-                      data={v.stations}
-                      layout="vertical"
-                      margin={{ left: 18, right: 18 }}
-                    >
-                      <XAxis type="number" tick={axis} />
-                      <YAxis
-                        type="category"
-                        dataKey="name"
-                        width={82}
-                        tick={axis}
-                      />
-                      <Tooltip contentStyle={tip} />
-                      <Legend wrapperStyle={{ fontSize: 11 }} />
-                      {Object.keys(lanes).map((k) => (
-                        <Bar
-                          key={k}
-                          dataKey={k}
-                          name={lanes[k]}
-                          stackId="lanes"
-                          fill={laneColors[k]}
-                          barSize={22}
-                          isAnimationActive={false}
-                        />
-                      ))}
-                    </BarChart>
-                  </Frame>
-                </PlotPanel>
-                <PlotPanel
-                  title="异常记录小时分布"
-                  note="UTC 小时；统计待核查观测条数，不是事件数"
-                >
-                  <Frame>
-                    <BarChart data={v.hourly} margin={{ left: -18, right: 14 }}>
-                      <CartesianGrid stroke="#243c50" vertical={false} />
-                      <XAxis dataKey="hour" tick={axis} interval={3} />
-                      <YAxis tick={axis} allowDecimals={false} />
-                      <Tooltip contentStyle={tip} />
-                      <Bar
-                        dataKey="flagged"
-                        name="待核查观测"
-                        fill="#e3b375"
-                        radius={[3, 3, 0, 0]}
-                        isAnimationActive={false}
-                      />
-                    </BarChart>
-                  </Frame>
-                </PlotPanel>
-                <PlotPanel
-                  title="异常记录日期分布"
-                  note="保留零告警日期；没有观测与有观测但未标记是不同情况"
-                  wide
-                >
-                  <Frame>
-                    <BarChart data={v.daily} margin={{ left: -10, right: 16 }}>
-                      <CartesianGrid stroke="#243c50" vertical={false} />
-                      <XAxis dataKey="day" tick={axis} minTickGap={40} />
-                      <YAxis tick={axis} />
-                      <Tooltip contentStyle={tip} />
-                      <Legend wrapperStyle={{ fontSize: 11 }} />
-                      <Bar
-                        dataKey="total"
-                        name="观测总数"
-                        fill="#355a7c"
-                        isAnimationActive={false}
-                      />
-                      <Bar
-                        dataKey="flagged"
-                        name="待核查观测"
-                        fill="#d6ae76"
-                        isAnimationActive={false}
-                      />
-                    </BarChart>
-                  </Frame>
-                </PlotPanel>
+                {chart===1&&<Structure {...reader} lanes={lanes} colors={laneColors} inspectRange={(id,from,to,status)=>updateScope({station:id,start:from,end:to,lane:status||lane,tab:"outcomes",chart:0})}/>}
+                {(chart===2||chart===3)&&<Frequency {...reader} daily={chart===3}/>}
               </>
             )}
           </>
         )}
       </div>
-      <p className="chart-note">
-        所有图表使用当前载入资料及筛选条件。完整率、分布和相关性基于全量筛选记录；仅曲线聚合、散点抽样用于控制绘图开销。
-      </p>
+      </>}
+      </div></div>
+      <footer className="study-footer">
+      {linked.length>0 && <details className="linked-events">
+        <summary>{v.sampled ? "抽样观测" : "本次筛选"}关联 {linked.length} 个事件</summary>
+        <div>{linked.map(e=><button disabled={busy} key={e.id} onClick={()=>onOpenEvent(e.id,linked.map(x=>x.id))}>
+          <b>{e.station}</b> {e.title} <small>{e.start.slice(5,16).replace("T"," ")} UTC ↗</small>
+        </button>)}</div>
+      </details>}
+      <div className="data-caption">
+        {networkPending ? <span role="status">正在加载全网参照…</span> : networkFailed ?
+          <><span role="alert">全网参照加载失败，当前仅显示所选站</span><button onClick={()=>retryNetwork(n=>n+1)}>重试</button></> :
+          <span>{compare && caption.stations.length+" 站 · "}{caption.bucket_hours} 小时聚合 · {number(caption.rows)} 条观测{caption.sampled?" · 散点已抽样":""}</span>}
+        {compare && !networkFailed && <button disabled={busy||networkPending} onClick={exportComparison}><Download size={15}/> 下载对比数据</button>}
+        {(!compare || station) && <button disabled={busy} onClick={()=>download(v,"气象智核_图表数据.json")}><Download size={15}/>
+          {compare?"仅下载"+(names[station]||station)+"（"+number(v.rows)+" 条）":"下载图表数据"}
+        </button>}
+      </div>
+      </footer>
+      </section>
     </div>
   );
 }

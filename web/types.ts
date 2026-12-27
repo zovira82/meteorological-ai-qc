@@ -62,6 +62,7 @@ export type Receipt = {
 export type Event = {
   id: string;
   station: string;
+  representative?:string;
   station_id: string;
   start: string;
   end: string;
@@ -75,6 +76,7 @@ export type Event = {
   duration_hours: number;
 };
 export type Detail = {
+  decisions?:{time:string;conclusion:string;priority:string;documents:number;digest:string}[];
   pending_documents?: number;
   confirmed_documents?: number;
   fusion?: { summary: {selected: string; threshold: number}; rows: {time: string; model_probability: number; fusion_score: number; fusion_candidate: boolean}[] } | null;
@@ -111,6 +113,7 @@ export type Dataset = {
   trend_scan?: { added_rows: number; candidate_rows: number; note: string };
 };
 export type Status = {
+  example_vision?: boolean;
   state: string;
   error?: string;
   digest?: string;

@@ -1,0 +1,56 @@
+#root .app-shell .add-material:has(>.ir-actions) {grid-template-columns:minmax(0,1fr)!important}
+#root .app-shell .ir-actions {display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#root .app-shell .document-panel .replay-open {
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;font-size:14px;
+  background:var(--surface);color:var(--tone);border:1px solid var(--rule);border-radius:10px;padding:6px 12px;
+}
+#root .app-shell dialog.inspection-replay {
+  position:fixed;margin:auto;width:min(1020px,94vw);max-width:94vw;max-height:92dvh;overflow:auto;
+  padding:0;background:var(--surface);color:var(--ink);border:1px solid var(--rule);border-radius:22px;
+  box-shadow:0 24px 70px #031a3344;font-size:15px;line-height:1.55;
+  &::backdrop{background:#071d34a3;backdrop-filter:blur(6px)}
+  & button {background:transparent!important;border:none!important;box-shadow:none!important;padding:6px!important;color:var(--tone)!important;font-size:14px;font-weight:600;display:inline-flex;gap:6px;align-items:center}
+  & button:hover {text-decoration:underline}
+  & small,& dt{font-size:14px;color:var(--dim);display:block}
+  & .ir-top,& .ir-title,& .ir-foot{display:flex;gap:10px;align-items:center}
+  & .ir-top{padding:14px 24px;border-bottom:1px solid var(--rule);color:var(--tone)}
+  & .ir-top b,& .ir-title b{font-size:19px;color:var(--ink)}
+  & .ir-top span{font-size:13px;background:color-mix(in srgb,var(--tone) 10%,transparent);border-radius:6px;padding:2px 7px}
+  & .ir-top button{margin-left:auto}
+  & .ir-grid{display:grid;grid-template-columns:47% 53%}
+  & .ir-left{background:color-mix(in srgb,var(--tone) 5%,transparent);border-right:1px solid var(--rule)}
+  & .ir-station{position:relative;padding:32px;color:white;background:linear-gradient(94deg,#052c44ef,#052c4480 47%,#03172c10),url(/assets/landmarks/ZBAD.webp) 58% 55%/cover}
+  & .ir-station b{color:white!important;display:block;font-size:34px;line-height:1.35;margin:8px 0}
+  & .ir-station span,& .ir-station small{display:flex;align-items:center;gap:6px;color:#e3f8ff!important;font-size:14px}
+  & .ir-station a{position:absolute;right:16px;bottom:14px;color:white;background:#05182799;font-size:12px;padding:3px 7px;border-radius:6px}
+  & .ir-main{padding:22px 32px;min-width:0}
+  & .ir-title,& .ir-foot{justify-content:space-between}
+  & .ir-time{padding-top:30px;position:relative;margin:16px 0 12px}
+  & .ir-time em{position:absolute;left:33.33%;transform:translateX(-50%);top:0;color:var(--tone);font-size:14px;font-weight:700;font-style:normal}
+  & .ir-time div{height:5px;background:color-mix(in srgb,var(--tone) 24%,transparent);border-radius:5px;position:relative;margin:0 0 10px}
+  & .ir-time div:after{content:"";position:absolute;top:50%;left:33.33%;transform:translate(-50%,-50%);width:11px;height:11px;border-radius:50%;border:3px solid var(--surface);background:var(--tone)}
+  & .ir-time small{display:inline-block;font-size:13px}
+  & .ir-time small:last-child{float:right}
+  & dl{margin:0}
+  & dl div{display:flex;gap:20px;padding:12px 0;border-top:1px solid var(--rule)}
+  & dt{flex:none}
+  & dd{margin:0;font-variant-numeric:tabular-nums}
+  & .ir-right{display:flex;flex-direction:column;gap:16px;overflow-wrap:anywhere}
+  & .ir-right img{width:100%;border:1px solid var(--rule);border-radius:8px}
+  & .ir-result{margin-bottom:2px}
+  & .ir-result b{font-size:30px;color:var(--tone);margin-right:14px;vertical-align:middle}
+  & .ir-result span{font-size:15px;color:var(--dim)}
+  & .ir-reason{display:flex;gap:14px}
+  & .ir-reason svg{stroke:var(--tone)!important;width:32px;height:32px;flex:none;padding:6px;border-radius:10px;background:color-mix(in srgb,var(--tone) 10%,transparent);color:var(--tone)}
+  & .ir-reason b{font-size:16px}
+  & p{font-size:15px;line-height:1.6;margin:3px 0 0;text-align:left;color:var(--dim)}
+  & .ir-foot{margin-top:auto;padding-top:10px;border-top:1px solid var(--rule)}
+  @media(max-width:800px){
+    & .ir-grid{grid-template-columns:1fr}
+    & .ir-left:has([aria-pressed=true]) :is(dl,.ir-time,.ir-station){display:none}
+    & .ir-main,& .ir-top,& .ir-station{padding:14px}
+    & .ir-top{position:sticky;top:0;background:var(--surface);z-index:1}
+    & .ir-top b{font-size:16px}
+    & .ir-foot{flex-wrap:wrap}
+  }
+}

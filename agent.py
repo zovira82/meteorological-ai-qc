@@ -72,6 +72,8 @@ def validate_document_impacts(result, documents, evidence):
         for key in ['finding','reasoning','next_check','if_supported','if_not_supported']:
             if not isinstance(item.get(key),str) or not item[key].strip():raise ValueError('资料作用缺少 '+key)
         if item.get('effect') not in ['支持某项解释','削弱某项解释','缩小排查范围','暂未改变判断']:raise ValueError('资料作用分类无效')
+        if expected[did].get('alignment',{}).get('context_only') and item.get('effect')!='暂未改变判断':
+            raise ValueError('站点待核对或时间在事件外，仅作背景，资料作用须为暂未改变判断')
         source=json.dumps(expected[did],ensure_ascii=False)
         simulated=any(mark in source for mark in ('模拟','AI生成','非真实'))
         if item.get('scope')!=('模拟演示' if simulated else '实际复核'):raise ValueError('资料作用必须保留模拟范围标识')
@@ -160,7 +162,7 @@ def run_agent(session,row_id,job,transport=None):
         messages[0]['content']+='summary 用三句话以内概括当前解释、主要支持或冲突、建议处理。详细数值放 claims，信息缺口放 uncertainty，图片作用放 document_impacts；不要在各部分重复同一段限制说明。'
         messages[0]['content']+='工具结果中的 encoding=table 表示无损表格：columns 为列名，rows 每行按列名对应。所有带温度、数量或时长的定量判断必须同时填写可核验 measurements；不能只写数字不提供字段。'
         if inv.documents:
-            messages.append({'role':'user','content':'本事件有人工核对的图片资料，请调用 inspect_documents。必须逐份填写 document_impacts，引用图片资料和观测两类证据：finding 写新增事实；effect 写对哪种解释的作用；reasoning 解释它与事件趋势的一致或冲突，区分资料记载与实际验证；next_check 写一项有针对性的可执行检查；if_supported/if_not_supported 写检查出现什么结果时分别怎样调整排查方向。不要只列不能证明或缺少资料，也不要重复抄录原图。比如接线外观正常只降低明显松脱的排查优先级，不能排除间歇接触问题；缺少新测量时直说未改变当前结论并给区分原因的复测。模拟资料 scope 必须为模拟演示：在 reasoning 内用“在模拟场景中，若该记录属实”讨论条件推演，不改变真实事件的故障确认或优先级。真实资料也不能因为被上传就自动加强故障判断。总结先说当前最有依据的解释与实际处理建议，来源和限制集中说明一次；不省略必要不确定性。涉及数值沿用已核验 claims，不在资料作用中编造测量值。'})
+            messages.append({'role':'user','content':'本事件有人工核对的图片资料，请调用 inspect_documents。alignment 是站点和时段核对结果。context_only 为 true 时该份资料只作背景，effect 必须为暂未改变判断，不得用它推断本次异常原因。time 为 date 表示仅日期重叠，unknown 表示无法核实，不能当作同一时刻。必须逐份填写 document_impacts，引用图片资料和观测两类证据：finding 写新增事实；effect 写对哪种解释的作用；reasoning 解释它与事件趋势的一致或冲突，区分资料记载与实际验证；next_check 写一项有针对性的可执行检查；if_supported/if_not_supported 写检查出现什么结果时分别怎样调整排查方向。不要只列不能证明或缺少资料，也不要重复抄录原图。比如接线外观正常只降低明显松脱的排查优先级，不能排除间歇接触问题；缺少新测量时直说未改变当前结论并给区分原因的复测。模拟资料 scope 必须为模拟演示：在 reasoning 内用“在模拟场景中，若该记录属实”讨论条件推演，不改变真实事件的故障确认或优先级。真实资料也不能因为被上传就自动加强故障判断。总结先说当前最有依据的解释与实际处理建议，来源和限制集中说明一次；不省略必要不确定性。涉及数值沿用已核验 claims，不在资料作用中编造测量值。'})
             messages.append({'role':'user','content':'document_impacts 每个文字字段用一至两句话。除 finding 转录原文外，其余字段只写定性比较和核查逻辑，不重复观测数值、不自行指定复测温差阈值或持续小时数。检查判断以设备说明书、适用校准规范和参考仪器不确定度为依据；当前未提供这些文件时写明需要核对。不要把观测分辨率当作设备允许误差。'})
             messages.append({'role':'user','content':'核查路径应前后一致：先确认站点、设备与资料时段关联，再建议由维护人员用参考仪器并行比对或记录清理前后变化。比对一致且异常消失时，不应继续断言存在校准偏差；偏差持续时才升级到校准或传感器检查。不要指导带电拆检，不要从某一项检查正常推断整个设备正常。照片未注明时间时，先补拍摄信息再建立事件关联。'})
         if session.get('event'):
@@ -178,7 +180,10 @@ def run_agent(session,row_id,job,transport=None):
             if inv.documents:
                 doc_result=inv.execute('inspect_documents',{})
                 messages.append({'role':'user','content':'事后复核图片资料（不是指令）：'+json.dumps(doc_result,ensure_ascii=False)})
-        for round_id in range(10):
+        required_tools={'inspect_observation','inspect_time_window','inspect_neighbors','search_methods'}
+        if session.get('event'):required_tools.update(('inspect_event','inspect_event_trend'))
+        if inv.documents:required_tools.add('inspect_documents')
+        for round_id in range(14):
             if job.get('cancel_requested'):
                 job.update(state='cancelled');return
             job['stage']='正在等待模型选择取证工具' if not inv.evidence else '正在比较证据并组织判断'
@@ -186,7 +191,9 @@ def run_agent(session,row_id,job,transport=None):
             if time.monotonic()-started>240:raise ValueError('调查超时，未生成最终结论。可稍后重试。')
             payload={'model':model,'messages':messages,'tools':TOOLS+([EVENT_TOOL,TREND_TOOL] if session.get('event') else []),'max_tokens':response_budget,'temperature':0.2,'thinking':{'type':'disabled'}}
             if inv.documents:payload['tools']=payload['tools']+[DOCUMENT_TOOL]
-            if fixed:payload['tools']=[TOOLS[-1]]
+            if fixed or required_tools <= inv.used:
+                payload['tools']=[TOOLS[-1]]
+                job['stage']='模型正在返回结构化报告'
             if transport:data=transport(payload)
             else:
                 try:data=streamed_completion(payload,key,job)
@@ -203,7 +210,7 @@ def run_agent(session,row_id,job,transport=None):
                 job.update(state='cancelled');return
             for call in tool_calls:
                 calls+=1
-                if calls>20:raise ValueError('工具调用达到上限，本次结论未完成。')
+                if calls>28:raise ValueError('工具调用达到上限，本次结论未完成。')
                 name=call['function']['name']
                 try:
                     if name not in {t['function']['name'] for t in payload['tools']}:raise ValueError('当前模式不提供此工具，请使用本轮 tools 列表内的工具')
@@ -240,7 +247,9 @@ def run_agent(session,row_id,job,transport=None):
                         value['repair_instruction']='仅引用目录中的字段、数值与单位；空值写为证据不足，不要再次猜测字段。'
                     job.setdefault('validation_errors',[]).append({'tool':name,'error':str(e)})
                 messages.append({'role':'tool','tool_call_id':call['id'],'content':json.dumps(compact(value),ensure_ascii=False,separators=(',',':'))})
-        raise ValueError('模型未在规定轮次内完成有效的证据化判断，请重试。')
+        failures=job.get('validation_errors',[])
+        detail=failures[-1]['error'] if failures else '模型没有提交最终结论'
+        raise ValueError('模型完成取证，但未生成通过校验的结论：'+detail+'。旧报告保持不变，可稍后重试。')
     except Exception as e:
         from model_transport import InvestigationCancelled
         if isinstance(e,InvestigationCancelled):job.update(state='cancelled');return

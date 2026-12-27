@@ -23,6 +23,7 @@ POOL=ThreadPoolExecutor(max_workers=1)
 AI_POOL=ThreadPoolExecutor(max_workers=1)
 VISION_POOL=ThreadPoolExecutor(max_workers=1)
 SESSIONS={}
+LAB_LOCK=threading.Lock()
 LOCK=threading.RLock()
 DEMO=None
 NAMES={'CHI0000ZBAD':'北京大兴','CHI0000ZBTJ':'天津滨海','CHI0000ZBSJ':'石家庄正定','METAR_ZBAA':'北京首都'}
@@ -59,6 +60,10 @@ def analyze(session, raw=None, full=False):
         traceback.print_exc()
 class Handler(SimpleHTTPRequestHandler):
     def __init__(self,*args,**kwargs): super().__init__(*args,directory=str(ROOT/'dist'),**kwargs)
+    def end_headers(self):
+        if urlparse(self.path).path in ('/', '/index.html'):
+            self.send_header('Cache-Control', 'no-store')
+        super().end_headers()
     def session(self):
         cookies=SimpleCookie(self.headers.get('Cookie',''))
         self.cookie_name='observatory_'+str(self.server.server_port)
@@ -86,7 +91,7 @@ class Handler(SimpleHTTPRequestHandler):
         s=self.session();q={k:v[0] for k,v in parse_qs(url.query).items()}
         try:
             if url.path=='/api/health':return self.send({'application':'observatory-web','instance':str(ROOT),'version':'0.3.0'})
-            if url.path=='/api/status':return self.send({**{k:s.get(k) for k in ['state','error','digest']},'ai_configured':bool(s.get('api_key') or config()['DEEPSEEK_API_KEY']),'remembered':bool(load_connection(ROOT)),'ai_model':s.get('ai_model') or config()['DEEPSEEK_MODEL'] or 'deepseek-flash'})
+            if url.path=='/api/status':return self.send({**{k:s.get(k) for k in ['state','error','digest']},'example_vision':True,'ai_configured':bool(s.get('api_key') or config()['DEEPSEEK_API_KEY']),'remembered':bool(load_connection(ROOT)),'ai_model':s.get('ai_model') or config()['DEEPSEEK_MODEL'] or 'deepseek-flash'})
             if url.path=='/api/methods':
                 from agent import METHODS
                 from knowledge_base import corpus
@@ -146,7 +151,7 @@ class Handler(SimpleHTTPRequestHandler):
                     'label':s['label'],'trend_scan':s.get('trend_scan'),'fusion_scan':s.get('fusion_scan'),'start':df.time.min().isoformat(),'end':df.time.max().isoformat(),
                     'stations':[{'id':x,'name':NAMES.get(x,x)} for x in df.station_id.unique()],
                     'feedback':{'reviews':len(feedback),'compared':len(opinions),'disagreements':sum(not r['agrees_with_ai'] for r in opinions)}})
-            if url.path=='/api/event':
+            if url.path in ('/api/event','/api/event-pdf'):
                 import multimodal
                 detail=event_detail(s,q.get('id'))
                 docs=multimodal.confirmed_evidence(s['digest'],q.get('id'))
@@ -154,6 +159,16 @@ class Handler(SimpleHTTPRequestHandler):
                 detail['confirmed_documents']=len(docs)
                 detail['pending_documents']=sum(r['state'] in ('draft','queued','running') for r in multimodal.records(s['digest'],q.get('id')))
                 detail['documents_changed']=bool(detail['report'] and detail['report'].get('documents_digest',multimodal.evidence_digest([]))!=detail['documents_digest'])
+                reports=[j['report'] for j in s.get('ai_jobs',[]) if j.get('digest')==s['digest'] and j.get('event_id')==q.get('id') and j.get('state')=='done' and j.get('report')]
+                detail['decisions']=[dict(time=r.get('created_at_utc',''),conclusion=r['result'].get('conclusion',''),priority=r['result'].get('priority',''),documents=len(r['result'].get('document_impacts') or []),digest=r.get('documents_digest','')) for r in reports]
+                if url.path=='/api/event-pdf':
+                    if q.get('digest')!=s['digest']:raise ValueError('批次已更换，请重新选择事件')
+                    from case_pdf import make_pdf
+                    with multimodal.LOCK:
+                        attachments=[(r,multimodal.image_path(r)) for r in multimodal.records(s['digest'],q['id']) if r['state']=='confirmed']
+                        if multimodal.evidence_digest(multimodal.confirmed_evidence(s['digest'],q['id']))!=detail['documents_digest']:
+                            raise ValueError('资料已更换，请重新导出')
+                    return self.send(make_pdf(detail,attachments),mime='application/pdf',filename='review-'+q['id']+'.pdf')
                 return self.send(detail)
             if url.path=='/api/event-export':
                 items=event_list(s)
@@ -192,6 +207,7 @@ class Handler(SimpleHTTPRequestHandler):
                     out[col]=out[col].map(lambda v: "'"+v if isinstance(v,str) and v.startswith(('=','+','-','@')) else v)
                 return self.send(out.to_csv(index=False).encode('utf-8-sig'),mime='text/csv; charset=utf-8',filename='weatherqc_results.csv')
             self.send({'error':'接口不存在'},404)
+        except ValueError as e:self.send({'error':str(e)},400)
         except Exception:
             traceback.print_exc();self.send({'error':'请求失败，请检查筛选条件或本机日志。'},400)
     def do_POST(self):
@@ -201,6 +217,11 @@ class Handler(SimpleHTTPRequestHandler):
         if length>20*1024*1024:return self.send({'error':'文件不得超过20MB'},413)
         body=self.rfile.read(length)
         try:
+            if self.path=='/api/experiment':
+                from regional_lab import simulate
+                if not LAB_LOCK.acquire(blocking=False):return self.send({'error':'另一次试验还在计算，请稍后重试'},409)
+                try:return self.send(simulate(json.loads(body),load_bundle()[0]))
+                finally:LAB_LOCK.release()
             if self.path=='/api/event-query':
                 if s.get('state')!='ready':raise ValueError('请先载入观测')
                 data=json.loads(body)
@@ -219,7 +240,7 @@ class Handler(SimpleHTTPRequestHandler):
                     answer['digest']=digest
                     return self.send(answer)
                 finally:s['query_running']=False
-            if self.path in ('/api/document-upload','/api/document-confirm','/api/document-revoke','/api/document-retry'):
+            if self.path in ('/api/example-vision','/api/document-match','/api/document-upload','/api/document-confirm','/api/document-revoke','/api/document-retry'):
                 import multimodal
                 if s.get('state')!='ready':raise ValueError('请先载入观测')
                 data=json.loads(body)
@@ -227,6 +248,21 @@ class Handler(SimpleHTTPRequestHandler):
                 event=next((e for e in s['events'] if e['id']==data.get('event_id')),None)
                 if not event:raise ValueError('事件不存在')
                 cfg=config();key=s.get('api_key') or cfg['DEEPSEEK_API_KEY'];model=s.get('ai_model') or cfg['DEEPSEEK_MODEL'] or 'deepseek-flash'
+                if self.path=='/api/example-vision':
+                    if not key:raise ValueError('请先配置支持图片的模型')
+                    with LOCK:
+                        if s.get('reading_sample'):raise ValueError('上一张示例仍在识别中')
+                        s['reading_sample']=True
+                    try:
+                        result=VISION_POOL.submit(multimodal.read_example,data.get('example'),key,model).result()
+                        result['alignment']=multimodal.alignment(result['extraction'],event)
+                        return self.send(result)
+                    finally:
+                        with LOCK:s['reading_sample']=False
+                if self.path=='/api/document-match':
+                    fields=data.get('fields',{})
+                    if not isinstance(fields,dict) or not all(isinstance(fields.get(k,''),str) and len(fields.get(k,''))<=2500 for k in ('station','record_time')):raise ValueError('站点或时间格式错误')
+                    return self.send(multimodal.alignment(fields,event))
                 if self.path in ('/api/document-upload','/api/document-retry'):
                     if not key:raise ValueError('请先连接支持图片输入的 DeepSeek 模型')
                     with LOCK:

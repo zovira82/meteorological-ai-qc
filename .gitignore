@@ -18,3 +18,13 @@ dist/
 *.bundle
 提交材料/*运行与源码/
 提交材料/*.zip
+.pytest_cache/
+.local-backups/
+*.py[cod]
+*.tsbuildinfo
+coverage/
+data/uploads/
+data/attachments/
+.envrc
+*.pem
+*.key

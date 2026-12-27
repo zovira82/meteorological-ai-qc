@@ -1,0 +1,381 @@
+/* A single blue observatory identity across all pages. */
+:root{--accent:#69aaf1;--teal:#69aaf1}
+.app-shell.workspace-mode{background:#f4f8fc;color:#203b56}
+.app-shell.workspace-mode .sidebar{background:linear-gradient(165deg,#0a1b2c,#0c2239 68%,#0b1b2e);color:#dceaf8}
+.app-shell.workspace-mode .brand-icon,.app-shell.workspace-mode .sidebar nav button svg{color:#8ebff3}
+.app-shell.workspace-mode .sidebar nav button.selected{background:#b8d7fa;color:#102d4c;box-shadow:0 5px 16px #020e2038}
+.app-shell.workspace-mode .sidebar nav button.selected svg{color:#194d80}
+.app-shell.workspace-mode .page-title h1{letter-spacing:-.035em}
+.app-shell.workspace-mode button:focus-visible,.app-shell.workspace-mode a:focus-visible{outline-color:#76b5f9}
+.app-shell.workspace-mode .primary{background:#2d70bc!important;border-color:#2d70bc!important;color:#fff!important}
+.app-shell.workspace-mode .primary:hover{background:#4085d0!important}
+
+/* White pages keep the controls and charts crisp against a cool neutral field. */
+.route-reviews,.route-stats{--base:#f4f8fc;--panel:#fff;--raised:#eef5fc;--line:#dce7f2;--muted:#617b94;--accent:#2d70bc}
+.route-reviews .panel,.route-stats .panel{background:#fff;border:1px solid #e0eaf4}
+.route-reviews .page-title h1,.route-stats .page-title h1,.route-reviews h2,.route-stats h2{color:#193d61}
+.route-reviews .page-title p,.route-stats .page-title p{color:#5c7892}
+.route-reviews .review-pipeline>div,.route-stats .analysis-filters{background:#f3f8fd;border-color:#dae7f4}
+.route-reviews .review-pipeline strong,.route-stats .plot-heading h2,.route-stats .visual-metrics strong{color:#235d9e}
+.route-stats .analysis-tabs button[aria-selected=true]{color:#235d9e;border-bottom-color:#4d93db}
+.route-reviews input,.route-reviews select,.route-reviews textarea,.route-stats input,.route-stats select{background:#f7faff;border-color:#dce7f2;color:#254461}
+
+/* Blue pages borrow the earlier navy workspace and give graphs their own field. */
+.app-shell.route-work,.app-shell.route-stations,.app-shell.route-methods{--base:#0b1727;--panel:#13273c;--raised:#1a334c;--line:#2a4762;--muted:#a9bfd3;--accent:#7db8f4;background:radial-gradient(ellipse at 76% -8%,#1c3f63 0,transparent 58%),#0b1727;color:#e3eef8;color-scheme:dark}
+.app-shell.route-work .topbar,.app-shell.route-stations .topbar,.app-shell.route-methods .topbar{color:#a8bed2}
+.app-shell.route-work .top-status,.app-shell.route-stations .top-status,.app-shell.route-methods .top-status{color:#b8d4ef}
+.app-shell.route-work .page-title h1,.app-shell.route-stations .page-title h1,.app-shell.route-methods .page-title h1{color:#eef6ff}
+.app-shell.route-work .page-title p,.app-shell.route-stations .page-title p,.app-shell.route-methods .page-title p{color:#abc2d7}
+.app-shell.route-work h2,.app-shell.route-stations h2,.app-shell.route-methods h2{color:#dfedfa}
+.app-shell.route-work h3,.app-shell.route-stations h3,.app-shell.route-methods h3{color:#cbdff2}
+.app-shell.route-work .panel,.app-shell.route-stations .panel,.app-shell.route-methods .panel{background:#13273c;border:1px solid #29445e;box-shadow:0 9px 28px #04101c29;color:#e0ebf6}
+.app-shell.route-work button:not(.primary),.app-shell.route-stations button:not(.primary),.app-shell.route-methods button:not(.primary){background:#1b344d;border-color:#34516b;color:#dcebf8}
+.app-shell.route-work button:not(.primary):hover,.app-shell.route-stations button:not(.primary):hover,.app-shell.route-methods button:not(.primary):hover{background:#25445f;border-color:#6a9fce}
+.app-shell.route-work input,.app-shell.route-work select,.app-shell.route-work textarea,.app-shell.route-stations input,.app-shell.route-stations select,.app-shell.route-methods input,.app-shell.route-methods select{background:#102238;border-color:#34516b;color:#e9f3fb}
+.app-shell.route-work input::placeholder,.app-shell.route-stations input::placeholder,.app-shell.route-methods input::placeholder{color:#96adc1}
+.app-shell.route-work .muted,.app-shell.route-stations .muted,.app-shell.route-methods .muted,.app-shell.route-work small,.app-shell.route-stations small,.app-shell.route-methods small{color:#aec2d3}
+.app-shell.route-work .tag,.app-shell.route-stations .tag,.app-shell.route-methods .tag{background:#274663;color:#cae5fb}
+.app-shell.route-work .source-bar,.app-shell.route-stations .analytics-scope{color:#a9bfd3}
+.app-shell.route-work .metrics strong{color:#a4d0ff}
+.app-shell.route-work .metrics span{color:#b1c6d9}
+.app-shell.route-work .queue-columns,.app-shell.route-work thead,.app-shell.route-stations thead,.app-shell.route-methods thead{background:#1d354d;color:#b9cee0}
+.app-shell.route-work td,.app-shell.route-work th,.app-shell.route-stations td,.app-shell.route-stations th,.app-shell.route-methods td,.app-shell.route-methods th{color:#d8e8f5;border-color:#2b4760;background:transparent}
+.app-shell.route-work tbody tr:hover,.app-shell.route-stations tbody tr:hover,.app-shell.route-methods tbody tr:hover{background:#213e58}
+.app-shell.route-work .segmented,.app-shell.route-stations .analysis-tabs{border-color:#34516b}
+.app-shell.route-work .segmented button,.app-shell.route-stations .analysis-tabs button{background:transparent!important;border:0;color:#acc6dc}
+.app-shell.route-work .segmented button[aria-pressed=true],.app-shell.route-stations .analysis-tabs button[aria-selected=true]{color:#a5d2ff;border-bottom:2px solid #6daefa}
+.app-shell.route-work .chart-caption,.app-shell.route-work .chart-caption strong,.app-shell.route-stations .plot-heading h2{color:#d7e8f5}
+.app-shell.route-work .chart-caption span,.app-shell.route-stations .plot-heading p{color:#aac0d4}
+.app-shell.route-work .facts b,.app-shell.route-work .ai-content p,.app-shell.route-work .report-claim p,.app-shell.route-work .document-reading p{color:#d5e5f2}
+.app-shell.route-work .facts small,.app-shell.route-work .chart-note,.app-shell.route-work .signal-scope{color:#a9bfd3!important}
+.app-shell.route-work .ai-content .verdict{background:#29415a;color:#ffddd3}
+.app-shell.route-work .next-action,.app-shell.route-work .impact-check,.app-shell.route-work .document-reading,.app-shell.route-work .document-empty,.app-shell.route-work .document-stale{background:#1b344d;color:#d7e8f5}
+.app-shell.route-work .next-action p,.app-shell.route-work .impact-check p,.app-shell.route-work .document-empty p{color:#b9cee0}
+.app-shell.route-work .event-item{background:transparent;border-color:#29445e;color:#e0edf7}
+.app-shell.route-work .event-item.selected{background:#224669;box-shadow:inset 3px 0 #80b9f5}
+.app-shell.route-work .event-item b,.app-shell.route-work .event-item>span{color:#e0edf7}
+.app-shell.route-work .event-item small{color:#b5c8d9}
+.app-shell.route-work .event-banner{background-image:linear-gradient(90deg,#102e4df2,#123c61a8 55%,#173a5708),url('./assets/weather-station-banner.webp')}
+.app-shell.route-stations .analysis-filters,.app-shell.route-methods .method-navigation button,.app-shell.route-methods .method-grid article{background:#193149;border-color:#34516b;color:#dceaf6}
+.app-shell.route-stations .analysis-filters label,.app-shell.route-methods .method-navigation small,.app-shell.route-methods .materials p{color:#b6cadd}
+.app-shell.route-methods .method-navigation button[aria-pressed=true]{background:#244a70;border-color:#76aff0;box-shadow:inset 0 -3px #79b9fa}
+.app-shell.route-methods .method-navigation strong,.app-shell.route-methods .method-grid h3{color:#d9ebfb}
+.app-shell.route-stations .visual-metrics strong{color:#a4d0ff}
+.app-shell.route-stations .station-summaries button{background:#1b344d}
+.app-shell.route-work .recharts-cartesian-axis-tick text,.app-shell.route-stations .recharts-cartesian-axis-tick text{fill:#b8ccde}
+.app-shell.route-work .recharts-cartesian-grid line,.app-shell.route-stations .recharts-cartesian-grid line{stroke:#35506a}
+.app-shell.route-work .recharts-legend-item-text,.app-shell.route-stations .recharts-legend-item-text{color:#c7dbea!important}
+
+/* P2: tighten the introduction, enlarge the reading hierarchy. */
+.route-work .page{padding-top:8px}
+.route-work .page-title{margin-bottom:12px}
+.route-work .page-title h1{font-size:30px}
+.route-work .page-title p{font-size:14px;margin-top:5px}
+.route-work .source-bar{font-size:12px;margin-bottom:7px}
+.route-work .metrics{gap:12px;margin-bottom:10px}
+.route-work .metrics>div{flex:1;min-width:0;display:flex;flex-direction:column-reverse;align-items:flex-start;gap:2px;padding:6px 12px;border-left:1px solid #3b5872}
+.route-work .metrics strong{font-size:25px;line-height:1.2}
+.route-work .metrics span{font-size:12px}
+.route-work .work-utilities{gap:16px;margin-bottom:15px;align-items:center}
+.route-work .work-grid{gap:16px;grid-template-columns:minmax(0,1.7fr) minmax(340px,1fr)}
+.route-work .evidence-panel{padding:12px 18px 20px}
+.route-work .ai-panel{padding:20px}
+.route-work .event-banner{min-height:128px;margin-bottom:18px}
+.route-work .event-banner h2{font-size:22px}
+.route-work .event-eyebrow{font-size:11px}
+.route-work .facts b{font-size:16px}
+.route-work .facts small,.route-work .chart-caption span{font-size:11px}
+.route-work .segmented button{font-size:12px}
+.route-work .chart-caption{font-size:13px}
+.route-work .ai-panel h2{font-size:19px}
+.route-work .ai-content{max-height:520px}
+.route-work .ai-content p{font-size:13px;line-height:1.85}
+.route-work .ai-content .verdict{font-size:20px}
+.route-work .queue h2{font-size:18px}
+.route-work .event-item b,.route-work .event-item>span{font-size:12px}
+.route-work .document-heading .document-toggle{font-size:15px}
+@media(max-width:1150px){.route-work .work-grid{grid-template-columns:minmax(0,1fr)}.route-work .work-grid{grid-template-areas:'evidence' 'ai' 'queue' 'documents' 'review'}}
+@media(max-width:580px){.route-work .page-title h1{font-size:25px}.route-work .metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.route-work .metrics>div{padding:5px 9px}.route-work .metrics strong{font-size:21px}.route-work .event-banner h2{font-size:18px}.route-work .ai-content{max-height:none}}
+
+/* Review and statistics complete the same navy system. */
+.app-shell.route-reviews,.app-shell.route-stats{--base:#0b1727;--panel:#13273c;--raised:#1a334c;--line:#2a4762;--muted:#a9bfd3;--accent:#7db8f4;background:radial-gradient(ellipse at 76% -8%,#1c3f63 0,transparent 58%),#0b1727;color:#e3eef8;color-scheme:dark}
+.app-shell.route-reviews .topbar,.app-shell.route-stats .topbar{color:#a8bed2}
+.app-shell.route-reviews .top-status,.app-shell.route-stats .top-status{color:#b8d4ef}
+.app-shell.route-reviews .page-title h1,.app-shell.route-stats .page-title h1{color:#eef6ff}
+.app-shell.route-reviews .page-title p,.app-shell.route-stats .page-title p{color:#abc2d7}
+.app-shell.route-reviews h2,.app-shell.route-stats h2{color:#dfedfa}
+.app-shell.route-reviews h3,.app-shell.route-stats h3{color:#cbdff2}
+.app-shell.route-reviews .panel,.app-shell.route-stats .panel{background:#13273c;border:1px solid #29445e;box-shadow:0 9px 28px #04101c29;color:#e0ebf6}
+.app-shell.route-reviews button:not(.primary),.app-shell.route-stats button:not(.primary){background:#1b344d;border-color:#34516b;color:#dcebf8}
+.app-shell.route-reviews button:not(.primary):hover,.app-shell.route-stats button:not(.primary):hover{background:#25445f;border-color:#6a9fce}
+.app-shell.route-reviews input,.app-shell.route-reviews select,.app-shell.route-reviews textarea,.app-shell.route-stats input,.app-shell.route-stats select{background:#102238;border-color:#34516b;color:#e9f3fb}
+.app-shell.route-reviews .muted,.app-shell.route-stats .muted,.app-shell.route-reviews small,.app-shell.route-stats small{color:#aec2d3}
+.app-shell.route-reviews .analysis-filters,.app-shell.route-reviews .review-pipeline>div,.app-shell.route-stats .analysis-filters{background:#193149;border-color:#34516b;color:#dceaf6}
+.app-shell.route-reviews .review-pipeline strong,.app-shell.route-stats .plot-heading h2,.app-shell.route-stats .visual-metrics strong{color:#a4d0ff}
+.app-shell.route-reviews .review-panel label,.app-shell.route-stats .analysis-filters label,.app-shell.route-stats .analytics-scope{color:#b6cadd}
+.app-shell.route-stats .analysis-tabs{border-color:#34516b}
+.app-shell.route-stats .analysis-tabs button{background:transparent;border:0;color:#acc6dc}
+.app-shell.route-stats .analysis-tabs button[aria-selected=true]{color:#a5d2ff;border-bottom:2px solid #6daefa}
+.app-shell.route-stats .plot-heading p{color:#aac0d4}
+.app-shell.route-reviews thead,.app-shell.route-stats thead{background:#1d354d}
+.app-shell.route-reviews td,.app-shell.route-reviews th,.app-shell.route-stats td,.app-shell.route-stats th{color:#d8e8f5;border-color:#2b4760;background:transparent}
+.app-shell.route-reviews tbody tr:hover,.app-shell.route-stats tbody tr:hover{background:#213e58}
+.app-shell.route-stats .recharts-cartesian-axis-tick text{fill:#b8ccde}
+.app-shell.route-stats .recharts-cartesian-grid line{stroke:#35506a}
+.app-shell.route-stats .recharts-legend-item-text{color:#c7dbea!important}
+
+/* Keep navigation and text-only controls readable on every blue page. */
+.app-shell.workspace-mode .sidebar nav button:not(.primary){background:transparent;border:0;color:#dceaf8}
+.app-shell.workspace-mode .sidebar nav button.selected:not(.primary){background:#b8d7fa;color:#102d4c}
+.app-shell.workspace-mode .sidebar nav button.selected:not(.primary) svg{color:#194d80}
+.app-shell.workspace-mode .sidebar nav button:not(.selected):hover{background:#ffffff18}
+.app-shell.workspace-mode .top-status:not(.primary){background:transparent;border:0;color:#b8d4ef}
+.app-shell.route-work .segmented button:not(.primary),.app-shell.route-stations .analysis-tabs button:not(.primary),.app-shell.route-stats .analysis-tabs button:not(.primary){background:transparent;border-radius:0}
+.app-shell.route-work .segmented button[aria-pressed=true],.app-shell.route-stations .analysis-tabs button[aria-selected=true],.app-shell.route-stats .analysis-tabs button[aria-selected=true]{border-bottom:2px solid #6daefa}
+.app-shell.route-work .document-toggle:not(.primary),.app-shell.route-work .advanced-tools summary,.app-shell.route-work .event-query summary{background:transparent;color:#dceaf8}
+.app-shell.route-work .report-meta,.app-shell.route-work .validation summary,.app-shell.route-work .assessment-limits summary{color:#afc7dc}
+.app-shell.route-work .work-utilities .advanced-tools{background:transparent;border:0;box-shadow:none;padding:0;margin:0;color:#c4d7e8}
+.app-shell.route-work .work-utilities .advanced-tools summary{background:#1b344d;border:1px solid #34516b;border-radius:7px;padding:9px 12px;color:#dceaf8;font-size:12px}
+.app-shell.route-work .work-utilities .event-query summary{color:#dceaf8;font-size:12px}
+.app-shell.route-work .work-utilities details[open]{background:#193149}
+.app-shell.route-work .chart,.app-shell.route-stations .chart,.app-shell.route-stats .chart{background:#10263b;border:1px solid #29445e;border-radius:8px;padding:8px 5px 3px}
+.app-shell.route-work .chart{margin-top:8px}
+.app-shell.route-work .recharts-cartesian-axis-tick text,.app-shell.route-stations .recharts-cartesian-axis-tick text,.app-shell.route-stats .recharts-cartesian-axis-tick text{fill:#aec7dc!important}
+.app-shell.route-methods a.button{background:#203d5b;border-color:#466585;color:#deedfb}
+.app-shell.route-methods a.button:hover{background:#2a5077;border-color:#80b9f4}
+.app-shell.route-stats .visual-metrics svg,.app-shell.route-stations .visual-metrics svg{color:#79b9fa}
+.app-shell.route-work .review-panel label,.app-shell.route-work .evidence-checklist label,.app-shell.route-reviews .review-panel label{color:#cbddec;font-size:12px}
+.app-shell.route-work .review-panel .muted,.app-shell.route-work .review-panel small,.app-shell.route-reviews .review-panel .muted,.app-shell.route-reviews .review-panel small{color:#adc5d9;font-size:11px}
+.app-shell.route-work .review-panel input,.app-shell.route-work .review-panel select,.app-shell.route-work .review-panel textarea{background:#102238;border-color:#34516b;color:#edf6ff;font-size:13px}
+.app-shell.route-work .review-panel input::placeholder,.app-shell.route-work .review-panel textarea::placeholder{color:#91a9be}
+.app-shell.route-work .review-panel .panel-heading{border-color:#34516b}
+
+/* Reading sizes and contrast used throughout the blue workspace. */
+.app-shell.workspace-mode .sidebar-label{color:#a7bdd2;font-size:11px}
+.app-shell.workspace-mode .sidebar-bottom p,.app-shell.workspace-mode .sidebar-bottom>small{color:#b5c8da;font-size:11px}
+.app-shell.workspace-mode .brand{color:#f1f7ff}
+.app-shell.workspace-mode .brand small{color:#aac4dc;font-size:11px}
+.app-shell.workspace-mode .topbar{font-size:11px}
+.app-shell.workspace-mode .page-title p{font-size:14px}
+.app-shell.workspace-mode .panel-heading h2{font-size:18px}
+.app-shell.workspace-mode .tag{font-size:11px}
+.app-shell.workspace-mode .chart-note,.app-shell.workspace-mode .signal-scope{font-size:11px!important;line-height:1.65}
+.app-shell.workspace-mode .recharts-legend-item-text{font-size:11px!important}
+.app-shell.route-work .event-eyebrow{color:#d4e9fb;font-size:11px}
+.app-shell.route-work .event-banner .range{color:#d9eafa;font-size:11px}
+.app-shell.route-work .queue-columns{font-size:11px}
+.app-shell.route-work .event-item small{font-size:11px}
+.app-shell.route-work .document-thumbnail span,.app-shell.route-work .document-empty p{font-size:11px}
+.app-shell.route-work .document-thumbnail small,.app-shell.route-work .report-meta,.app-shell.route-work .validation summary{font-size:11px}
+.app-shell.route-work .review-panel label,.app-shell.route-reviews .review-panel label{font-size:12px}
+.app-shell.route-stats .plot-heading p,.app-shell.route-stations .plot-heading p,.app-shell.route-methods .method-navigation small{font-size:12px}
+@media(max-width:580px){.app-shell.workspace-mode .page-title p{font-size:12px}.app-shell.workspace-mode .sidebar nav button{font-size:12px}}
+
+/* Nested method and evaluation surfaces must follow the blue page. */
+.app-shell.route-methods .model-visual{background:#1b344d;border:1px solid #385775;border-radius:10px;padding:22px 24px;margin:22px 0}
+.app-shell.route-methods .model-visual-heading{color:#dceaf8;font-size:14px;margin-bottom:17px}
+.app-shell.route-methods .model-visual-heading span{color:#a9c3d9;font-size:12px}
+.app-shell.route-methods .model-bar{font-size:13px;gap:20px;padding:11px 0;color:#cbddec}
+.app-shell.route-methods .model-bar>span,.app-shell.route-methods .model-bar.selected>span{color:#d9e9f8}
+.app-shell.route-methods .model-bar.selected>span{font-weight:700;color:#9bcaff}
+.app-shell.route-methods .model-bar>div{background:#304b65;height:10px;border-radius:6px}
+.app-shell.route-methods .model-bar i{background:#729fc9;border-radius:6px}
+.app-shell.route-methods .model-bar.selected i{background:#77b9f5}
+.app-shell.route-methods .model-bar b{color:#eef6ff;font-size:15px}
+.app-shell.route-methods .model-bar small{color:#a8bfd4;font-size:12px}
+.app-shell.route-methods .model-measures summary,.app-shell.route-methods .method-text summary{color:#bcd7ef;font-size:13px}
+.app-shell.route-methods .method-grid article,.app-shell.route-methods .evaluation-visual,.app-shell.route-methods .workflow-diagram{background:#193149;border-color:#34516b}
+.app-shell.route-methods pre,.app-shell.route-methods .evaluation-output{background:#10243a;color:#d8e8f6;border:1px solid #34516b}
+.app-shell.route-methods .materials>p,.app-shell.route-methods .method-grid p{color:#c9dcec;font-size:13px;line-height:1.8}
+
+/* Connection settings appear above every route, including the globe homepage. */
+.connection-dialog{color-scheme:dark;background:#13273c!important;border:1px solid #486787!important;border-radius:16px;color:#e9f3fc!important;box-shadow:0 28px 90px #020b18a8;padding:30px}
+.connection-dialog::backdrop{background:#04101ccc;backdrop-filter:blur(5px)}
+.connection-dialog .eyebrow{color:#94c3f0;font-size:12px}
+.connection-dialog h2{color:#f0f7ff;font-size:23px;margin:8px 0 10px}
+.connection-dialog .muted,.connection-dialog form>small{color:#b6cbde;font-size:12px;line-height:1.7}
+.connection-dialog label{color:#dbe9f7;font-size:13px}
+.connection-dialog input{background:#0d2035;border:1px solid #456481;color:#f0f7ff;font-size:14px;min-height:40px}
+.connection-dialog input::placeholder{color:#95aec4}
+.connection-dialog input:focus{outline:2px solid #73b5f5;outline-offset:1px}
+.connection-dialog input[type=checkbox]{min-height:0;accent-color:#72b6f5}
+.connection-dialog .dialog-close{background:#1b344d;border:1px solid #456481;color:#dceaf8}
+.connection-dialog .dialog-close:hover{background:#294762}
+.connection-dialog .text-button{background:transparent!important;border:0!important;color:#a6d2fb!important;padding:7px 0;font-size:12px}
+.connection-dialog .text-button:hover{text-decoration:underline}
+
+/* Presentation pass: stronger hierarchy and interaction feedback on the live WEB pages. */
+.app-shell.workspace-mode{--text-strong:#f2f8ff;--text-soft:#bdd1e4}
+.app-shell.workspace-mode main{background:radial-gradient(ellipse 70% 46% at 78% 0%,#28517a52,transparent 78%)}
+.app-shell.workspace-mode .page:not(.page-home){animation:workspace-enter .28s cubic-bezier(.2,.75,.2,1) both}
+@keyframes workspace-enter{from{opacity:.7;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.app-shell.workspace-mode .page-title h1{font-size:32px;line-height:1.13;font-weight:750;letter-spacing:-.04em}
+.app-shell.workspace-mode .page-title p{color:var(--text-soft);font-size:14px;line-height:1.55}
+.app-shell.workspace-mode .topbar{font-size:12px;color:#b6cbe0}
+.app-shell.workspace-mode .sidebar nav button{transition:background-color .18s ease,color .18s ease,box-shadow .18s ease,transform .18s ease}
+.app-shell.workspace-mode .sidebar nav button:not(.selected):hover{transform:translateX(3px);background:#ffffff14}
+.app-shell.workspace-mode .sidebar nav button.selected{box-shadow:inset 3px 0 #72baff,0 7px 22px #07152754}
+.app-shell.workspace-mode .panel{border-color:#375775;box-shadow:0 14px 34px #05132132,inset 0 1px #a3c9f012;border-radius:12px}
+.app-shell.workspace-mode .panel-heading h2{font-size:19px;letter-spacing:-.02em}
+.app-shell.workspace-mode .loading,.app-shell.workspace-mode .panel.loading{background:linear-gradient(100deg,#19344f,#24496d 50%,#19344f);background-size:200% 100%;color:#d8eaf9;border:1px solid #426280;border-radius:10px;min-height:70px;font-size:14px;animation:loading-sheen 1.8s linear infinite}
+@keyframes loading-sheen{to{background-position:-200% 0}}
+.app-shell.workspace-mode .loading::before{content:"";width:15px;height:15px;flex:none;border:2px solid #95c8f0;border-top-color:transparent;border-radius:50%;animation:loading-turn .8s linear infinite}
+@keyframes loading-turn{to{transform:rotate(360deg)}}
+.app-shell.workspace-mode button:not(:disabled):not(.primary):hover{filter:brightness(1.08)}
+.app-shell.workspace-mode button:focus-visible,.app-shell.workspace-mode a:focus-visible,.app-shell.workspace-mode input:focus-visible,.app-shell.workspace-mode select:focus-visible,.app-shell.workspace-mode textarea:focus-visible{outline:2px solid #8dc6ff;outline-offset:2px}
+.app-shell.route-work .metrics{border:1px solid #345775;border-radius:11px;background:linear-gradient(110deg,#18354e,#173049 65%,#214363);padding:11px 5px;margin-bottom:16px;box-shadow:inset 0 1px #a2cfff19}
+.app-shell.route-work .metrics>div{padding:5px 16px;border-left-color:#426481}
+.app-shell.route-work .metrics>div:first-child{border-left:0}
+.app-shell.route-work .metrics strong{font-size:29px;color:#c2e0ff;font-variant-numeric:tabular-nums}
+.app-shell.route-work .metrics span{font-size:13px;color:#c0d2e4}
+.app-shell.route-work .event-banner{border:1px solid #6ba3d251;box-shadow:inset 0 0 0 1px #ffffff13,0 14px 27px #05132250;border-radius:10px}
+.app-shell.route-work .event-banner h2{font-size:25px;text-shadow:0 2px 10px #061526b0}
+.app-shell.route-work .facts{padding:4px 0 8px}
+.app-shell.route-work .facts b{font-size:18px;color:#e7f3ff}
+.app-shell.route-work .facts small,.app-shell.route-work .chart-caption span{font-size:12px;color:#b7cce0}
+.app-shell.route-work .ai-panel{background:linear-gradient(165deg,#17314a,#12263b 62%)!important}
+.app-shell.route-work .ai-content{max-height:600px}
+.app-shell.route-work .ai-content p{font-size:14px;line-height:1.82}
+.app-shell.route-work .ai-content .verdict{border-left:3px solid #86baf0;padding:12px 15px;background:#294a69;color:#f3f8ff;font-size:21px}
+.app-shell.route-work .segmented button,.app-shell.route-stats .analysis-tabs button,.app-shell.route-stations .analysis-tabs button{transition:color .18s ease,background-color .18s ease,border-color .18s ease}
+.app-shell.route-work .segmented button[aria-pressed=true],.app-shell.route-stats .analysis-tabs button[aria-selected=true],.app-shell.route-stations .analysis-tabs button[aria-selected=true]{color:#e2f2ff;background:#294c6c!important;border-bottom-color:#8dc7ff}
+.app-shell.route-work .event-item,.app-shell.route-reviews .event-item{transition:background-color .18s ease,box-shadow .18s ease,transform .18s ease,border-color .18s ease}
+.app-shell.route-work .event-item:hover,.app-shell.route-reviews .event-item:hover{transform:translateX(3px);border-color:#78acd6}
+.app-shell.route-work .event-item.selected,.app-shell.route-reviews .event-item.selected{background:linear-gradient(90deg,#29547c,#1a3854);box-shadow:inset 3px 0 #9bd0ff,0 6px 15px #0616274d}
+.app-shell.route-work .event-item b,.app-shell.route-work .event-item>span{font-size:13px}
+.app-shell.route-work .event-item small{font-size:12px}
+.app-shell.route-stats .visual-metrics strong,.app-shell.route-stations .visual-metrics strong{font-size:27px;font-variant-numeric:tabular-nums}
+.app-shell.route-stats .analytics-grid .plot-panel,.app-shell.route-stations .analytics-grid .plot-panel{background:#142c43;border:1px solid #365774;box-shadow:inset 0 1px #9dc5ed12,0 10px 25px #06172626;border-radius:12px}
+.app-shell.route-stats .plot-heading h2,.app-shell.route-stations .plot-heading h2{font-size:18px;color:#e2f1ff}
+.app-shell.route-methods .method-navigation{gap:10px;background:transparent;border:0;overflow:visible}
+.app-shell.route-methods .method-navigation button{border:1px solid #3c5b79;border-radius:10px;transition:transform .18s ease,background-color .18s ease,border-color .18s ease,box-shadow .18s ease}
+.app-shell.route-methods .method-navigation button:hover{transform:translateY(-2px);border-color:#82b9ea}
+.app-shell.route-methods .method-navigation button[aria-pressed=true]{background:#2b5278;box-shadow:inset 0 -3px #8ac4ff,0 9px 19px #06162745}
+.app-shell.route-methods .model-bar i{transform-origin:left;animation:bar-fill .55s cubic-bezier(.2,.75,.2,1) both}
+@keyframes bar-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(max-width:780px){.app-shell.workspace-mode .page-title h1{font-size:26px}.app-shell.route-work .metrics strong{font-size:23px}.app-shell.route-work .metrics>div{padding:5px 9px}.app-shell.route-work .event-banner h2{font-size:21px}}
+@media(prefers-reduced-motion:reduce){.app-shell.workspace-mode .page:not(.page-home),.app-shell.workspace-mode .loading,.app-shell.workspace-mode .loading::before,.app-shell.route-methods .model-bar i{animation:none!important}.app-shell.workspace-mode .sidebar nav button:not(.selected):hover,.app-shell.route-work .event-item:hover,.app-shell.route-reviews .event-item:hover,.app-shell.route-methods .method-navigation button:hover{transform:none}}
+
+/* The event list is the navigation rail of the investigation, not a card below it. */
+.app-shell.route-work .work-grid{display:grid;grid-template-columns:252px minmax(0,1fr);grid-template-areas:"queue evidence" "queue ai" "queue documents" "queue review";gap:18px;align-items:start}
+.app-shell.route-work .queue{grid-area:queue;position:static;align-self:start;max-height:none;overflow:visible;padding:18px 13px;background:linear-gradient(165deg,#1a3651,#142b42 72%)!important}
+.app-shell.route-work .queue .panel-heading{padding:0 7px 5px;margin-bottom:13px;border-bottom:1px solid #385b78}
+.app-shell.route-work .queue .panel-heading h2{font-size:18px}
+.app-shell.route-work .queue-filters{display:grid;gap:8px;margin-bottom:12px}
+.app-shell.route-work .queue-filters input,.app-shell.route-work .queue-filters select{width:100%;min-height:38px;margin:0;font-size:13px;padding:8px 10px;border-radius:7px}
+.app-shell.route-work .queue-columns{display:none}
+.app-shell.route-work .event-list{gap:7px}
+.app-shell.route-work .queue .event-item{display:block;min-height:88px;padding:12px 12px;border:1px solid #365773;border-radius:9px;background:#183149;margin:0;box-shadow:none}
+.app-shell.route-work .queue .event-item:hover{background:#254562;border-color:#80b4df}
+.app-shell.route-work .queue .event-item.selected{background:linear-gradient(115deg,#2b567e,#234866);border-color:#96c7ed;box-shadow:inset 3px 0 #a8d7ff,0 8px 20px #04132259}
+.app-shell.route-work .queue .event-item>div{justify-content:space-between;display:flex;gap:8px;flex-wrap:nowrap}
+.app-shell.route-work .queue .event-item>span{display:block;margin:6px 0;font-size:13px;line-height:1.35;color:#e1eef9}
+.app-shell.route-work .queue .event-item small{font-size:11px;color:#b4cbe0;white-space:nowrap}
+.app-shell.route-work .queue .event-item>div:last-child small:last-child{color:#c7e5ff;background:#294d70;border-radius:5px;padding:2px 6px}
+.app-shell.route-work .queue .event-item>div:last-child small.done{color:#d8ecff;background:#315675}
+.app-shell.route-work .pagination{margin-top:13px;padding-top:12px;border-top:1px solid #385b78}
+.app-shell.route-work .pagination small{font-size:12px;color:#c2d8e9}
+.app-shell.route-work .evidence-panel{grid-area:evidence;padding:14px 21px 22px}
+.app-shell.route-work .ai-panel{grid-area:ai;position:static;max-height:none;overflow:visible;padding:23px 25px}
+.app-shell.route-work .ai-content{max-height:none;overflow:visible}
+.app-shell.route-work .related-documents{grid-area:documents}
+.app-shell.route-work .review-panel{grid-area:review}
+.app-shell.route-work .evidence-panel .chart{min-height:260px}
+.app-shell.route-work .chart-caption{font-size:14px}
+.app-shell.route-work .chart-caption span{font-size:12px}
+@media(min-width:1600px){.app-shell.route-work .work-grid{grid-template-columns:270px minmax(0,1.55fr) minmax(370px,1fr);grid-template-areas:"queue evidence ai" "queue documents ai" "queue review review"}.app-shell.route-work .evidence-panel .chart{min-height:290px}}
+@media(max-width:1050px){.app-shell.route-work .work-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"queue" "evidence" "ai" "documents" "review"}.app-shell.route-work .queue{position:static;max-height:none}.app-shell.route-work .queue .event-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.app-shell.route-work .queue .event-list{grid-template-columns:1fr}.app-shell.route-work .evidence-panel{padding:12px 14px 17px}.app-shell.route-work .ai-panel{padding:17px}.app-shell.route-work .metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.app-shell.route-work .metrics>div:nth-child(3){border-left:0}}
+
+/* Restrained glass: clear reading surfaces sit inside a luminous blue shell. */
+.app-shell.workspace-mode main{background:radial-gradient(ellipse 58% 40% at 86% 3%,#498ac450,transparent 76%),radial-gradient(ellipse 42% 36% at 7% 45%,#205a8b2b,transparent 80%),linear-gradient(165deg,#0b1a2c,#102d49 55%,#0a192b);background-attachment:fixed}
+.app-shell.workspace-mode .topbar{background:#112c4599;border-bottom:1px solid #9cc9f51c;backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%)}
+.app-shell.workspace-mode .sidebar{background:linear-gradient(175deg,#112d48e9,#0a1c31f2 68%,#091b2df5);border-right:1px solid #a4c9ed23;box-shadow:12px 0 36px #03101d43;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.app-shell.workspace-mode .panel{background:linear-gradient(145deg,#244d6c9c,#142d46d9 40%,#12283edc)!important;border:1px solid #b5d9fa35;box-shadow:inset 0 1px #e3f3ff2b,inset 1px 0 #c6e5fc0d,0 18px 42px #02122245;backdrop-filter:blur(18px) saturate(125%);-webkit-backdrop-filter:blur(18px) saturate(125%)}
+.app-shell.workspace-mode .page-actions button:not(.primary),.app-shell.workspace-mode .top-status,.app-shell.workspace-mode .work-utilities summary{background:#284d6c82;border:1px solid #a8d0f352;box-shadow:inset 0 1px #e2f3ff24,0 6px 16px #061a2a2e;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.app-shell.workspace-mode .primary{background:linear-gradient(145deg,#3c8cd5,#276bb3)!important;border-color:#75b9f0!important;box-shadow:inset 0 1px #c9eaff6b,0 8px 21px #08244264}
+.app-shell.workspace-mode .primary:hover{background:linear-gradient(145deg,#5aa4e5,#3079c6)!important;box-shadow:inset 0 1px #e4f5ff9a,0 10px 24px #08244275}
+.app-shell.route-work .metrics{background:linear-gradient(115deg,#3f709572,#1b3854a6 54%,#2a608a7d);border:1px solid #b2d9fc4d;box-shadow:inset 0 1px #edf8ff50,0 12px 29px #04162646;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.app-shell.route-work .queue{background:linear-gradient(150deg,#315a79b8,#142c43e8 64%)!important;border-color:#b5d9fa4f}
+.app-shell.route-work .queue .event-item{background:#1c3b56ad;border-color:#8cbae73b;box-shadow:inset 0 1px #e2f4ff0d}
+.app-shell.route-work .queue .event-item:hover{background:#345f80b8;border-color:#9bcaf0;box-shadow:inset 0 1px #e2f4ff31,0 8px 19px #0618274a}
+.app-shell.route-work .queue .event-item.selected{background:linear-gradient(115deg,#477ba8b8,#2c5478bb);border-color:#badcff;box-shadow:inset 3px 0 #d0ecff,inset 0 1px #f3fbff51,0 9px 22px #04182969}
+.app-shell.route-work .ai-panel{background:linear-gradient(150deg,#315b7c9e,#193750df 56%,#12283fe8)!important;border-color:#a4d0f456}
+.app-shell.route-work .ai-content .verdict{background:linear-gradient(100deg,#416b90a8,#25496798);border-color:#a8d7ff;box-shadow:inset 0 1px #e3f3ff2b}
+.app-shell.route-work .evidence-panel .chart,.app-shell.route-stats .chart,.app-shell.route-stations .chart{background:#0d2439e8;border-color:#79a7d54f;box-shadow:inset 0 1px #e4f4ff12}
+.app-shell.route-stations .range-track{height:6px;background:#15334c;border:1px solid #7899b54d;border-radius:99px;box-shadow:inset 0 1px 3px #071b2e80}
+.app-shell.route-stations .range-track span{border-radius:99px}
+.app-shell.route-methods .model-visual,.app-shell.route-methods .evaluation-visual,.app-shell.route-methods .workflow-diagram{background:linear-gradient(140deg,#284a68b8,#142b43e8)!important;border:1px solid #a5d1f63d;box-shadow:inset 0 1px #e4f4ff1f,0 12px 30px #04162634;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.app-shell.route-stats .analytics-grid .plot-panel,.app-shell.route-stations .analytics-grid .plot-panel{background:linear-gradient(145deg,#244761b8,#142c43e8)!important;border-color:#9fc6ec40;box-shadow:inset 0 1px #e6f5ff20,0 14px 30px #0416263d}
+.connection-dialog{background:linear-gradient(145deg,#2a4b69ed,#10283fef 62%)!important;border-color:#a8d0f36b!important;box-shadow:inset 0 1px #e9f6ff53,0 30px 80px #02101dcc;backdrop-filter:blur(22px) saturate(130%);-webkit-backdrop-filter:blur(22px) saturate(130%)}
+.home-mode .restored-home{position:relative;overflow:hidden;background:radial-gradient(ellipse 55% 60% at 72% 45%,#286b9d57,transparent 75%),linear-gradient(135deg,#102d46,#081e32 68%)!important;border:1px solid #b1d8fa36;box-shadow:inset 0 1px #e9f8ff35,0 22px 55px #03111e66}
+.home-mode .restored-home::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,#ecf8ff0d 0,transparent 33%,#93d0ff10 62%,transparent 78%)}
+.home-mode .restored-hero,.home-mode .home-archive-metrics{position:relative;z-index:1}
+.home-mode .home-archive-metrics{border:1px solid #c1e3fa40;border-radius:13px;background:linear-gradient(110deg,#79add019,#4a8eb328);padding:18px 20px;box-shadow:inset 0 1px #f1faff35;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.home-mode .home-task-grid .panel{background:linear-gradient(145deg,#315c7b9c,#142f49b8)!important;border-color:#b5dcf83f;box-shadow:inset 0 1px #e1f4ff2e,0 14px 28px #03152355;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.home-mode .home-task-grid .panel:hover{transform:translateY(-3px);border-color:#b9dffc85;box-shadow:inset 0 1px #f3fbff52,0 22px 36px #03152374}
+.home-mode .hero-copy .primary{background:linear-gradient(145deg,#e4f3ff,#b6d7ef)!important;border-color:#f0f9ff!important;color:#12304b!important;box-shadow:inset 0 1px #fff,0 10px 25px #04172e8a}
+.home-mode .hero-copy button:not(.primary){background:#3e70935c;border-color:#c6e4fa75;color:#e1f2ff;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.app-shell.workspace-mode .panel{background:#18354f!important}.app-shell.route-work .queue{background:#1b3a56!important}.home-mode .home-task-grid .panel{background:#17364e!important}}
+
+/* At compact widths, navigation and content share the same full-width flow. */
+@media(max-width:850px){
+  .app-shell{display:block}
+  .app-shell .sidebar{position:sticky;top:0;inset:auto;z-index:20;box-sizing:border-box;width:100%;height:auto;padding:12px 18px;display:flex;flex-direction:column;gap:9px}
+  .app-shell .sidebar nav{display:flex;width:100%;max-width:100%;gap:6px;margin:0;overflow-x:auto;scrollbar-width:none}
+  .app-shell .sidebar nav::-webkit-scrollbar{display:none}
+  .app-shell .sidebar nav button{flex:0 0 auto;min-height:38px;padding:8px 12px;white-space:nowrap}
+  .app-shell main,.app-shell.workspace-mode main{margin:0;width:100%;min-width:0}
+}
+@media(max-width:580px){
+  .app-shell .sidebar{padding:10px 12px;gap:7px}
+  .app-shell .sidebar nav button{min-height:34px;padding:7px 10px}
+}
+
+/* AI text must remain in the page flow so the review form cannot cover it. */
+.app-shell.route-work .ai-panel{position:static!important;top:auto!important;max-height:none!important;min-height:max-content;overflow:visible!important}
+.app-shell.route-work .ai-content{max-height:none!important;overflow:visible!important}
+
+/* Keep the globe, station network, actions, and archive figures on a shared rhythm. */
+.home-mode .restored-home{padding:clamp(24px,2.4vw,38px)!important}
+.home-mode .restored-hero{grid-template-columns:minmax(330px,.8fr) minmax(0,1.2fr);gap:clamp(20px,2vw,40px);align-items:center}
+.home-mode .hero-copy{max-width:620px;min-width:0}
+.home-mode .hero-copy h2{font-size:clamp(42px,3.5vw,66px);letter-spacing:.02em;line-height:1.12;margin-bottom:22px}
+.home-mode .hero-copy h3{font-size:clamp(19px,1.45vw,25px);line-height:1.45;margin-bottom:24px}
+.home-mode .hero-copy p{font-size:clamp(15px,1vw,17px);line-height:1.85;margin-bottom:28px}
+.home-mode .hero-copy .page-actions{display:flex;flex-wrap:nowrap;gap:12px;width:min(100%,520px);margin:0}
+.home-mode .hero-copy .page-actions button{flex:1 1 0;min-width:0;min-height:66px;padding:14px 20px;font-size:18px;font-weight:650;line-height:1.3}
+.home-mode .hero-copy>.home-text-link{display:block;width:max-content;max-width:100%;min-height:0;margin-top:18px;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;color:#a9d8fb!important;line-height:1.5}
+.home-mode .hero-copy>.home-text-link:hover{text-decoration:underline;color:#e0f3ff!important}
+.home-mode .atlas-network{width:100%;max-width:840px;justify-self:end}
+.home-mode .home-archive-metrics{margin-top:22px;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding:20px 24px}
+.home-mode .home-archive-metrics>div{min-width:0;padding:0 20px}
+.home-mode .home-archive-metrics>div:first-child{padding-left:0}
+.home-mode .home-archive-metrics>div+div{padding-left:20px;border-left:1px solid #b7dafa2a}
+.home-mode .home-archive-metrics strong{line-height:1.1}
+.home-mode .home-archive-metrics b{overflow-wrap:anywhere}
+@media(max-width:1050px){
+  .home-mode .restored-hero{grid-template-columns:minmax(0,1fr);gap:22px}
+  .home-mode .hero-copy{max-width:none}
+  .home-mode .atlas-network{max-width:760px;justify-self:center}
+}
+@media(max-width:1150px){
+  .home-mode .home-archive-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 0}
+  .home-mode .home-archive-metrics>div:nth-child(odd){padding-left:0;border-left:0}
+}
+@media(max-width:650px){
+  .home-mode .restored-home{padding:20px 16px!important}
+  .home-mode .hero-copy h2{font-size:42px;margin-bottom:14px}
+  .home-mode .hero-copy h3{font-size:18px;margin-bottom:16px}
+  .home-mode .hero-copy p{font-size:14px;margin-bottom:22px}
+  .home-mode .hero-copy .page-actions button{min-height:58px;padding:12px 10px;font-size:16px}
+  .home-mode .atlas-network{max-width:100%}
+  .home-mode .home-archive-metrics{padding:16px;gap:16px 0}
+  .home-mode .home-archive-metrics>div{padding-right:8px}
+  .home-mode .home-archive-metrics>div+div{padding-left:12px}
+  .home-mode .home-archive-metrics strong{font-size:22px}
+}
+@media(prefers-reduced-motion:reduce){.home-mode .home-task-grid .panel:hover{transform:none}}
+.app-shell.route-work .document-review-hint{margin:12px 0;padding:11px 13px;border:1px solid #89bce255;border-radius:10px;background:#234764a6;color:#d8eafa;font-size:13px;line-height:1.65}
+.app-shell.route-work .document-relation-help{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:-2px 0 12px;color:#bbd5e9;font-size:12px;line-height:1.5}
+.app-shell.route-work .document-relation-help button{padding:4px 8px;border:0;background:transparent;color:#a9d9ff;text-decoration:underline;text-underline-offset:3px;font-size:12px}

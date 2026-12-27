@@ -3,6 +3,22 @@ import { createRoot } from "react-dom/client";
 import Observatory from "./Observatory";
 import "./observatory.css";
 import "./visual-workspace.css";
+import "./mist-workspace.css";
+import "./blue-workspace.css";
+import "./observatory-night.css";
+import "./studio.css";
+import "./desk.css";
+import "./morning.css";
+import "./networks.css";
+import "./field.css";
+import "./horizon.css";
+import "./study.css";
+import "./insight.css";
+import "./dawn.css";
+import "./casebook.css";
+import "./sky-desk.css";
+import "./desk-pieces.css";
+import "./analysis-focus.css";
 class ErrorBoundary extends React.Component<
   { children: React.ReactNode },
   { error: boolean }

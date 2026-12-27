@@ -1,3 +1,8 @@
+import {checks} from "./visionChecks";
+import {CasePath} from "./CasePath";
+import TestMatrix from "./TestMatrix";
+import RegionalValidation from "./RegionalValidation";
+import type { ScopeProps } from "./WorkspaceTools";
 import { useEffect, useState } from "react";
 import type { Dataset } from "./types";
 import { api, number, download } from "./api";
@@ -32,7 +37,7 @@ type Metric = {
 type Evaluation = {
   scope?: string;
   cases?: {
-    case: string;
+    case: string;rows:number;
     methods: Record<string, Metric>;
     equal_review_budget: number;
     at_equal_budget: Record<string, Metric>;
@@ -51,18 +56,20 @@ type Evaluation = {
 export default function DataViews({
   route,
   data,
-  onFull,
+  selected, demo, onFull,
   locked,
-  onOpenEvent,
-}: {
+  onOpenEvent, scope, updateScope,
+}: ScopeProps & {
   route: string;
   data: Dataset | null;
-  onFull: () => void;
+  selected:string;demo:()=>void;onFull: () => void;
   locked: boolean;
-  onOpenEvent: (id: string) => void;
+  onOpenEvent: (id: string, ids?:string[],stage?:string) => void;
 }) {
+  const [term,setTerm]=useState("");
+  const [validationView,selectValidation]=useState("region");
   const [methods, setMethods] = useState<Method[]>([]),
-    [methodTab, setMethodTab] = useState("guide"),
+    [methodTab, setMethodTab] = useState(()=>new URLSearchParams(location.search).get("section")==="regions"?"evaluation":"guide"),
     [evaluation, setEvaluation] = useState<Evaluation | null>(null),
     [error, setError] = useState("");
   useEffect(() => {
@@ -87,20 +94,18 @@ export default function DataViews({
   if (route === "methods")
     return (
       <>
-        <div className="method-navigation" aria-label="方法与验证分类">{[["guide","使用与原理","了解处理流程与数据要求"],["models","模型对照","比较检出效果与复核量"],["evaluation","功能验证","查看实测与运行记录"],["sources","资料来源","核对方法及原始出处"]].map(([id,title,note])=><button key={id} aria-pressed={methodTab===id} onClick={()=>setMethodTab(id)}><strong>{title}</strong><small>{note}</small></button>)}</div>
+        <div className="method-navigation" aria-label="方法与验证分类">{[["guide","事件回溯"],["models","模型对比"],["evaluation","分区与 AI 验证"],["sources","数据与方法来源"]].map(([id,title])=><button key={id} aria-pressed={methodTab===id} onClick={()=>setMethodTab(id)}>{title}</button>)}</div>
+        {methodTab==="guide"&&<CasePath data={data} selected={selected} open={onOpenEvent} demo={demo} locked={locked}/>}
+        {methodTab==="models"&&evaluation?.cases?.length?<TestMatrix cases={evaluation.cases}/>:null}
         {methodTab==="models" && <ModelComparison />}
-        {methodTab==="guide" && <section className="panel materials">
-          <h2>方法、数据与验证</h2>
-          <WorkflowDiagram />
-          <p>
-            冻结模型负责初步筛查，补充筛查使用残差持续性、Hampel 稳健筛查和双向
-            CUSUM 累积偏差。AI
-            使用整段事件、原始观测、时间窗口、邻站和可溯源资料进行调查，人工负责核对和保存结论。
-          </p>
-          <p>
-            四站示例覆盖 2023-12-18 至 12-22，共 471
-            条真实历史观测。初始检测结果来自已保存的历史计算；点击补充筛查才执行本版残差算法。历史疑点没有经过设备日志确认。
-          </p>
+        {methodTab==="guide" && <details className="panel guide-tools"><summary>示例数据、导入模板与判读方法</summary><section className="materials">
+          <details><summary>四站冬季案例与判读方法</summary><WorkflowDiagram/></details>
+          <details className="method-explanation"><summary>这段记录是怎样筛出来的？</summary>
+            <p>四站示例收录了 2023 年 12 月 18 日至 22 日的 471 条观测。初筛沿用当时保存的模型结果。打开智能质检，选择补充筛查，才会在这批数据上重新计算温差。</p>
+            <p>Hampel 检验用于找出突然偏离附近读数的点。双向 CUSUM 会把连续偏高或偏低的部分累加起来，帮助发现不太显眼的漂移。复核时还要看温差持续了多久。</p>
+            <p>AI 可以调取原始记录、同一时段的邻站读数和已核对的现场资料。复核人决定如何处理，并单独保存结论。这个案例缺少设备日志，无法确认故障。</p>
+          </details>
+          <div className="example-actions"><span>四站冬季观测 · 471 条</span>
           <div className="page-actions">
             <a className="button" href="/api/demo-observations">
               下载示例观测
@@ -112,29 +117,24 @@ export default function DataViews({
               读取完整历史归档
             </button>
           </div>
-          <details>
-            <summary>导入与使用指南</summary>
-            <p>
-              CSV 包含 station_id、time；时间带时区。气温 temp_c、露点
-              dewpoint_c、风速 wind_ms
-              使用摄氏度和米每秒；缺测留空。上传后冻结模型即时检测。最多 20
-              MB，具体字段验证以接口返回为准。
-            </p>
-            <p>
-              模型连接可加密记住在本机，密钥不会回显。AI
-              调查可停止，当前请求返回后停止处理。复核草稿在本机浏览器持久保存，保存回执后清除该草稿。
-            </p>
-            <p>
-              事件分组不是故障真值；风险分数不是校准概率。人工反馈不会自动训练或改写检测模型。
-            </p>
+          </div>
+          <details><summary>怎样导入自己的数据？</summary>
+            <p>下载 CSV 模板，填好站号 station_id 和带时区的时间 time。气温 temp_c、露点 dewpoint_c 用摄氏度，风速 wind_ms 用米每秒。缺测项留空，文件最大 20 MB。</p>
+            <p>导入后，网页会用现有模型筛查。分数反映需要关注的程度，不能直接当作故障概率。保存复核结果不会改写原始读数，也不会自动训练模型。</p>
+            <p>复核草稿保存在当前浏览器，保存结论后清除。密钥可加密保存在本机。停止 AI 调查时，已经发出的请求需要等它返回。</p>
           </details>
-        </section>}
-        {methodTab==="evaluation" && <section className="panel materials">
-          <h2>可复现的当前评估</h2>
-          <p>
-            以下为脚本实际输出。合成故障用于检验算法行为，不能当作真实故障准确率；无人工标签时不报告真实误报率。API
-            模型效果与本地程序测试分开记录。
-          </p>
+        </section></details>}
+        {methodTab==="evaluation" && <>
+          <div className="validation-picker" aria-label="选择验证内容">
+            {[["region","分区检出率"],["vision","图像与报告核对"],["tests","补充筛查与 AI 测试"]].map(([key,name])=>
+              <button key={key} aria-pressed={validationView===key} onClick={()=>selectValidation(key)}>{name}</button>)}
+          </div>
+          {validationView==="region" && <RegionalValidation/>}
+          {validationView==="vision" && <VisionChecks/>}
+        </>}
+        {methodTab==="evaluation" && validationView==="tests" && <section className="panel materials">
+          <h2>补充筛查与 AI 测试</h2>
+          <p>我们在观测序列中加入突刺、漂移和卡死等变化，对比补充筛查前后各找到了多少处。真实设备是否出过故障，还需要巡检记录来证实。</p>
           {evaluation ? (
             <>
               <p className="muted">{evaluation.scope}</p>
@@ -160,16 +160,16 @@ export default function DataViews({
                       }))}
                     margin={{ left: -12, right: 20 }}
                   >
-                    <CartesianGrid stroke="#294156" vertical={false} />
+                    <CartesianGrid stroke="var(--rule)" vertical={false} />
                     <XAxis
                       dataKey="name"
-                      tick={{ fill: "#9db5c8", fontSize: 12 }}
+                      tick={{ fill: "var(--dim)", fontSize: 12 }}
                     />
-                    <YAxis tick={{ fill: "#9db5c8", fontSize: 12 }} />
+                    <YAxis tick={{ fill: "var(--dim)", fontSize: 12 }} />
                     <Tooltip
                       contentStyle={{
-                        background: "#142a3c",
-                        border: "1px solid #3f5d76",
+                        background: "var(--surface)",
+                        border: "1px solid #d7e3de",
                       }}
                     />
                     <Legend wrapperStyle={{ fontSize: 12 }} />
@@ -183,7 +183,7 @@ export default function DataViews({
                     <Bar
                       dataKey="combined"
                       name="补充后检出点"
-                      fill="#6acabd"
+                      fill="#79bcfa"
                       radius={[3, 3, 0, 0]}
                       isAnimationActive={false}
                     />
@@ -191,7 +191,7 @@ export default function DataViews({
                 </ResponsiveContainer>
               </div>
               <p className="chart-note">
-                合成改变点的检出数量；完整对照与未改变点标记数见下表。
+                柱高表示找出的模拟异常点数。下表同时列出了有多少未改动的记录被标记。
               </p>
               <div className="table-scroll">
                 <table>
@@ -321,12 +321,18 @@ export default function DataViews({
           )}
         </section>}
         {methodTab==="sources" && <section className="panel">
-          <h2>检索资料</h2>
+          <h2>观测资料</h2>
+          <p>京津冀四站采用 2023 年 1 月至 2026 年 9 月的 NOAA GHCNh 和 METAR 历史归档。其他区域的中国站点采用 <a href="https://mesonet.agron.iastate.edu/request/download.phtml" target="_blank" rel="noreferrer">爱荷华州立大学 IEM 机场观测归档</a>，时段为 2023 年 1 月至 2026 年 9 月。</p>
+          <p>各站按 UTC 小时分组，每小时取首条有气温的例行报告，缺测不补值。下载的 CSV 中，time 为小时起点，available_at 为记录时间。区域分组用于展示。空间支持仅选取相距不超过 150 公里、海拔相差不超过 400 米的合格站点。各区的模拟事件检出数见“测试结果”。</p>
+          <p>回看筛查参考 <a href="https://arxiv.org/abs/1210.7191">HadISD 的突刺检查</a>和 <a href="https://asr.copernicus.org/articles/17/153/2020/">TITAN 的空间一致性检查</a>。本页采用小时序列与临近站点进行对照，阈值由本项目设定。</p>
+          <p>站网地形取自 <a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles</a>（<a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">数据署名</a>），包括 USGS SRTM、GMTED2010 和 NOAA ETOPO1。</p>
+          <h2>质检依据</h2>
           <p className="muted">
-            小规模资料摘要与项目方法卡。外部链接可查来源，摘要不是原文规范条款。
+            这里列出质检用到的方法和出处。引用规范时，请以链接中的原文为准。
           </p>
+          <input aria-label="搜索参考资料" placeholder="按方法、关键词或来源查找" type="search" value={term} onChange={e=>setTerm(e.target.value)}/>
           <div className="method-grid">
-            {methods.map((m) => (
+            {methods.filter(m=>[m.title,m.id,m.text,m.source].join(" ").toLowerCase().includes(term.trim().toLowerCase())).map((m) => (
               <article key={m.id}>
                 <span className="tag">{m.id}</span>
                 <h3>{m.title}</h3>
@@ -358,8 +364,24 @@ export default function DataViews({
     <Analytics
       key={data.digest}
       data={data}
-      mode={route}
+      mode={route} scope={scope} updateScope={updateScope}
       onOpenEvent={onOpenEvent}
     />
   );
+}
+
+function VisionChecks(){
+  const [active,setActive]=useState(0)
+  const run=checks[active]
+  return <section className="panel vision-check">
+    <div className="path-heading">
+      <h2>图像与报告核对</h2>
+      <div className="switch-station">{checks.map((item,i)=><button key={item.title} aria-pressed={i===active} onClick={()=>setActive(i)}>{item.title}</button>)}</div>
+    </div>
+    <div className="check-summary" key={run.title} aria-live="polite">
+      <div><small>{run.kind}</small><h3>{run.status}</h3><span>{run.result}</span></div>
+      <article><p>{run.detail}</p><p>{run.note}</p></article>
+    </div>
+    <small>三次独立的功能测试，使用模拟资料，未测算真实故障识别率。记录见 docs/{run.source}</small>
+  </section>
 }
