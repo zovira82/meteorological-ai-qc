@@ -60,7 +60,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\setup_observatory.ps1
 - **后端**：Python API（`server.py`、`event_engine.py`、`temporal_analysis.py`、`fusion_model.py`、`agent.py`、`assessment_guard.py`、`multimodal.py`、`case_pdf.py`）。
 - **检测引擎**：主流程采用物理规则 + 时空支持门控 + 冻结随机森林主评分 + 精度感知卡死/漂移，可选叠加三类残差时序检测（隔离基线持续性、Hampel、带约束双向 CUSUM），另设独立四模型跨时段二层融合复查分支。
 
-**数据流**　浏览器提交 CSV 或选取示例 → Python API 运行冻结模型或读取已有结果 → 按事件组织观测和邻站证据 → 可选的模型调查与引用检查 → 人工复核、修订与导出。项目沿用团队前期气象质控引擎，本仓库的 Web 入口为 launch_observatory.py。
+**数据流**　浏览器提交 CSV 或选取示例 → Python API 运行冻结模型或读取已有结果 → 按事件组织观测和邻站证据 → 可选的模型调查与引用检查 → 人工复核、修订与导出。Web 应用通过 `launch_observatory.py` 启动。
 
 [聚合性能记录](docs/analytics_performance.json) 中，后端本机聚合 130,358 条观测耗时 3.534 秒，返回 1,200 个曲线点和 1,500 个散点。计时未包含读取文件、网络传输和浏览器绘制。
 
